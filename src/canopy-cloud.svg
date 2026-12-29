@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<defs>
+ <linearGradient id="main" x1="0.15" y1="0" x2="0.72" y2="1">
+  <stop stop-color="#FFFFFF"/><stop offset=".28" stop-color="#F0EAFF"/><stop offset=".65" stop-color="#CBB8FF"/><stop offset="1" stop-color="#9881D7"/>
+ </linearGradient>
+ <radialGradient id="right" cx=".96" cy=".63" r=".55"><stop stop-color="#EEE7FF"/><stop offset="1" stop-color="#906FFF" stop-opacity="0"/></radialGradient>
+ <radialGradient id="left" cx=".12" cy=".72" r=".48"><stop stop-color="#E7DDFF"/><stop offset="1" stop-color="#AA8FFF" stop-opacity="0"/></radialGradient>
+ <linearGradient id="rim" x1=".5" y1="0" x2=".5" y2="1"><stop stop-color="#FFF9FF"/><stop offset=".5" stop-color="#EAD6FF" stop-opacity=".26"/><stop offset="1" stop-color="#7F68BB" stop-opacity=".8"/></linearGradient>
+ <linearGradient id="fold" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#3C3352"/><stop offset="1" stop-color="#8372AD"/></linearGradient>
+</defs>
+<path id="cloud" d="M62 211C28 211 7 188 7 158C7 132 23 111 48 105C53 64 83 37 124 37C157 37 186 57 196 90C229 94 249 118 249 150C249 186 224 211 188 211Z" fill="url(#main)"/>
+<path d="M62 211C28 211 7 188 7 158C7 132 23 111 48 105C53 64 83 37 124 37C157 37 186 57 196 90C229 94 249 118 249 150C249 186 224 211 188 211Z" fill="url(#right)" stroke="url(#rim)" stroke-width="4"/>
+<circle cx="63" cy="157" r="53" fill="url(#left)"/>
+<path d="M61 90C81 43 135 37 165 61" stroke="white" stroke-width="5" stroke-opacity=".35" stroke-linecap="round" fill="none"/>
+<path d="M21 143Q30 119 54 115" fill="none" stroke="white" stroke-opacity=".37" stroke-width="4" stroke-linecap="round"/>
+<path d="M77 142Q69 138 79 133L176 88Q184 85 181 95L149 184Q146 192 141 185L120 153Z" fill="#493F62" opacity=".25"/>
+<path d="M78 134Q68 131 78 125L177 82Q185 79 182 89L150 177Q147 186 141 178L119 145Z" fill="#1D1D22"/>
+<path d="M111 142L165 99L126 154L116 170Q112 174 112 166Z" fill="url(#fold)"/>
+<path d="M113 170L126 154L133 165Z" fill="#65528B"/>
+</svg>

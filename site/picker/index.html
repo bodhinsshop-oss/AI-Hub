@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f8f6" />
+    <meta
+      name="description"
+      content="Get a recommendation from the models you have enabled, or turn on automatic routing for compatible apps. You choose which models the picker can use."
+    />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta property="og:title" content="Auto AI Picker for Windows · Windows beta" />
+    <meta property="og:url" content="https://ai.bodhin.org/picker/" />
+    <meta property="og:image" content="https://ai.bodhin.org/assets/picker-app.webp" />
+    <link rel="canonical" href="https://ai.bodhin.org/picker/" />
+    <link rel="preload" as="font" href="/assets/inter.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="/assets/newsreader.woff2" type="font/woff2" crossorigin>
+    <title>Auto AI Picker | Bodhin</title>
+    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+      <nav class="wrap nav" aria-label="Main navigation">
+        <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="30" height="30" /> AI Hub</a>
+        <div class="nav-links">
+          <a href="/hub/">Workspace</a><a href="/picker/" aria-current="page">Auto AI Picker</a
+          ><a href="/canopy/">Canopy</a>
+        </div>
+        <a class="button outline nav-download" href="/#download"
+          >Downloads <span aria-hidden="true">↘</span></a
+        >
+      </nav>
+    </header>
+    <main id="main">
+      <section class="wrap product-hero">
+        <div>
+          <p class="eyebrow"><span class="live-dot"></span> Auto AI Picker · Windows beta</p>
+          <h1>An easier way to <em>pick a model.</em></h1>
+          <p class="intro">
+            Get a recommendation from the models you have enabled, or turn on automatic routing for compatible
+            apps. You choose which models the picker can use.
+          </p>
+          <div class="actions">
+            <a
+              class="button primary"
+              href="https://github.com/bodhinsshop-oss/Auto-AI-Picker/releases/download/v0.4.0-beta.1/Auto-AI-Picker-Setup.exe"
+              >Download for Windows <span aria-hidden="true">↓</span></a
+            >
+            <a class="button outline" href="/#demo">Try the picker <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <figure class="product-shot">
+          <img src="/assets/picker-app.webp" alt="Auto AI Picker desktop recommendation screen" hidden />
+          <div class="shot-fallback" aria-hidden="true">
+            <div class="result-kicker"><i></i> Auto AI Picker</div>
+            <div class="sketch-line">Compare this draft with the outline.</div>
+            <div class="sketch-line">Analyze prompt → Check enabled models</div>
+            <div class="sketch-line">Recommendation ready</div>
+          </div>
+        </figure>
+      </section>
+      <section class="wrap product-details" aria-label="Auto AI Picker features">
+        <div class="product-row">
+          <h2>Get a recommendation.</h2>
+          <p>
+            See which model fits as you type. Override the suggestion or copy the model name. This view never submits your prompt.
+          </p>
+        </div>
+        <div class="product-row">
+          <h2>Opt into routing.</h2>
+          <p>
+            Start a session, then copy its local URL and key into an app that supports OpenAI-compatible chat. Choose <strong>auto</strong> to route each text request. Stopping the session expires the key.
+          </p>
+        </div>
+        <div class="product-row">
+          <h2>Set your model list.</h2>
+          <p>
+            Enable local models, supported subscriptions or API providers you connect. Local-only requests
+            stay with local models.
+          </p>
+        </div>
+      </section>
+      <section class="product-cta">
+        <div class="wrap">
+          <h2>Get the <em>Windows beta.</em></h2>
+          <p>
+            Free under the MIT license. For Windows x64. The beta installer is unsigned. Mac and Linux coming
+            later.
+          </p>
+          <div class="actions">
+            <a
+              class="button primary"
+              href="https://github.com/bodhinsshop-oss/Auto-AI-Picker/releases/download/v0.4.0-beta.1/Auto-AI-Picker-Setup.exe"
+              >Download Auto AI Picker <span aria-hidden="true">↓</span></a
+            ><a class="button outline" href="/#download">See all downloads</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="26" height="26" /> AI Hub</a>
+      <span>Built by Bodhin · MIT licensed</span>
+      <div>
+        <a href="https://github.com/bodhinsshop-oss/Auto-AI-Picker">View source</a
+        ><a href="/canopy/">Canopy</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f8f6" />
+    <meta
+      name="description"
+      content="A Windows workspace for your AI models and a picker that helps you choose one for each prompt. Try it in your browser."
+    />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta property="og:title" content="AI Hub and Auto AI Picker · Windows beta" />
+    <meta property="og:url" content="https://ai.bodhin.org/" />
+    <meta property="og:image" content="https://ai.bodhin.org/assets/hub-app.webp" />
+    <link rel="canonical" href="https://ai.bodhin.org/" />
+    <link rel="preload" as="font" href="/assets/inter.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="/assets/newsreader.woff2" type="font/woff2" crossorigin>
+    <title>AI Hub &amp; Auto AI Picker | Bodhin</title>
+    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+      <nav class="wrap nav" aria-label="Main navigation">
+        <a class="brand" href="/" aria-current="page"
+          ><img src="/assets/mark.svg" alt="" width="30" height="30" /> AI Hub</a
+        >
+        <div class="nav-links">
+          <a href="/hub/">Workspace</a><a href="/picker/">Auto AI Picker</a><a href="/canopy/">Canopy</a>
+        </div>
+        <a class="button outline nav-download" href="#download"
+          >Downloads <span aria-hidden="true">↘</span></a
+        >
+      </nav>
+    </header>
+    <main id="main">
+      <section class="wrap hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot"></span> Windows public beta</p>
+          <h1>
+            One place for<br class="wide-break" />
+            <em>your AI models.</em>
+          </h1>
+          <p class="intro">
+            Chat with the models you connect in AI Hub. When you're unsure which one to use, Auto AI Picker
+            can suggest one for the task.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#demo">Try the picker <span aria-hidden="true">↗</span></a
+            ><a class="button outline" href="#download">Get the apps <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="hero-art" role="group" aria-label="Routing preview. Select a model to trace its route.">
+          <div class="art-top">
+            <span><i></i> AUTO MODE</span><span>SELECT A MODEL</span>
+          </div>
+          <div class="art-source">
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path d="M4 5h16v11H9l-5 4z" />
+              <path d="M8 9h8M8 12h5" /></svg
+            ><span>Your prompt</span>
+          </div>
+          <svg
+            aria-hidden="true"
+            class="art-lines"
+            viewBox="0 0 520 300"
+            preserveAspectRatio="none"
+            fill="none"
+          >
+            <path class="branch" d="M168 150H222C266 150 248 59 296 59H350" />
+            <path class="branch" d="M168 150H350" />
+            <path class="branch" d="M168 150H222C266 150 248 241 296 241H350" />
+            <path
+              class="route is-active"
+              data-art-route="gpt-5"
+              pathLength="100"
+              d="M168 150H222C266 150 248 59 296 59H350"
+            />
+            <path class="route" data-art-route="gemini-flash" pathLength="100" d="M168 150H350" />
+            <path
+              class="route"
+              data-art-route="qwen-coder"
+              pathLength="100"
+              d="M168 150H222C266 150 248 241 296 241H350"
+            />
+            <circle cx="222" cy="150" r="4" fill="#8c7df4" />
+          </svg>
+          <div class="art-targets">
+            <button type="button" class="art-node is-active" data-art-model="gpt-5" aria-pressed="true">
+              <span class="node-icon" aria-hidden="true">✳</span
+              ><span><strong>GPT-5</strong><small>Reasoning</small></span>
+            </button>
+            <button type="button" class="art-node" data-art-model="gemini-flash" aria-pressed="false">
+              <span class="node-icon" aria-hidden="true">✦</span
+              ><span><strong>Gemini Flash</strong><small>Quick tasks</small></span>
+            </button>
+            <button type="button" class="art-node" data-art-model="qwen-coder" aria-pressed="false">
+              <span class="node-icon" aria-hidden="true">⌘</span
+              ><span><strong>Qwen Coder</strong><small>Local coding</small></span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="demo" class="demo-section">
+        <div class="wrap">
+          <header class="section-heading">
+            <p class="eyebrow"><span class="live-dot"></span> Browser demo</p>
+            <h2>Which model <em>fits the task?</em></h2>
+            <p>
+              Choose from six example models and try your own prompt. It stays in your browser. The first pick loads about 8 MB of routing data.
+            </p>
+          </header>
+          <div class="demo">
+            <form class="demo-form" id="picker-form">
+              <label class="field-label" for="prompt">Your prompt</label>
+              <textarea
+                maxlength="12000"
+                id="prompt" autocomplete="off" spellcheck="false"
+                rows="4"
+                placeholder="Type a prompt or choose an example below…"
+                required
+              ></textarea>
+              <div class="examples" aria-label="Example prompts">
+                <button
+                  type="button"
+                  class="chip"
+                  data-sample="Find the bug in this JavaScript function: function total(items) { return items.reduce((sum, item) => sum + item.price); }"
+                >
+                  Debug code
+                </button>
+                <button
+                  type="button"
+                  class="chip"
+                  data-sample="Rewrite this note to sound warm and direct: Please send the draft before Friday so we have time to review it."
+                >
+                  Rewrite a note
+                </button>
+                <button
+                  type="button"
+                  class="chip"
+                  data-sample="Compare two product launch plans with different costs, dependencies, and risks. Explain how you would decide between them."
+                >
+                  Compare plans
+                </button>
+              </div>
+              <fieldset>
+                <legend class="field-label">Models to compare</legend>
+                <div class="model-controls">
+                  <label
+                    ><input type="checkbox" name="model" value="gpt-5" checked /><span>GPT-5</span></label
+                  >
+                  <label
+                    ><input type="checkbox" name="model" value="claude-sonnet" checked /><span
+                      >Claude Sonnet</span
+                    ></label
+                  >
+                  <label
+                    ><input type="checkbox" name="model" value="gemini-flash" checked /><span
+                      >Gemini Flash</span
+                    ></label
+                  >
+                  <label
+                    ><input type="checkbox" name="model" value="qwen-coder" checked /><span
+                      >Qwen Coder <small>Local</small></span
+                    ></label
+                  >
+                  <label
+                    ><input type="checkbox" name="model" value="llama-3.2" checked /><span
+                      >Llama 3.2 <small>Local</small></span
+                    ></label
+                  >
+                  <label
+                    ><input type="checkbox" name="model" value="deepseek-r1" checked /><span
+                      >DeepSeek R1</span
+                    ></label
+                  >
+                </div>
+              </fieldset>
+              <button type="submit" class="button primary">
+                Recommend a model <span aria-hidden="true">↗</span>
+              </button>
+            </form>
+            <div class="demo-result" data-state="idle">
+              <div class="result-kicker"><i></i> RECOMMENDATION</div>
+              <div class="result-art" aria-hidden="true">
+                <svg viewBox="0 0 280 115" fill="none">
+                  <path
+                    d="M44 57H110C142 57 142 20 173 20H231M44 57H231M44 57H110C142 57 142 94 173 94H231"
+                    stroke="#b8adf0"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    class="result-active"
+                    pathLength="100"
+                    d="M44 57H231"
+                    stroke="#5945ed"
+                    stroke-width="2.5"
+                  />
+                  <circle cx="38" cy="57" r="13" fill="#ebe6ff" stroke="#a698ee" />
+                  <circle cx="38" cy="57" r="4" fill="#5945ed" />
+                  <circle cx="237" cy="20" r="6" fill="#f8f6ff" stroke="#a698ee" />
+                  <circle cx="237" cy="57" r="6" fill="#5945ed" />
+                  <circle cx="237" cy="94" r="6" fill="#f8f6ff" stroke="#a698ee" />
+                </svg>
+              </div>
+              <div class="result-text" role="status" aria-live="polite" aria-atomic="true">
+                <h3 id="result-title">Ready when you are.</h3>
+                <p id="result-reason">Your recommendation and the reason for it will show up here.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap products" aria-label="Explore the apps">
+        <div class="product-row">
+          <div class="product-lead">
+            <span class="product-icon"><img src="/assets/mark.svg" alt="" width="42" height="42" /></span>
+            <h2>AI Hub</h2>
+          </div>
+          <div>
+            <p>
+              A workspace for your chats and connected models. Pick a model yourself or use the built-in Auto
+              mode.
+            </p>
+            <a class="text-link" href="/hub/">Explore AI Hub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="product-row">
+          <div class="product-lead">
+            <span class="product-icon picker-icon" aria-hidden="true"
+              ><svg viewBox="0 0 40 40" fill="none">
+                <path
+                  d="M9 20h8c7 0 4-10 11-10h3M9 20h22M9 20h8c7 0 4 10 11 10h3"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <circle cx="31" cy="10" r="2" fill="currentColor" />
+                <circle cx="31" cy="20" r="2" fill="currentColor" />
+                <circle cx="31" cy="30" r="2" fill="currentColor" /></svg
+            ></span>
+            <h2>Auto AI Picker</h2>
+          </div>
+          <div>
+            <p>
+              Get recommendations from your enabled models or let the picker route requests from compatible
+              apps.
+            </p>
+            <a class="text-link" href="/picker/">Explore the picker <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+      <section id="download" class="download-section">
+        <div class="wrap download-layout">
+          <div>
+            <p class="eyebrow"><span class="live-dot"></span> Free and open source</p>
+            <h2>Get the <em>Windows beta.</em></h2>
+            <p>For Windows x64. The beta installers are unsigned. Mac and Linux coming later.<br><a class="verify" href="/SHA256SUMS.txt">Verify a download ↗</a></p>
+          </div>
+          <ul class="downloads">
+            <li>
+              <a
+                aria-label="Download AI Hub for Windows"
+                href="https://github.com/bodhinsshop-oss/AI-Hub/releases/download/v0.4.0-beta.1/AI-Hub-Setup.exe"
+                ><div><strong>AI Hub</strong><span>Chat workspace with Auto mode</span></div>
+                <span class="download-icon" aria-hidden="true">↓</span></a
+              >
+            </li>
+            <li>
+              <a
+                aria-label="Download Auto AI Picker for Windows"
+                href="https://github.com/bodhinsshop-oss/Auto-AI-Picker/releases/download/v0.4.0-beta.1/Auto-AI-Picker-Setup.exe"
+                ><div><strong>Auto AI Picker</strong><span>Standalone recommendations and routing</span></div>
+                <span class="download-icon" aria-hidden="true">↓</span></a
+              >
+            </li>
+            <li>
+              <a
+                aria-label="Download both apps for Windows"
+                href="https://github.com/bodhinsshop-oss/AI-Hub/releases/download/v0.4.0-beta.1/AI-Bundle-Setup.exe"
+                ><div><strong>Both apps</strong><span>AI Hub and Auto AI Picker in one installer</span></div>
+                <span class="download-icon" aria-hidden="true">↓</span></a
+              >
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="26" height="26" /> AI Hub</a>
+      <span>Built by Bodhin · MIT licensed</span>
+      <div>
+        <a href="https://github.com/bodhinsshop-oss/AI-Hub">AI Hub source</a
+        ><a href="https://github.com/bodhinsshop-oss/Auto-AI-Picker">Picker source</a
+        ><a href="/canopy/">Canopy</a>
+      </div>
+    </footer>
+  </body>
+</html>

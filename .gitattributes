@@ -1,0 +1,9 @@
+# The routing checks compare hashes of the exact bytes in the release.
+desktop/*.mjs -text
+desktop/*.json -text
+desktop/encoder/*.json -text
+desktop/encoder/*.bin binary
+tests/locks/*.json -text
+tests/fixtures/*.json -text
+docs/benchmarks/*.csv -text
+docs/benchmarks/*.json -text

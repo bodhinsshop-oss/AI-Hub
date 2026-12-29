@@ -1,0 +1,433 @@
+.canopyButton img {
+  width: 20px;
+  height: 20px;
+  margin: 0 -1px;
+  filter: drop-shadow(0 1px 0.5px #42346b40);
+}
+.toolButton.canopyButton:hover {
+  color: var(--ink);
+  background: #a891e61a;
+}
+.composerZone:has(.canopyPanel) {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - 18px);
+  min-height: 0;
+  flex-shrink: 1;
+}
+.workspace.empty:has(.canopyPanel) {
+  padding-bottom: min(6vh, 50px);
+}
+.workspace.empty:has(.canopyPanel) .welcome {
+  flex: none;
+}
+.workspace:has(.canopyPanel) .routeSignal {
+  width: 116px;
+  margin-bottom: 7px;
+}
+.workspace:has(.canopyPanel) .welcome h1 {
+  font-size: 34px;
+  margin-bottom: 22px;
+}
+.canopyPanel {
+  --cp-ink: #65518f;
+  --cp-tint: #f1ecfc;
+  --cp-surface: #faf8ff;
+  --cp-hint: #686764;
+  --cp-line: #dfdaeb;
+  color: var(--ink);
+  border: 1px solid var(--cp-line);
+  border-radius: 22px;
+  background: var(--panel);
+  box-shadow:
+    var(--shadow),
+    0 14px 34px -24px #53378049;
+  outline: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: min(530px, 68vh);
+  overflow: hidden;
+  animation: cpEnter 0.22s cubic-bezier(0.2, 0.73, 0.28, 1) both;
+  container-type: inline-size;
+}
+.dark .canopyPanel {
+  --cp-ink: #d1bffc;
+  --cp-tint: #40364e;
+  --cp-surface: #2e2933;
+  --cp-hint: #bbb8b5;
+  --cp-line: #494250;
+}
+@keyframes cpEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.canopyRow {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 9px;
+}
+.cpHeader {
+  flex: none;
+  padding: 11px 14px 10px 18px;
+  border-bottom: 1px solid var(--line);
+  background: radial-gradient(ellipse 62% 185% at 0 0, var(--cp-tint), transparent);
+}
+.cpHeader > img {
+  width: 33px;
+  height: 33px;
+  filter: drop-shadow(0 2px 2px #5d467329);
+}
+.cpHeader h2 {
+  font-size: 16px;
+  font-weight: 610;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.cpStatus,
+.cpMicState {
+  font-size: 11.5px;
+  color: var(--cp-hint);
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  flex-shrink: 0;
+}
+.cpStatus::before {
+  content: '';
+  height: 5px;
+  width: 5px;
+  border-radius: 50%;
+  background: var(--soft);
+}
+.cpLive .cpStatus {
+  color: var(--cp-ink);
+  font-weight: 550;
+}
+.cpLive .cpStatus::before {
+  background: currentColor;
+  box-shadow: 0 0 0 3px var(--cp-tint);
+}
+.canopyPanel .icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  color: var(--cp-hint);
+  flex: none;
+}
+.canopyPanel svg.lucide {
+  width: 16px;
+  height: 16px;
+}
+.canopyPanel p {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--cp-hint);
+  margin: 0;
+}
+.cpBody {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 16px 19px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.cpBody > * {
+  flex: none;
+}
+.cpSource label {
+  flex: 1;
+  display: flex;
+  position: relative;
+  align-items: center;
+  min-width: 0;
+}
+.cpSource select {
+  color: var(--ink);
+  font-weight: 500;
+  width: 100%;
+  height: 37px;
+  padding: 0 33px 0 36px;
+  border-radius: 10px;
+  background: var(--panel);
+  appearance: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cpSource select:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.cpSource label svg {
+  position: absolute;
+  left: 11px;
+  color: var(--cp-hint);
+  pointer-events: none;
+}
+.cpSource label svg:last-child {
+  left: auto;
+  right: 10px;
+  width: 14px;
+}
+.cpSource > .icon {
+  margin-inline: -4px 3px;
+}
+.cpSource > .icon svg {
+  width: 15px;
+  height: 15px;
+}
+.cpTabs {
+  display: flex;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  padding: 3px;
+  border-radius: 11px;
+}
+.cpTabs button,
+.cpLink,
+.cpAction,
+.cpStop {
+  font-size: 12.5px;
+  border-radius: 8px;
+  padding: 7px 10px;
+  gap: 6px;
+  font-weight: 525;
+  color: var(--cp-hint);
+}
+.cpTabs button[aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--panel);
+  box-shadow:
+    0 1px 4px #38274817,
+    0 0 0 1px var(--line);
+}
+.cpTabs button:not(:disabled):hover,
+.cpLink:hover,
+.canopyPanel .icon:hover {
+  background-color: var(--hover);
+  color: var(--ink);
+}
+.cpTabs button svg.lucide {
+  width: 12px;
+  height: 12px;
+}
+.cpRead {
+  justify-content: space-between;
+  gap: 24px;
+}
+.cpRead p {
+  max-width: 440px;
+}
+.cpAction,
+.cpStop {
+  padding: 10px 15px;
+  border-radius: 11px;
+  background: var(--ink);
+  color: var(--panel);
+  font-weight: 550;
+  flex-shrink: 0;
+}
+.cpAction:not(:disabled):hover {
+  background: var(--cp-ink);
+}
+.cpAction:disabled {
+  opacity: 0.52;
+}
+.cpStop {
+  background: var(--red);
+  color: var(--panel);
+  padding: 8px 12px;
+}
+.cpStop:hover {
+  filter: brightness(1.1);
+}
+.cpStop svg.lucide {
+  width: 11px;
+  height: 11px;
+}
+.cpLink {
+  color: var(--cp-ink);
+}
+.cpLink svg.lucide {
+  width: 15px;
+  height: 15px;
+}
+.cpOverlay {
+  color: var(--cp-hint);
+  gap: 4px;
+  padding-inline: 8px;
+}
+.cpFallback,
+.cpAsk,
+.cpReview {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.cpLoading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 0;
+  font-size: 13px;
+  color: var(--cp-hint);
+}
+.cpAsk {
+  gap: 8px;
+  align-items: stretch;
+}
+.cpAsk textarea {
+  border: 0;
+  padding: 5px 2px;
+  font-size: 15px;
+  line-height: 1.48;
+  resize: none;
+  min-height: 56px;
+  max-height: 100px;
+  field-sizing: content;
+}
+.cpAsk textarea:focus {
+  box-shadow: none;
+}
+.cpAskActions {
+  margin-left: -5px;
+}
+.canopyPanel .cpMicOn {
+  background: var(--cp-tint);
+  color: var(--cp-ink);
+}
+.cpAsk p {
+  font-size: 11.5px;
+}
+.cpBody .cpNote {
+  color: var(--cp-ink);
+}
+.canopyResult,
+.cpReview {
+  background: var(--cp-surface);
+  border-radius: 13px;
+  border: 1px solid var(--cp-line);
+  padding: 9px 13px 13px;
+  font-size: 13px;
+}
+.cpReview {
+  padding: 14px;
+  gap: 8px;
+  align-items: stretch;
+}
+.cpReview strong,
+.canopyResult strong {
+  font-weight: 585;
+  overflow-wrap: anywhere;
+}
+.cpReview .canopyRow {
+  justify-content: flex-end;
+}
+.canopyPanel pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: auto;
+  max-height: min(170px, 21vh);
+  font: inherit;
+  line-height: 1.55;
+  user-select: text;
+  margin: 6px 0 0;
+  padding-right: 4px;
+  scrollbar-color: var(--cp-line) transparent;
+}
+.cpReview pre {
+  font-family: Consolas, monospace;
+}
+.canopyPanel pre:focus-visible {
+  outline: 1px solid var(--cp-ink);
+}
+.canopyResult .cpLink {
+  margin-right: -5px;
+}
+.canopyResult .cpEdit {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.55;
+  width: 100%;
+  max-height: min(170px, 21vh);
+  resize: none;
+  border-color: var(--cp-line);
+}
+.canopyResult .cpEdit:focus {
+  border-color: var(--cp-ink);
+  box-shadow: 0 0 0 3px var(--cp-tint);
+}
+@container (max-width: 530px) {
+  .cpBody {
+    padding: 13px 14px 15px;
+    gap: 12px;
+  }
+  .cpHeader {
+    padding: 9px 11px;
+    gap: 7px;
+  }
+  .cpTabs button {
+    padding: 7px 8px;
+    font-size: 12px;
+  }
+  .cpRead {
+    gap: 14px;
+  }
+}
+@container (max-width: 454px) {
+  .cpSource {
+    flex-wrap: wrap;
+  }
+  .cpSource label {
+    min-width: 70%;
+  }
+  .cpTabs {
+    width: 100%;
+  }
+  .cpTabs button {
+    flex: 1;
+  }
+  .cpStatus {
+    display: none;
+  }
+  .cpHeader .cpStop {
+    padding-inline: 9px;
+  }
+  .cpRead {
+    flex-wrap: wrap;
+  }
+  .canopyResult .canopyRow {
+    flex-wrap: wrap;
+  }
+}
+@media (max-height: 740px) {
+  .workspace.empty:has(.canopyPanel) {
+    padding-bottom: 10px;
+  }
+  .workspace:has(.canopyPanel) .welcome {
+    display: none;
+  }
+}
+.workspace.withTerminal:has(.canopyPanel) .welcome {
+  display: none;
+}
+@media (min-width: 901px) and (max-width: 1040px) {
+  .composeActions:has(.canopyButton) .previewRoute > span {
+    display: none;
+  }
+  .composeActions:has(.canopyButton) .previewRoute b {
+    max-width: 118px;
+  }
+}

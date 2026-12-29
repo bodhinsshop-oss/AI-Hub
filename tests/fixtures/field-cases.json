@@ -1,0 +1,533 @@
+[
+  {
+    "text": "What’s 17 times 6?",
+    "tier": "light",
+    "mode": "single",
+    "why": "One multiplication."
+  },
+  {
+    "text": "whats the capital of peru",
+    "tier": "light",
+    "mode": "single",
+    "why": "Single familiar fact."
+  },
+  {
+    "text": "Make this uppercase: keep the receipt",
+    "tier": "light",
+    "mode": "single",
+    "why": "Mechanical transformation."
+  },
+  {
+    "text": "Set a timer for 8 minutes.",
+    "tier": "light",
+    "mode": "single",
+    "why": "Direct tool action."
+  },
+  {
+    "text": "Sort these A to Z: pear, plum, apple.",
+    "tier": "light",
+    "mode": "single",
+    "why": "Tiny deterministic sort."
+  },
+  {
+    "text": "How many minutes are in 2.5 hours?",
+    "tier": "light",
+    "mode": "single",
+    "why": "Simple unit conversion."
+  },
+  {
+    "text": "Spell accomodate correctly pls",
+    "tier": "light",
+    "mode": "single",
+    "why": "One spelling correction."
+  },
+  {
+    "text": "Translate “good morning” into French.",
+    "tier": "light",
+    "mode": "single",
+    "why": "Common phrase lookup."
+  },
+  {
+    "text": "What does RSVP stand for?",
+    "tier": "light",
+    "mode": "single",
+    "why": "Brief factual reply."
+  },
+  {
+    "text": "Open my downloads folder.",
+    "tier": "light",
+    "mode": "single",
+    "why": "Direct desktop action."
+  },
+  {
+    "text": "Remove the commas from 1,023,994.",
+    "tier": "light",
+    "mode": "single",
+    "why": "Literal formatting."
+  },
+  {
+    "text": "Compare 0.8 and 0.75. Which is bigger?",
+    "tier": "light",
+    "mode": "single",
+    "why": "Ordinary decimal comparison."
+  },
+  {
+    "text": "Just the hex this time.",
+    "tier": "light",
+    "mode": "single",
+    "why": "Single value requested from context.",
+    "previous": "The user asked for the hex and RGB values for pure white."
+  },
+  {
+    "text": "Use Friday instead.",
+    "tier": "light",
+    "mode": "single",
+    "why": "One explicit substitution.",
+    "previous": "The assistant drafted a one-line note that says the room opens Monday."
+  },
+  {
+    "text": "What's the last letter in “parallel”?",
+    "tier": "light",
+    "mode": "single",
+    "why": "Direct extraction."
+  },
+  {
+    "text": "Count the words in “fresh bread cools slowly.”",
+    "tier": "light",
+    "mode": "single",
+    "why": "Four tokens to count."
+  },
+  {
+    "text": "Make today’s date ISO format.",
+    "tier": "light",
+    "mode": "single",
+    "why": "One date formatting step."
+  },
+  {
+    "text": "What's the plural of cactus?",
+    "tier": "light",
+    "mode": "single",
+    "why": "Short language fact."
+  },
+  {
+    "text": "Copy that to my clipboard.",
+    "tier": "light",
+    "mode": "single",
+    "why": "Simple action on established content.",
+    "previous": "The assistant showed a single file name."
+  },
+  {
+    "text": "What is 30% of 70?",
+    "tier": "light",
+    "mode": "single",
+    "why": "Basic arithmetic."
+  },
+  {
+    "text": "Convert 14:30 to 12-hour time.",
+    "tier": "light",
+    "mode": "single",
+    "why": "Direct conversion."
+  },
+  {
+    "text": "Ask two separate AIs whether “setup” is a noun and give me their independent answers.",
+    "tier": "light",
+    "mode": "compare",
+    "why": "Explicit independent AI responses to a quick question."
+  },
+  {
+    "text": "Tell me what PDF stands for and how many letters are in the acronym.",
+    "tier": "light",
+    "mode": "single",
+    "why": "Two trivial checks."
+  },
+  {
+    "text": "Swap red and blue in this list: red, green, blue.",
+    "tier": "light",
+    "mode": "single",
+    "why": "Small deterministic edit."
+  },
+  {
+    "text": "Explain why a pan handle can feel cooler than the pan even when both are metal.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Short explanation of heat flow."
+  },
+  {
+    "text": "Write a tiny scene where a lighthouse keeper starts receiving tomorrow's weather reports.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Bounded fiction prompt."
+  },
+  {
+    "text": "Make a Python function that groups strings by their lowercase first letter and skips empty strings.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Small implementation with an edge case."
+  },
+  {
+    "text": "Compare the two bookcases for a narrow room if one is taller and the other is deeper.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Product comparison requires no other models."
+  },
+  {
+    "text": "Give me a weekend plan for painting a bookshelf, including time to dry between coats.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Modest schedule with dependencies."
+  },
+  {
+    "text": "Make that less stiff, but keep the line about the deposit.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Tone revision with one protected detail.",
+    "previous": "The assistant drafted a short room booking email."
+  },
+  {
+    "text": "Do the other one.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "A small revision after resolving the ambiguous reference.",
+    "previous": "The assistant gave three draft poster taglines and revised the first."
+  },
+  {
+    "text": "Normalize these five messy product titles to sentence case and put the sizes in a separate column.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Small formatting and extraction task."
+  },
+  {
+    "text": "Can you make a dropdown in plain HTML that starts blank and shows three colors?",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Small markup example."
+  },
+  {
+    "text": "Explain how an unexpected ending can still feel earned in a short story. Use one made-up example.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Ordinary explanation plus example."
+  },
+  {
+    "text": "Give two different AI models this same cafe-name brief and show both lists separately.",
+    "tier": "standard",
+    "mode": "compare",
+    "why": "Independent creative outputs are explicitly requested."
+  },
+  {
+    "text": "Have one AI draft the welcome sign and a second AI review it for clarity before you give me the final line.",
+    "tier": "standard",
+    "mode": "team",
+    "why": "Sequential drafting and review are requested."
+  },
+  {
+    "text": "Write a warm email asking a library to reserve a meeting room and give me two subject options.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Related drafting tasks fit one response."
+  },
+  {
+    "text": "Plan 45 minutes of beginner drawing practice for someone who gives up on shading.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Bounded practical planning."
+  },
+  {
+    "text": "Make a Markdown table of these attendance notes and label unknown dates as TBD.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Routine restructuring with missing fields."
+  },
+  {
+    "text": "Why does the line wrap only when I resize the window? It's just a paragraph with a long link.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Common layout issue with a concrete clue."
+  },
+  {
+    "text": "Turn this into a packing checklist and sort it by what goes in each bag.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Small organization task."
+  },
+  {
+    "text": "Compare rhyme and alliteration for a six-line poem and show one line of each.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Ordinary comparison and two examples."
+  },
+  {
+    "text": "Give me a tiny spreadsheet formula to flag due dates before today, with blanks staying blank.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Small formula with clear edge behavior."
+  },
+  {
+    "text": "Find the newest PDF in Downloads and rename it “Floor Plan.pdf” if that name is free.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Two bounded local actions and a collision check."
+  },
+  {
+    "text": "u can leave the table, fix the three headings tho",
+    "tier": "standard",
+    "mode": "single",
+    "why": "A targeted revision to an existing artifact.",
+    "previous": "The assistant prepared a one-page workshop handout."
+  },
+  {
+    "text": "I want two independent AI opinions on whether the opening paragraph overexplains the joke. Keep each opinion separate.",
+    "tier": "standard",
+    "mode": "compare",
+    "why": "Explicit second independent interpretation."
+  },
+  {
+    "text": "Get an AI to write a 90-second museum intro and another to tighten it after checking the timing.",
+    "tier": "standard",
+    "mode": "team",
+    "why": "Collaborative writing with a review pass."
+  },
+  {
+    "text": "Draft three honest descriptions for a ceramic mug with uneven glaze, then pick which fits a craft fair sign.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Bounded creative generation and selection."
+  },
+  {
+    "text": "Design a local-first editor that merges offline block edits and handles two people moving the same block. Specify the data model and worked conflict cases.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Interacting invariants and distributed editing behavior."
+  },
+  {
+    "text": "Find the cheapest production schedule under three changeover costs, two shift limits, and a delivery penalty. Explain how you'd prove the result is optimal.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Constrained optimization plus proof obligations."
+  },
+  {
+    "text": "My renderer looks right at 100% but clips lines at 125% after paging. It caches text layout, converts device units twice in places, and virtualizes pages. Plan a diagnosis that can distinguish the causes.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Several interacting failure mechanisms."
+  },
+  {
+    "text": "Build a desktop app that imports a year's worth of receipts from CSV, allows reversible categorization, and exports reproducible monthly summaries.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Multiple features with history and reproducibility requirements."
+  },
+  {
+    "text": "Prove or disprove that every tree with an even number of vertices has a perfect matching, then characterize when a tree admits one.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Proof and broader characterization."
+  },
+  {
+    "text": "Ask two independent AIs to design a conflict-resolution strategy for an offline calendar. Give me both full proposals before you rank them.",
+    "tier": "deep",
+    "mode": "compare",
+    "why": "Explicit independent solutions to a difficult design problem."
+  },
+  {
+    "text": "Have one AI design the parser, one look for counterexamples to its grammar, and combine their findings into a tested design.",
+    "tier": "deep",
+    "mode": "team",
+    "why": "Independent specialist roles and synthesis."
+  },
+  {
+    "text": "rethink the whole thing for offline use. every edit still needs undo",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Architectural constraint changes persistence and history semantics.",
+    "previous": "The assistant proposed a collaborative editor with server-side history."
+  },
+  {
+    "text": "What if pages are stable but sections can split while the index is rebuilding?",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Short follow-up changes a concurrency invariant.",
+    "previous": "The assistant proposed atomic updates to a concurrent document index."
+  },
+  {
+    "text": "Estimate capacity for a shared workshop with intermittent arrivals, batch cleanup, and equipment downtime. Show how uncertainty changes the design.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Queueing, uncertain assumptions, and sensitivity analysis."
+  },
+  {
+    "text": "Compare three migration plans for a 2 TB media catalog with stale records, frequent edits, and a five-minute cutover. Give validation and rollback steps.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Architecture tradeoffs with operational constraints."
+  },
+  {
+    "text": "Build a browser-based geometry editor with snapping, keyboard operations, editable groups, SVG export, and round-trip import.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Large implementation with several interacting subsystems."
+  },
+  {
+    "text": "I need a practical way to tell whether the new onboarding text increases completion when users arrive mainly in weekly classroom cohorts.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Experiment design with dependence and timing effects."
+  },
+  {
+    "text": "Have one AI derive the solution, a second independently check the proof for hidden assumptions, and resolve differences before delivery.",
+    "tier": "deep",
+    "mode": "team",
+    "why": "Explicit collaborative proof review."
+  },
+  {
+    "text": "Find a counterexample to this proposed greedy shelf-packing rule, explain why it fails, and give a correct alternative with complexity bounds.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Counterexample and algorithm analysis."
+  },
+  {
+    "text": "Plan a migration from mutable order records to event history when some historic updates were applied manually and reporting must produce the same totals.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Historical data reconciliation and rollout constraints."
+  },
+  {
+    "text": "Design an accessible seating allocation for groups that want to sit together, some fixed seats, and late arrivals. Define priorities and how to detect impossible requests.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Constraint modeling and competing objectives."
+  },
+  {
+    "text": "Get independent answers from two models on the best sampling plan for measuring noise across a factory floor, including uncertainty.",
+    "tier": "deep",
+    "mode": "compare",
+    "why": "Explicit independent work on a complex measurement plan."
+  },
+  {
+    "text": "Diagnose why timing measurements improve when logging is enabled in an app with work stealing, pooled objects, and batched updates.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Multiple interacting timing effects and difficult reproduction."
+  },
+  {
+    "text": "Compare forecasting methods for a tool library where weekly demand spikes around events and older checkout records omit unfulfilled requests.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Method tradeoffs under censored observations."
+  },
+  {
+    "text": "Assign an AI to review the data assumptions and another to design the rollout, then reconcile both into a migration plan with checks.",
+    "tier": "deep",
+    "mode": "team",
+    "why": "Deliberate team roles and integration."
+  },
+  {
+    "text": "Derive a method to reconstruct the order of exhibit photos when timestamps are imprecise and only some pairs can be directly ordered.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Partial ordering amid uncertain evidence."
+  },
+  {
+    "text": "Make it incremental, and account for files being renamed halfway through.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Changes a synchronization design under live mutation.",
+    "previous": "The assistant designed a full-snapshot media index across many folders."
+  },
+  {
+    "text": "Audit the logic of a proposal that infers class size from anonymous attendance counts and room changes, then design a better validation study.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Inference limits and multi-step study design."
+  },
+  {
+    "text": "how far along is it",
+    "intent": "side",
+    "why": "Status check on active job."
+  },
+  {
+    "text": "What is 18 divided by 6?",
+    "intent": "side",
+    "why": "Standalone arithmetic."
+  },
+  {
+    "text": "Is the preview built yet?",
+    "intent": "side",
+    "why": "Asks for current state."
+  },
+  {
+    "text": "By the way, how do you spell “accommodate”?",
+    "intent": "side",
+    "why": "Unrelated spelling question."
+  },
+  {
+    "text": "Which step are you on?",
+    "intent": "side",
+    "why": "Progress request only."
+  },
+  {
+    "text": "Keep going, but make the report landscape.",
+    "intent": "steer",
+    "why": "Changes active output format."
+  },
+  {
+    "text": "Skip the charts and use tables instead.",
+    "intent": "steer",
+    "why": "Changes a portion of the current deliverable."
+  },
+  {
+    "text": "Actually the source folder is named April Archive.",
+    "intent": "steer",
+    "why": "Corrects active input."
+  },
+  {
+    "text": "Put the summary up front when you finish.",
+    "intent": "steer",
+    "why": "Updates deliverable ordering while job continues."
+  },
+  {
+    "text": "For this run, treat empty rows as missing observations.",
+    "intent": "steer",
+    "why": "Updates analysis assumptions."
+  },
+  {
+    "text": "Pause after the current export finishes.",
+    "intent": "pause",
+    "why": "Temporary hold with checkpoint."
+  },
+  {
+    "text": "hold up for a minute, i'm checking the source",
+    "intent": "pause",
+    "why": "Temporary hold for source verification."
+  },
+  {
+    "text": "Leave it paused until I send the new file.",
+    "intent": "pause",
+    "why": "Explicit resume condition."
+  },
+  {
+    "text": "Cancel this job entirely.",
+    "intent": "stop",
+    "why": "Explicit termination."
+  },
+  {
+    "text": "stop the export and end the task",
+    "intent": "stop",
+    "why": "Explicit stop and end."
+  },
+  {
+    "text": "the other one",
+    "intent": "clarify",
+    "why": "Target is unclear."
+  },
+  {
+    "text": "wait what about that",
+    "intent": "clarify",
+    "why": "Could be an interruption or a question with unclear referent."
+  },
+  {
+    "text": "use the latest",
+    "intent": "clarify",
+    "why": "Could refer to input, configuration, or a generated output."
+  }
+]

@@ -1,0 +1,449 @@
+[
+  {
+    "text": "whats half of 86",
+    "tier": "light",
+    "mode": "single",
+    "why": "Arithmetic."
+  },
+  {
+    "text": "Make this lowercase: STUDIO OPEN HOUSE",
+    "tier": "light",
+    "mode": "single",
+    "why": "Case conversion."
+  },
+  {
+    "text": "Open Calculator for me",
+    "tier": "light",
+    "mode": "single",
+    "why": "Desktop action."
+  },
+  {
+    "text": "thanks that helped",
+    "tier": "light",
+    "mode": "single",
+    "why": "Social response."
+  },
+  {
+    "text": "what does RSVP stand for",
+    "tier": "light",
+    "mode": "single",
+    "why": "Simple term lookup."
+  },
+  {
+    "text": "make it past tense",
+    "previous": "Rewrite this sentence: I walk to class.",
+    "tier": "light",
+    "mode": "single",
+    "why": "Grammar transformation"
+  },
+  {
+    "text": "Alphabetize: plum, kiwi, apple, guava",
+    "tier": "light",
+    "mode": "single",
+    "why": "Sorting."
+  },
+  {
+    "text": "pls remove the extra spaces: spring   art    fair",
+    "tier": "light",
+    "mode": "single",
+    "why": "Whitespace cleanup."
+  },
+  {
+    "text": "Convert 3 feet to inches.",
+    "tier": "light",
+    "mode": "single",
+    "why": "Unit conversion."
+  },
+  {
+    "text": "same thing in spanish",
+    "previous": "Say 'See you tomorrow' in French.",
+    "tier": "light",
+    "mode": "single",
+    "why": "Translation"
+  },
+  {
+    "text": "What day comes after Thursday?",
+    "tier": "light",
+    "mode": "single",
+    "why": "Simple fact."
+  },
+  {
+    "text": "Give me one rhyme for light.",
+    "tier": "light",
+    "mode": "single",
+    "why": "Single word retrieval."
+  },
+  {
+    "text": "Turn this into a question: The library is open.",
+    "tier": "light",
+    "mode": "single",
+    "why": "Grammar transformation."
+  },
+  {
+    "text": "can u do just the last word",
+    "previous": "Repeat this line: Leave the paper lantern on the porch.",
+    "tier": "light",
+    "mode": "single",
+    "why": "Word extraction."
+  },
+  {
+    "text": "Minimize this window.",
+    "tier": "light",
+    "mode": "single",
+    "why": "Desktop action."
+  },
+  {
+    "text": "how do u spell accomodate",
+    "tier": "light",
+    "mode": "single",
+    "why": "Spelling correction."
+  },
+  {
+    "text": "Replace the commas with slashes: gray,green,blue",
+    "tier": "light",
+    "mode": "single",
+    "why": "Simple replacement."
+  },
+  {
+    "text": "whats 9 times 7 again",
+    "tier": "light",
+    "mode": "single",
+    "why": "Arithmetic."
+  },
+  {
+    "text": "cool",
+    "tier": "light",
+    "mode": "single",
+    "why": "Social response."
+  },
+  {
+    "text": "actually just the extension",
+    "tier": "light",
+    "mode": "single",
+    "why": "String extraction.",
+    "previous": "Tell me the base name and extension of garden-plan.pdf."
+  },
+  {
+    "text": "i need a short sign saying people can touch the samples but put them back",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Short original copy."
+  },
+  {
+    "text": "Why do my indoor photos look yellow? Give me two things to try with just my phone.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Practical troubleshooting."
+  },
+  {
+    "text": "Have two AIs independently pitch a title for a podcast about small-town libraries. Show both answers.",
+    "tier": "standard",
+    "mode": "compare",
+    "why": "Independent short creative answers."
+  },
+  {
+    "text": "now make it fit on one index card",
+    "previous": "Help me outline a five-minute talk on public parks with three examples.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Condenses a short outline."
+  },
+  {
+    "text": "Explain marginal cost using a cookie stand. I know what fixed cost is already.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Tailored explanation."
+  },
+  {
+    "text": "Ask a few AIs to work together on one caption about clay mugs drying on a shelf.",
+    "tier": "standard",
+    "mode": "team",
+    "why": "Collaborative short copy."
+  },
+  {
+    "text": "Find the bug: const nums = [1, 2, 3]; nums.forEach(n => total += n); console.log(total);",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Small code diagnosis."
+  },
+  {
+    "text": "only do saturday and i dont have a car",
+    "previous": "Plan a weekend of inexpensive things to do around the neighborhood.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Adapts a short itinerary."
+  },
+  {
+    "text": "I have a cloth backdrop, a desk lamp, and a white wall. How should I photograph one ceramic mug?",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Routine creative planning."
+  },
+  {
+    "text": "Have two AIs separately suggest how to open a short story about a rainy concert. Keep their answers separate.",
+    "tier": "standard",
+    "mode": "compare",
+    "why": "Independent creative answers."
+  },
+  {
+    "text": "Write a Python function that groups a list of filenames by lowercase extension.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Short implementation."
+  },
+  {
+    "text": "i meant the paint color",
+    "previous": "Give me a one-line product description for Iced Coffee, a new bottled drink.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Changes a short writing request."
+  },
+  {
+    "text": "Which is easier to keep up with for a weekly neighborhood newsletter, a reusable layout or a new one each time?",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Routine tradeoff."
+  },
+  {
+    "text": "Get two AIs to brainstorm together and settle on one activity for a 20-minute library club meetup.",
+    "tier": "standard",
+    "mode": "team",
+    "why": "Collaborative routine planning."
+  },
+  {
+    "text": "These times go on a flyer. Help me lay it out: 10-11 Intro, 10:30-11:30 Printmaking, 12-1 Cleanup. Two sessions overlap.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Small planning issue with an open choice."
+  },
+  {
+    "text": "can u write a formula to count rows with a date in col A and done in col B",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Short spreadsheet task."
+  },
+  {
+    "text": "Can you add one example with a negative number?",
+    "previous": "Explain how absolute value works to someone new to algebra.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Adds a tailored example."
+  },
+  {
+    "text": "Three people are bringing snacks and nobody picked drinks. Write a friendly group text to sort it out.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Short audience-aware writing."
+  },
+  {
+    "text": "Have two AI tutors answer independently. I want both of their explanations for why seasons happen.",
+    "tier": "standard",
+    "mode": "compare",
+    "why": "Independent educational explanations."
+  },
+  {
+    "text": "My living room is a weird shape and needs to double as a craft area. Where should I start?",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Routine planning with missing details."
+  },
+  {
+    "text": "Design offline-first note sync for two laptops. Cover concurrent edits, deletes, renames, crashes during upload, and migration from old records without stable IDs. Include a state table and test matrix.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Distributed systems design and failure recovery."
+  },
+  {
+    "text": "Have two AIs independently evaluate migrating from local SQLite to a hosted database for 120 volunteer groups. Show both assessments of downtime, rollback, offline operation, and verification.",
+    "tier": "deep",
+    "mode": "compare",
+    "why": "Independent complex migration reviews."
+  },
+  {
+    "text": "Prove a finite tree has one fewer edge than vertices, then characterize which subsets of a fixed labeled vertex set can be exactly the leaves of a tree. Address small sets carefully.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Proof and characterization with edge cases."
+  },
+  {
+    "text": "it also has to recover if power cuts out half way thru either file write. can u redo it and walk thru the crash points",
+    "previous": "Design a local catalog that updates a photo index and thumbnail manifest together and supports undo.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Requires crash consistency analysis."
+  },
+  {
+    "text": "Ask several AIs to collaborate on one room allocation method for 8 after-school clubs, 4 rooms, and 4 afternoons. It needs to handle capacity, accessibility, setup, cleanup, and instructor overlap, and verify the schedule it produces.",
+    "tier": "deep",
+    "mode": "team",
+    "why": "Collaborative constraint planning and validation."
+  },
+  {
+    "text": "I have 24 volunteers, eight four-hour shifts, six people who can open, and four who can close. Everyone can take at most two shifts and nobody can work adjacent shifts. Show how to encode this so I can load availability later and explain infeasible rosters.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Formal scheduling and infeasibility reporting."
+  },
+  {
+    "text": "Design import and audit rules for a community tool library with 12 years of inconsistent CSV logs. Copies can share a title, old names changed, and late returns may be backdated. Include reversible merges and acceptance checks.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Data migration with provenance and conflict handling."
+  },
+  {
+    "text": "Have two AIs independently design a controlled test of whether transcripts help learners find the right lecture clips. Include sampling, a scoring rubric, leakage controls, and uncertainty. Show both designs.",
+    "tier": "deep",
+    "mode": "compare",
+    "why": "Independent rigorous research designs."
+  },
+  {
+    "text": "the kiln cant move and existing aisles have to stay open. redo the whole layout plan and check what happens to capacity",
+    "previous": "Design a 30-by-36-foot community ceramics studio with four worktables, a kiln, a fixed sink and storage. Include capacity assumptions and a phased move.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Revises a multi-constraint layout plan."
+  },
+  {
+    "text": "Does booking the shortest available room reservation first always maximize the number of reservations? Find a minimal counterexample if it fails and prove an optimal rule under explicit assumptions.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Algorithm counterexample and proof."
+  },
+  {
+    "text": "Have a few AI reviewers draft and challenge one design for a local exhibit scheduler importing editable spreadsheets. I need one final design covering concurrent edits, duplicate rows, provenance, undo, and upgrades.",
+    "tier": "deep",
+    "mode": "team",
+    "why": "Collaborative engineering and cross-review."
+  },
+  {
+    "text": "Plan a weekend interactive art show with two volunteers per shift, three sensor-heavy exhibits, and setup capped at three hours. Give a run of show, fallback modes, a packing list by station, and a way to validate the plan in one rehearsal.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Integrated logistics, staffing, and recovery planning."
+  },
+  {
+    "text": "Our static site rebuild takes 25 minutes. Markdown includes, image variants, and shared nav all fan out. Dependencies can change mid-build. Design incremental builds and a correctness oracle. Handle renames, deletes, cycles, and cancellation.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Build system design with correctness requirements."
+  },
+  {
+    "text": "keep the schema but make it work with out of order records and corrections months later. need the invariants and two examples where naive totals go wrong",
+    "previous": "Design a database schema and reporting template for daily inventory counts across a chain of makerspaces.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Adds temporal correctness to a data design."
+  },
+  {
+    "text": "Have two AI engineers independently review a proposed bounded queue that drops the oldest message under load. Show both reviews on fairness, ordering, backpressure, shutdown, and testability.",
+    "tier": "deep",
+    "mode": "compare",
+    "why": "Independent concurrency reviews."
+  },
+  {
+    "text": "I collected 60,000 entries from four volunteer birding groups. Estimate observation trends when observers repeat locations, labels change, and effort is unknown for some years. Specify sensitivity analyses and what can be inferred.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Advanced statistical reasoning under bias and uncertainty."
+  },
+  {
+    "text": "ask a couple ais to work together on one rollout plan for our classroom video library. search and caption imports have to work on old data and rollback needs to preserve teacher edits",
+    "tier": "deep",
+    "mode": "team",
+    "why": "Collaborative rollout design across compatibility and rollback."
+  },
+  {
+    "text": "Design an algorithm for accessible routes to an exhibit that minimizes floor changes while keeping travel time within 20% of the fastest accessible route. Give complexity, a brute-force oracle, and an example that defeats a fixed weighted score.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Constrained path design and correctness verification."
+  },
+  {
+    "text": "Have multiple AIs collaborate on one evidence review about daylight and attention in classrooms. Separate outcomes and study designs, check for reused participants, and synthesize conflicting findings.",
+    "tier": "deep",
+    "mode": "team",
+    "why": "Collaborative evidence synthesis."
+  },
+  {
+    "text": "assume clients randomly reconnect after weeks offline. can you still meet the rollback rule and tell me when its safe to remove the old format",
+    "previous": "Plan a versioned change to our desktop app's event format. Updates are staged and we need one release of rollback coverage.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Migration with delayed clients and rollback."
+  },
+  {
+    "text": "what does csv stand for",
+    "intent": "side",
+    "why": "Independent question."
+  },
+  {
+    "text": "how far along are you",
+    "intent": "side",
+    "why": "Progress question."
+  },
+  {
+    "text": "One quick thing, what's 12 times 14?",
+    "intent": "side",
+    "why": "Independent arithmetic question."
+  },
+  {
+    "text": "make the exported version a single page",
+    "intent": "steer",
+    "why": "Changes the deliverable."
+  },
+  {
+    "text": "Use the smaller sample dataset and run the same checks.",
+    "intent": "steer",
+    "why": "Changes the task input."
+  },
+  {
+    "text": "keep going but switch the examples to pottery",
+    "intent": "steer",
+    "why": "Changes the ongoing examples."
+  },
+  {
+    "text": "stop working on this",
+    "intent": "stop",
+    "why": "Explicit cancellation."
+  },
+  {
+    "text": "I scrapped the idea. Cancel the current job.",
+    "intent": "stop",
+    "why": "Cancels current work."
+  },
+  {
+    "text": "never mind the draft im dropping it",
+    "intent": "stop",
+    "why": "Withdraws the task."
+  },
+  {
+    "text": "hang on pause until i send the new sizes",
+    "intent": "pause",
+    "why": "Waits for new input."
+  },
+  {
+    "text": "Hold off for a minute while I check the file.",
+    "intent": "pause",
+    "why": "Temporarily suspends work."
+  },
+  {
+    "text": "Pause that for now. I'll tell you when to resume.",
+    "intent": "pause",
+    "why": "Explicit pause pending resumption."
+  },
+  {
+    "text": "use the other one",
+    "intent": "clarify",
+    "why": "Unspecified referent."
+  },
+  {
+    "text": "w/ the thing from yesterday",
+    "intent": "clarify",
+    "why": "Unidentified earlier item."
+  },
+  {
+    "text": "wait which version",
+    "intent": "clarify",
+    "why": "Unclear version or decision."
+  }
+]

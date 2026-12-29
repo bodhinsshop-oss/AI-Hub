@@ -1,0 +1,119 @@
+{
+  "name": "bodhin-ai-hub",
+  "productName": "AI Hub",
+  "version": "0.4.0-beta.1",
+  "description": "A Windows workspace for local and connected AI. Public beta.",
+  "author": "Bodhin",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "desktop/main.mjs",
+  "scripts": {
+    "build": "vite build",
+    "start": "npm run build && electron .",
+    "test": "node --test tests/*.test.mjs",
+    "test:ui": "npm run build && node scripts/smoke.mjs && node scripts/custom-smoke.mjs && node scripts/preflight-smoke.mjs",
+    "test:preflight": "npm run build && node scripts/preflight-smoke.mjs --live",
+    "test:canopy": "npm run build && node scripts/canopy/run.mjs",
+    "bench:preflight": "node scripts/preflight-bench.mjs",
+    "icons": "node scripts/icon.mjs",
+    "pack": "npm run icons && npm run build && electron-builder --dir",
+    "dist:win": "npm run icons && npm run build && electron-builder --win nsis --x64 --publish never",
+    "dist:mac": "npm run icons && npm run build && electron-builder --mac dmg --publish never",
+    "preview:mac": "npm run icons && npm run build && python scripts/mac-zip.py",
+    "test:local": "npm run build && node scripts/smoke.mjs --live",
+    "test:tools": "node scripts/local-tools.mjs",
+    "check:routes": "node scripts/route-check.mjs",
+    "build:picker": "node browser-picker/build.mjs",
+    "test:picker": "node browser-picker/test.mjs"
+  },
+  "build": {
+    "appId": "org.bodhin.aihub",
+    "directories": {
+      "output": "release/Beta",
+      "buildResources": "assets"
+    },
+    "files": [
+      "dist/**/*",
+      "desktop/**/*",
+      "assets/icon.png",
+      "assets/icon.ico",
+      "assets/NOTICE*",
+      "package.json",
+      "LICENSE"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "desktop/canopy_host.py"
+    ],
+    "npmRebuild": false,
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": false,
+      "artifactName": "AI-Hub-Setup.exe"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.png",
+      "category": "public.app-category.productivity",
+      "identity": null
+    },
+    "extraResources": [
+      {
+        "from": "LICENSE",
+        "to": "LICENSE.txt"
+      },
+      {
+        "from": "dist/THIRD-PARTY.md",
+        "to": "THIRD-PARTY.md"
+      },
+      {
+        "from": "assets",
+        "to": "notices",
+        "filter": [
+          "NOTICE*"
+        ]
+      },
+      {
+        "from": "desktop/encoder",
+        "to": "notices/encoder",
+        "filter": [
+          "LICENSE.txt",
+          "NOTICE.md"
+        ]
+      }
+    ]
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "6.0.1",
+    "@fontsource-variable/newsreader": "6.0.2",
+    "@vitejs/plugin-react": "6.4.0",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "highlight.js": "^11.11.1",
+    "lucide-react": "1.96.0",
+    "playwright": "1.66.1",
+    "prettier": "^3.10.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "sharp": "0.35.6",
+    "vite": "8.4.6"
+  },
+  "overrides": {
+    "tar@^7.0.0": "8.2.3",
+    "minimatch@>=7 <11.0.8": "11.0.30",
+    "semver@>=7 <7.8.6": "7.8.6"
+  },
+  "homepage": "https://ai.bodhin.org/hub/",
+  "repository": "github:bodhinsshop-oss/AI-Hub"
+}

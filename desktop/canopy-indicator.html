@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'" />
+    <title>Canopy sharing</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 2px;
+        background: transparent;
+        color: #fafafa;
+        font:
+          13px 'Segoe UI',
+          sans-serif;
+        user-select: none;
+      }
+      main {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 46px;
+        padding: 5px 6px 5px 13px;
+        background: #171619;
+        border: 1px solid #4b4751;
+        border-radius: 23px;
+        -webkit-app-region: drag;
+      }
+      i {
+        width: 9px;
+        height: 9px;
+        background: #e3caff;
+        border-radius: 50%;
+        box-shadow: 0 0 0 4px #c99aff18;
+      }
+      button {
+        color: inherit;
+        font: inherit;
+        line-height: 1;
+        cursor: pointer;
+        border: none;
+        background: transparent;
+        border-radius: 18px;
+        -webkit-app-region: no-drag;
+      }
+      #focus {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 2px;
+        text-align: left;
+        padding: 2px 4px;
+      }
+      #focus:hover {
+        color: #dcc6ff;
+      }
+      small {
+        color: #ccc8d2;
+        font-size: 11.5px;
+      }
+      #stop {
+        background: #faf9fc;
+        color: #171619;
+        padding: 9px 16px;
+        font-weight: 600;
+      }
+      #stop:hover {
+        background: #e4d3ff;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <i></i>
+      <button id="focus" title="Return to AI Hub"><b>Canopy</b><small id="status">Starting…</small></button>
+      <button id="stop" title="Stop sharing">Stop</button>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,356 @@
+[
+  {
+    "text": "say hi in italian",
+    "tier": "light",
+    "mode": "single",
+    "why": "Common phrase"
+  },
+  {
+    "text": "Lowercase this exactly: SILVER BIRCH",
+    "tier": "light",
+    "mode": "single",
+    "why": "Direct transform"
+  },
+  {
+    "text": "whats 8 times 7",
+    "tier": "light",
+    "mode": "single",
+    "why": "Single arithmetic fact"
+  },
+  {
+    "text": "put kiwi apple and plum in abc order",
+    "tier": "light",
+    "mode": "single",
+    "why": "Short sorting task"
+  },
+  {
+    "text": "Extract just the time from \"Meet on Thursday at 4:30 pm in Room 8.\"",
+    "tier": "light",
+    "mode": "single",
+    "why": "Literal extraction"
+  },
+  {
+    "text": "Return valid JSON with name Ada and active true. No other keys.",
+    "tier": "light",
+    "mode": "single",
+    "why": "Two simple fields"
+  },
+  {
+    "text": "whats the capital of japan",
+    "tier": "light",
+    "mode": "single",
+    "why": "Common fact"
+  },
+  {
+    "text": "Fix the typo only: teh house is blue.",
+    "tier": "light",
+    "mode": "single",
+    "why": "Single edit"
+  },
+  {
+    "text": "Shorten this to two words: Thanks for helping me out!",
+    "tier": "light",
+    "mode": "single",
+    "why": "Simple compression"
+  },
+  {
+    "text": "How many words are in \"Leaves turn red in autumn\"?",
+    "tier": "light",
+    "mode": "single",
+    "why": "Short count"
+  },
+  {
+    "text": "what did we name the file again",
+    "tier": "light",
+    "mode": "single",
+    "previous": "We saved the draft as oak-notes.txt.",
+    "why": "Literal recall"
+  },
+  {
+    "text": "Continue the pattern: 2, 4, 6, 8. Return the next number.",
+    "tier": "light",
+    "mode": "single",
+    "why": "Simple sequence"
+  },
+  {
+    "text": "Convert 2 hours to minutes",
+    "tier": "light",
+    "mode": "single",
+    "why": "Basic units"
+  },
+  {
+    "text": "Make this plural: one blueberry",
+    "tier": "light",
+    "mode": "single",
+    "why": "Simple inflection"
+  },
+  {
+    "text": "Remove the spaces in \"A B C D\"",
+    "tier": "light",
+    "mode": "single",
+    "why": "Literal operation"
+  },
+  {
+    "text": "Return the first item only: blue, coral, white",
+    "tier": "light",
+    "mode": "single",
+    "why": "Direct extraction"
+  },
+  {
+    "text": "can u make it shorter",
+    "tier": "light",
+    "mode": "single",
+    "previous": "The shop is closed until noon today for a staff training session.",
+    "why": "Minor revision with context"
+  },
+  {
+    "text": "Why does a window fog up when I take a hot shower?",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Everyday explanation"
+  },
+  {
+    "text": "Compare a folding bike and a regular bike for a short train commute.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Ordinary product comparison"
+  },
+  {
+    "text": "Draft a warm note to a neighbor asking to borrow a ladder for one afternoon.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Social tone and drafting"
+  },
+  {
+    "text": "Write JavaScript to group a list of book objects by genre and give an example.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Common programming task"
+  },
+  {
+    "text": "Write a Python function that computes the median, handles empty input and keeps the original array unchanged.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Several routine coding requirements"
+  },
+  {
+    "text": "Compare two independent model answers on how to start a balcony herb garden. Show them side by side.",
+    "tier": "standard",
+    "mode": "compare",
+    "why": "Explicit parallel model answers"
+  },
+  {
+    "text": "Have two models work together to write one short invitation to a community board-game night.",
+    "tier": "standard",
+    "mode": "team",
+    "why": "Explicit joint answer"
+  },
+  {
+    "text": "I bought too much parsley. Suggest three vegetarian dishes that use a lot of it.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Everyday creative suggestions"
+  },
+  {
+    "text": "Explain why my dough didn’t rise and give me a simple checklist for next time.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Diagnose common causes"
+  },
+  {
+    "text": "show me diffrent ways to sort my photos without using cloud storage",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Options and constraints"
+  },
+  {
+    "text": "Why does my JS function print undefined? function label(n) { const text = \"Item \" + n }; console.log(label(3))",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Routine debugging"
+  },
+  {
+    "text": "Outline a one-week watercolor practice plan for someone with 20 minutes a day.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Basic planning"
+  },
+  {
+    "text": "Compare the arguments for and against group projects in school.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Multiple views within one answer"
+  },
+  {
+    "text": "make it clearer",
+    "tier": "standard",
+    "mode": "single",
+    "previous": "First confirm the cart is empty, then tilt it to see if the wheels move independently.",
+    "why": "Readily actionable context edit"
+  },
+  {
+    "text": "Make me a rough schedule",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Ambiguous medium-scope request"
+  },
+  {
+    "text": "turn this into a short sign people will actually read: We kindly request that members return all materials prior to exiting the premises.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Tone and length transformation"
+  },
+  {
+    "text": "What’s the difference between an API and a library? Use one practical example.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Common technical explanation"
+  },
+  {
+    "text": "Plan a rainy-day trip to a library with a six-year-old and give me one backup activity in case it’s shut.",
+    "tier": "standard",
+    "mode": "single",
+    "why": "Simple planning with fallback"
+  },
+  {
+    "text": "Design a sequence alignment algorithm that reconstructs a minimum-edit path using linear memory. Include how to handle unequal lengths and ties.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Algorithm design with proof and edge cases"
+  },
+  {
+    "text": "Why can redundant edges increase the runtime of a dynamic shortest-path system even when no shortest-path distances change? Propose an update strategy and conditions where it fails.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Specialized graph reasoning"
+  },
+  {
+    "text": "Debug a regression where client, cache and database agree on revision 23 during normal use but occasionally return revision 22 after retries or process restarts. Describe timelines, an invariant and tests.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Distributed state and interacting failures"
+  },
+  {
+    "text": "Plan a phased migration of an offline-first recipe app from local files to SQLite. Preserve imports from the old format, avoid duplicate IDs and handle power loss during migration. Give rollback steps and acceptance tests.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Interdependent migration and recovery requirements"
+  },
+  {
+    "text": "A library has twelve pickup locations, rotating staffing and unpredictable demand. Design a scheduling policy that preserves accessibility, limits travel and explains tradeoffs when demand shifts. Include an evaluation plan.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Expert synthesis with constraints"
+  },
+  {
+    "text": "Two reports on the same program show opposite effects, but one measures participants after enrollment and the other uses intent-to-treat. Build a framework for explaining the difference and propose evidence that distinguishes selection bias from actual effect variation.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Causal reasoning and design"
+  },
+  {
+    "text": "Use separate models to propose disk-backed indexing approaches for a local photo catalog, then show each option and its assumptions side by side.",
+    "tier": "deep",
+    "mode": "compare",
+    "why": "Independent expert approaches"
+  },
+  {
+    "text": "Have a team of models develop one publishable explanation of Simpson’s paradox in manufacturing quality data, including a numerical example, limitations and a reviewer’s critique.",
+    "tier": "deep",
+    "mode": "team",
+    "why": "Collaboration and rigorous explanation"
+  },
+  {
+    "text": "I need exact interval queries for a timeline with millions of inserts and deletions, including intervals touching at endpoints. Derive the query cost, compare two data structures and give property tests for the implementation.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Algorithm design and validation"
+  },
+  {
+    "text": "triage this weird scheduler bug plz: tasks get picked twice only after a process crashes after claiming work and before recording completion. Jobs may run for hours, servers can drift and messages can arrive out of order. Design a protocol with concrete invariants and failure cases.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Multi-system reasoning despite casual wording"
+  },
+  {
+    "text": "Derive a dynamic program for partitioning a sequence into exactly k contiguous chunks while minimizing the max absolute chunk sum. Values are signed. Discuss correctness and complexity.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Nontrivial algorithm with signed inputs"
+  },
+  {
+    "text": "Revise the proposed solution to handle headless startup, duplicate input and power loss. Give one migration invariant and two counterexamples to the original design.",
+    "tier": "deep",
+    "mode": "single",
+    "previous": "We currently copy legacy project records on first app open and set a migration-complete marker after all files have been imported.",
+    "why": "Advanced follow-up"
+  },
+  {
+    "text": "I have three simulated surveys that sampled different age ranges and asked different versions of a satisfaction question. Develop a principled synthesis, flag assumptions that can’t be tested and explain when to keep the results separate.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Advanced measurement and inference"
+  },
+  {
+    "text": "Find the invariant in an incremental renderer that prevents a stale asynchronous result from replacing a new view after navigation. Show what happens on back navigation, cancellation and renderer restart.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Concurrency plus lifecycle correctness"
+  },
+  {
+    "text": "Design an experiment to tell whether an apparent drop in translation quality comes from the new model, a changed distribution of sentence lengths or a shift in the reviewers. Describe the analysis and sample assignment.",
+    "tier": "deep",
+    "mode": "single",
+    "why": "Multi-factor evaluation"
+  },
+  {
+    "text": "What part are you on right now?",
+    "intent": "side",
+    "why": "Requests current status"
+  },
+  {
+    "text": "quick q, why did you choose that library?",
+    "intent": "side",
+    "why": "Asks for a rationale"
+  },
+  {
+    "text": "Could you add another column for the date?",
+    "intent": "steer",
+    "why": "Requests a task change"
+  },
+  {
+    "text": "actually use the smaller drawer dimensions",
+    "intent": "steer",
+    "why": "Replaces a parameter"
+  },
+  {
+    "text": "stop please",
+    "intent": "stop",
+    "why": "Explicit cancellation"
+  },
+  {
+    "text": "cancel the job now",
+    "intent": "stop",
+    "why": "Explicit cancellation"
+  },
+  {
+    "text": "hold up for a minute",
+    "intent": "pause",
+    "why": "Temporary hold"
+  },
+  {
+    "text": "pause this until I get back",
+    "intent": "pause",
+    "why": "Temporary hold"
+  },
+  {
+    "text": "hmm, blue",
+    "intent": "clarify",
+    "why": "Color remark has no explicit action"
+  },
+  {
+    "text": "that one maybe",
+    "intent": "clarify",
+    "why": "No clear referent or instruction"
+  }
+]

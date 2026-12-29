@@ -1,0 +1,62 @@
+.guide-top{background:linear-gradient(0deg,var(--ink),transparent 29%),linear-gradient(90deg,#06060ce6,#09090a12),url(clouds.webp) center 65%/cover;padding:clamp(130px,12vw,190px) 0 clamp(72px,8vw,135px)}
+.guide-top .wrap,.guide-grid{max-width:1100px}
+.product{display:inline-flex;align-items:center;gap:10px;font-weight:500;letter-spacing:-.02em;color:#f9f8ff}
+.product span{color:#afacbc;padding:0 3px}
+.guide-top h1{font-size:clamp(62px,7.7vw,116px);font-weight:500;line-height:1.06;letter-spacing:-.06em;margin:17px 0 22px}
+.guide-top p{max-width:530px;font-size:clamp(19px,1.5vw,24px);line-height:1.4;letter-spacing:-.02em;text-wrap:pretty;color:#e0dfe8}
+.guide-grid{display:grid;grid-template-columns:minmax(170px,24%) minmax(0,1fr);gap:clamp(35px,8vw,138px);align-items:start;padding:30px 0 110px}
+.guide aside{position:sticky;top:48px}
+.guide aside h2{font-size:16px;letter-spacing:0;font-weight:600;margin-bottom:21px}
+.toc{display:grid;gap:13px;color:#b9b8c1;line-height:1.35;font-size:16px}
+.toc a{width:fit-content;padding:2px 0}
+.toc a:hover,.toc a[aria-current]{color:var(--lav)}
+.guide article{min-width:0;max-width:730px;color:#cbcbd3;font-size:18px;letter-spacing:-.01em;line-height:1.65}
+.guide article h2,.guide article h3,.guide strong,summary{color:var(--text)}
+.guide article h2{font-size:clamp(36px,3.25vw,52px);letter-spacing:-.044em;margin-bottom:26px;line-height:1.08}
+.guide article h3{font-size:clamp(23px,2vw,30px);font-weight:500;letter-spacing:-.028em;line-height:1.25;margin-top:36px}
+.guide article strong{font-weight:600}
+.guide section+section{margin-top:55px;border-top:1px solid var(--line);padding-top:53px;scroll-margin-top:6px}
+.guide p+p,.guide article .button,.guide h3+p,.guide article ol{margin-top:21px}
+.guide article li+li{margin-top:16px}
+.guide article ol{padding-left:27px}
+.guide article li{padding-left:8px}
+.guide article li::marker{color:var(--lav);font-weight:500}
+.guide article p a:hover,.guide article li a:hover{color:#fff}
+.guide article pre{margin:22px 0;border:1px solid #3c3a41;border-radius:14px;padding:18px 20px;line-height:1.5;background:#161618;user-select:all;white-space:pre-wrap}
+.guide .hash code{color:#dccfff}
+.guide code{overflow-wrap:anywhere;white-space:pre-wrap}
+.guide article details p{padding:0 0 22px}
+.guide article summary{font-size:21px}
+.guide .callout{padding:3px 0 3px 22px;border-left:2px solid var(--lav)}
+.guide figure{margin:30px 0 23px;background:radial-gradient(ellipse at top left,#423d5388,transparent),#1b1a21;border-radius:20px;padding:40px 14px 24px}
+.guide figure img{width:min(100%,400px);height:auto;margin:auto;display:block;filter:drop-shadow(0 12px 15px #06060945)}
+.guide figcaption{font-size:15px;text-align:center;color:#d9d6e9;margin-top:23px}
+@media(max-width:760px),(max-height:515px){
+ .guide-grid{display:block;padding:8px 0 66px}
+ .guide aside{position:static;padding:0 0 36px;margin-bottom:42px;border-bottom:1px solid var(--line)}
+ .guide .toc{grid-template-columns:repeat(2,minmax(0,1fr));font-size:15px;gap:12px 18px}
+ .guide-top{padding:112px 0 70px;background-image:linear-gradient(0deg,var(--ink),transparent 32%),linear-gradient(90deg,#06060cc9,#09090a75),url(clouds.webp);background-position:63% 70%}
+ .guide article{font-size:17px}
+ .guide article summary{font-size:19px}
+ .guide article pre{padding:14px}
+ .guide section+section{margin-top:38px;padding-top:39px}
+ .guide aside h2{margin-bottom:16px}
+}
+@media(max-width:420px){
+ .guide article ol{padding-left:19px}
+ .guide article li{padding-left:5px}
+ .guide .toc{gap:12px;font-size:14px}
+ .guide .button{padding-inline:17px}
+ .guide .product{font-size:15px}
+}
+@media print{
+ .guide .mast,.guide .button,.guide aside,.guide footer{display:none}
+ .guide-top{padding:30px 0;background:none}
+ .guide-grid{display:block}
+ .guide *{color:black!important}
+ .guide pre{background:white!important}
+ .guide summary{list-style:none}
+ .guide article section{break-inside:auto}
+ .guide h2,.guide h3,.guide summary{break-after:avoid}
+ .guide article{max-width:none;font-size:11pt}
+}

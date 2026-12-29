@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; connect-src 'none'; form-action 'none'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080912">
+<meta name="description" content="Install Canopy on Windows, try a local command, connect your own Gemini Live key, and choose what to share. A guide from Bodhin Industries.">
+<link rel="canonical" href="https://bodhin.org/canopy/setup.html">
+<link rel="icon" href="cloud.svg" type="image/svg+xml">
+<link rel="preload" href="instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<script src="canopy.js" defer></script>
+<title>Setting up Canopy | Bodhin Industries</title>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <a class="brand" href="/canopy/"><img alt="" width="36" height="36" src="bodhin.png">Bodhin Industries</a>
+  <button class="nav-switch" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><i></i><i></i></button>
+  <nav id="navigation" aria-label="Main">
+    <a href="./">Canopy</a>
+    <a href="#gemini">Gemini setup</a>
+    <a class="out" href="https://github.com/bodhinsshop-oss/Canopy">GitHub</a>
+    <a class="support-link" href="./#support"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20 4 12C-2 5 7 0 12 6c5-6 14-1 8 6Z"/></svg>Support</a>
+  </nav>
+</header>
+<main id="main">
+  <div class="guide-top">
+    <div class="wrap">
+      <a class="product" href="./"><img src="cloud.svg" alt="" width="40" height="40">Canopy <span> / </span> Windows x64</a>
+      <h1>Get set up.</h1>
+      <p>Try a local command first. Connect Gemini Live to ask questions about your screen.</p>
+    </div>
+  </div>
+  <div class="wrap guide-grid">
+    <aside>
+      <h2>On this page</h2>
+      <div class="toc">
+        <a href="#install">Install Canopy</a>
+        <a href="#verify">Check your download</a>
+        <a href="#first">Try a local command</a>
+        <a href="#gemini">Connect Gemini Live</a>
+        <a href="#sharing">Share a window</a>
+        <a href="#privacy">Privacy and controls</a>
+        <a href="#help">Troubleshooting</a>
+        <a href="#remove">Update or uninstall</a>
+      </div>
+    </aside>
+    <article aria-label="Canopy setup instructions">
+      <section id="install">
+        <h2>Install Canopy</h2>
+        <p>Use a 64-bit Intel or AMD PC with Windows 11, or Windows 10 with .NET Framework 4.8. Allow about 1 GB of free space. You’ll need an internet connection for setup.</p>
+        <a class="button light download" href="https://github.com/bodhinsshop-oss/Canopy/releases/download/v1.0.0/Canopy-Setup.exe"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 0h7.4v7.4H0zM8.6 0H16v7.4H8.6zM0 8.6h7.4V16H0zM8.6 8.6H16V16H8.6z"/></svg>Download for Windows</a>
+        <ol>
+          <li>Save <strong>Canopy-Setup.exe</strong> and <a href="#verify">verify the file</a>. This release is unsigned. Windows may show an unknown publisher warning.</li>
+          <li>Open the verified installer. Choose whether to add a desktop shortcut, then select <strong>Install Canopy</strong>. It downloads about 178 MB from Python.org, PyPI and Alpha Cephei and checks each file. You don’t need to install Python yourself.</li>
+          <li>Leave <strong>Open Canopy</strong> selected when setup finishes. The first time you open it, the quick tour shows you the toolbar. You can replay it from the three-dot menu.</li>
+        </ol>
+      </section>
+      <section id="verify">
+        <h2>Check your download</h2>
+        <p>In File Explorer, open the folder containing the installer. Open PowerShell in that folder and run this read-only command.</p>
+        <pre><code>Get-FileHash .\Canopy-Setup.exe -Algorithm SHA256</code></pre>
+        <p>Compare all 64 characters with the v1.0.0 checksum below and the <a href="https://github.com/bodhinsshop-oss/Canopy/releases/download/v1.0.0/SHA256SUMS.txt">checksum on GitHub</a>. Upper and lower case are equivalent.</p>
+        <pre class="hash"><code id="checksum">e7d55db89a979d71dbbf82378937c580655de7fa6e1c6908b4482a9f2e5ec105</code></pre>
+        <p>A matching hash checks that the files are identical. It cannot establish who signed the file. If the numbers differ or security software blocks the installer, stop and check the <a href="https://github.com/bodhinsshop-oss/Canopy/releases/tag/v1.0.0">release page</a>. Keep Windows protection enabled.</p>
+      </section>
+      <section id="first">
+        <h2>Try a local command</h2>
+        <p>Click the cloud or press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F9</kbd>. Type <code>/note Hello from Canopy</code> and press Enter. You should see a note on your screen. Remove it with <code>/clear marks</code>.</p>
+        <figure><img src="toolbar.png" alt="The Canopy command field above the window selector and Ask each time control." width="712" height="236"><figcaption>The window selector sits below the command field.</figcaption></figure>
+        <p>Start a command with a slash to run it locally. For offline English voice commands, choose <strong>Local voice</strong> and speak without the slash. Local commands run immediately. See the <a href="https://github.com/bodhinsshop-oss/Canopy/blob/main/docs/commands.md">command guide</a> for examples.</p>
+        <p class="callout"><strong>To stop, press Esc twice within one second</strong> or click the square on the toolbar. This ends the session and cancels queued actions. It cannot undo a click or retract information already sent.</p>
+      </section>
+      <section id="gemini">
+        <h2>Connect Gemini Live</h2>
+        <p>Canopy is free. The optional Gemini backend uses your own Google project. Google may charge for API use. Canopy connects directly to Google, so you don’t need to host a server.</p>
+        <h3>Check eligibility and costs</h3>
+        <p>Use Gemini only if you’re 18 or older, using it for professional or business purposes in a <a href="https://ai.google.dev/gemini-api/docs/available-regions">supported region</a>. The EEA, UK and Switzerland require paid service for this integration. Review <a href="https://ai.google.dev/gemini-api/terms">Google’s terms</a> and <a href="https://ai.google.dev/gemini-api/docs/pricing">API pricing</a>. You can keep using local features without a key.</p>
+        <h3>Create a key in Google AI Studio</h3>
+        <ol>
+          <li>Sign in to <a href="https://aistudio.google.com/apikey">Google AI Studio’s API Keys page</a> with an eligible account. Review the terms for your organization before accepting.</li>
+          <li>In <strong>Projects</strong>, create a separate project for Canopy or import one you control. A new account may already have a default project. Check which project will receive the usage.</li>
+          <li>On <strong>API Keys</strong>, select <strong>Create API key</strong>, choose that project and give the key a recognizable name. Use the default Gemini authorization key. Keep the Generative Language API restriction in place. See <a href="https://ai.google.dev/gemini-api/docs/api-key">Google’s key guide</a> if your screen looks different.</li>
+          <li>Check the project’s rate limits, available models and billing status. Review pricing before enabling billing. A budget alert may warn you about costs without stopping usage.</li>
+          <li>Copy the key. Only paste it into Canopy’s key field. Never paste it into a chat, prompt, issue report or website form.</li>
+        </ol>
+        <h3>Verify it in Canopy</h3>
+        <p>Open <strong>… → Settings → Connect key</strong> or use the last step of the quick tour. Paste the key and confirm your eligibility. Click <strong>Verify and save</strong>. Canopy asks Google which Live models are available. This check does not share your screen or microphone.</p>
+        <p>When the dialog closes, Settings should show a model name. Leave automatic sharing unchecked and choose <strong>Save settings</strong>. The key is encrypted for your Windows account. Clear any clipboard history that contains a copy.</p>
+      </section>
+      <section id="sharing">
+        <h2>Share one window</h2>
+        <p>By default, Automatic and Direct modes work across all connected displays in their Windows layout. To try Live with just one window, start here.</p>
+        <ol>
+          <li>Open a blank Notepad window. Type “Packing list” and a few sample items. Keep private information out of the window.</li>
+          <li>Choose <strong>… → Pointer mode</strong>. Find the Notepad window and select <strong>Pin window</strong>. Check its name under the command field.</li>
+          <li>Choose <strong>… → Live sharing → Window only</strong>. Wait for the connection, then type “What’s the heading in this window?” without a slash. You should get an answer about the packing list.</li>
+          <li>For voice, choose <strong>Window + mic</strong> when starting. The mic control can also start a voice session. Both Ctrl keys together are a shortcut to start sharing with the microphone or stop an active session.</li>
+          <li>Keep <strong>Ask each time</strong> selected. Read the whole command, including any steps joined by “then”. Choose <strong>Approve once</strong> or <strong>Skip</strong>. Stop when you’re done.</li>
+        </ol>
+        <h3>Work across monitors</h3>
+        <p>Choose <strong>… → Pointer mode → Automatic</strong> to leave a pinned window. With multiple monitors connected, open <strong>… → Display → All displays</strong> if you previously chose just one. Otherwise you can skip the display menu.</p>
+        <p>Choose <strong>… → Live sharing</strong>. Check how many displays are included. Choose <strong>Screens only</strong> for text or <strong>Screens + mic</strong> for voice. Pick a single display in the Display menu to limit what Google sees. Changing the shared layout ends the session. Start Live again when you’re ready.</p>
+      </section>
+      <section id="privacy">
+        <h2>Privacy and controls</h2>
+        <p>On a fresh install, Canopy opens idle. No account is needed for local commands. It uses Windows keyboard and mouse hooks for shortcuts, stopping and input coordination. Offline voice uses the Vosk model on your PC.</p>
+        <p>While Live runs, Google receives frames of your selected view, prompts, instructions, relevant app names, tool results and any mic audio you choose to send. Google may use unpaid content for product improvement and human review. Only share content you have permission to share.</p>
+        <p><strong>Check every shared screen.</strong> Notifications and other apps can be visible on all connected displays. After you confirm a layout, the voice shortcut can reuse it until Canopy closes. Pinned windows can still be captured when covered. Muting the mic or typing a slash command leaves Live sharing on. Stop before opening private material.</p>
+        <p>Saved preferences carry over. <strong>Approve all</strong> allows future actions without a prompt and stays on across restarts. Web pages can mislead AI, and speech recognition can be wrong. Handle passwords, permissions, payments, messages and destructive changes yourself.</p>
+        <p>Canopy has no built-in analytics or session archive. The app stores preferences in <code>%LOCALAPPDATA%\Canopy</code>. Windows DPAPI encrypts the saved key, but software running as you may be able to read it. Custom instructions are plain text. See <a href="https://github.com/bodhinsshop-oss/Canopy/blob/main/docs/privacy.md">all privacy notes</a>.</p>
+      </section>
+      <section id="help">
+        <h2>Troubleshooting</h2>
+        <details><summary>Setup stopped downloading</summary><p>Check disk space and your internet connection. Setup must reach www.python.org, files.pythonhosted.org and alphacephei.com. Try again using the official release. If verification fails repeatedly, report the component name without sending private data.</p></details>
+        <details><summary>The key won’t verify</summary><p>For a new key, wait a minute before retrying. For errors 400 or 401, check the key and project. For 403, check region, project access, API permissions and billing. For 429, check the project’s quota and wait for it to reset. If no Live models are listed, check model access with Google. Reconnect to refresh the model selection.</p></details>
+        <details><summary>Live can’t see a window</summary><p>Restore it from the taskbar, check the selected window and pin it again. Protected video and elevated apps may block capture or control. Canopy can use compatibility capture. It stops if it cannot capture a pinned window.</p></details>
+        <details><summary>The microphone or shortcut doesn’t work</summary><p>Check the default input under Windows Sound settings and microphone access for desktop apps in Windows Privacy settings. If the keyboard shortcut is in use, open Canopy from the tray and pick another shortcut in Settings.</p></details>
+        <details><summary>Canopy clicked the wrong thing</summary><p>Press Esc twice, check the app and undo changes manually where possible. Keep Ask each time on. Pin a single window and use exact field names for the next attempt. Contact <a href="mailto:bodhin@bodhin.org">Bodhin Industries</a> with a description that leaves out personal data and keys.</p></details>
+      </section>
+      <section id="remove">
+        <h2>Update or uninstall</h2>
+        <p>Quit from the tray before running a newer <a href="https://github.com/bodhinsshop-oss/Canopy/releases">official release</a>. Settings survive updates. Review automatic sharing and approval preferences when moving from an older build.</p>
+        <p>To disconnect, select <strong>Settings → Forget key → Save settings</strong>. Revoke the key separately in Google AI Studio. For a full uninstall, quit Canopy and choose <strong>Windows Settings → Apps → Installed apps → Canopy → Uninstall</strong>. Preferences remain for a reinstall. To reset them, remove Canopy’s preferences file from its settings folder after quitting.</p>
+        <a class="button glass" href="./">← Back to Canopy</a>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="wrap">
+ <a class="brand" href="/canopy/"><img src="bodhin.png" alt="" width="32" height="32">Bodhin Industries</a>
+ <div><a href="./">Canopy</a><a href="#privacy">Privacy</a><a href="https://github.com/bodhinsshop-oss/Canopy">GitHub ↗</a><a href="mailto:bodhin@bodhin.org">Contact</a></div>
+ <small>© 2026 Bodhin Industries. Canopy is an independent project. Google and Microsoft do not sponsor or endorse it.</small>
+</footer>
+</body>
+</html>

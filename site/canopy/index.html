@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; connect-src 'none'; form-action 'none'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080912">
+<meta name="description" content="Canopy is a free, open-source native Windows assistant by Bodhin Industries. Type or speak to work in your apps with Gemini Live, or use local commands offline.">
+<meta property="og:title" content="Canopy by Bodhin Industries">
+<meta property="og:description" content="A little cloud that clicks, types and reads your screen with you. Free for Windows.">
+<meta property="og:image" content="https://ai.bodhin.org/canopy/clouds.webp">
+<meta property="og:url" content="https://ai.bodhin.org/canopy/">
+<link rel="canonical" href="https://bodhin.org/canopy/">
+<link rel="icon" href="cloud.svg" type="image/svg+xml">
+<link rel="preload" href="instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="clouds.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script src="canopy.js" defer></script>
+<title>Canopy by Bodhin Industries | A native Windows assistant</title>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <a class="brand" href="/canopy/"><img alt="" width="36" height="36" src="bodhin.png">Bodhin Industries</a>
+  <button class="nav-switch" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><i></i><i></i></button>
+  <nav id="navigation" aria-label="Main">
+    <a href="#demo">How it works</a>
+    <a href="setup.html">Setup</a>
+    <a class="out" href="https://github.com/bodhinsshop-oss/Canopy">GitHub</a>
+    <a class="support-link" href="#support"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20 4 12C-2 5 7 0 12 6c5-6 14-1 8 6Z"/></svg>Support</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="name">
+  <div class="sky"></div>
+  <canvas class="air" aria-hidden="true"></canvas>
+  <div class="intro">
+    <a class="hero-mark" aria-label="Preview the Canopy toolbar" href="#demo"><img src="cloud.svg" alt="" width="84" height="84"><span>Canopy<i></i><i></i><i></i><i></i><i></i></span></a>
+    <h1 id="name">Canopy</h1>
+    <p>Tell your PC what to do.<br>Canopy clicks, types and reads the screen with you.</p>
+    <div class="actions">
+      <a class="button light download" href="https://github.com/bodhinsshop-oss/Canopy/releases/download/v1.0.0/Canopy-Setup.exe"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 0h7.4v7.4H0zM8.6 0H16v7.4H8.6zM0 8.6h7.4V16H0zM8.6 8.6H16V16H8.6z"/></svg>Download for Windows</a>
+      <a class="button glass" href="#demo"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="m4 2 10 6-10 6Z"/></svg>See it work</a>
+    </div>
+    <a class="release-note" href="setup.html#install">Free &amp; open source <span>·</span> Windows x64 <span>·</span> v1.0.0</a>
+  </div>
+  <div class="hero-foot">
+    <a href="#demo" class="down"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v16m-6-6 6 6 6-6"/></svg>Scroll to explore</a>
+    <span>Native for Windows <i></i> Gemini Live backend</span>
+  </div>
+</section>
+<section id="demo" class="demo wrap" aria-labelledby="demo-heading">
+  <div class="section-top">
+    <h2 id="demo-heading">A little help.<br><em>Right where you work.</em></h2>
+    <p>Hover to open Canopy. Type a request or turn on the mic. Watch it work in the window you choose.</p>
+  </div>
+  <div class="demo-controls">
+    <div role="group" aria-label="Choose an example" class="scenario">
+      <button data-mode="fill" aria-pressed="true">Fill a form</button>
+      <button data-mode="mark" aria-pressed="false">Point it out</button>
+      <button data-mode="read" aria-pressed="false">Read a window</button>
+    </div>
+    <button id="play" aria-label="Pause example"><span class="play-icon"></span><span class="play-label">Pause</span></button>
+  </div>
+  <div class="stage" role="group" data-mode="fill" data-step="0" aria-label="Interactive simulation of Canopy in a sample packing app">
+    <div class="desk-grid"></div>
+    <div class="stage-bar" aria-hidden="true"><img src="cloud.svg" alt="">Canopy <i></i><span id="bar-state">Window only</span><span class="wave"><b></b><b></b><b></b><b></b><b></b></span></div>
+    <div class="packing">
+      <div class="chrome"><span class="file-icon"></span>Packing desk<span class="window-buttons" aria-hidden="true">− &nbsp; □ &nbsp; ×</span></div>
+      <div class="sheet">
+        <div class="order">
+          <div class="order-title">Order card <small>#1048</small></div>
+          <div class="product-art" aria-hidden="true">
+            <svg viewBox="0 0 144 112" fill="none">
+              <defs><linearGradient id="box" x2="0" y2="1"><stop stop-color="#dccfff"/><stop offset="1" stop-color="#b39ce9"/></linearGradient></defs>
+              <path d="m9 83 64-29 63 30-63 25Z" fill="#c8bce2" opacity=".51"/>
+              <path d="M18 33 71 8l54 25-53 26Z" fill="#eee8ff" stroke="#635280" stroke-linejoin="round"/>
+              <path d="m18 33 54 26v43L18 77Z" fill="url(#box)" stroke="#635280" stroke-linejoin="round"/>
+              <path d="M125 33 72 59v43l53-25Z" fill="#9d88d1" stroke="#635280" stroke-linejoin="round"/>
+              <path d="m50 18 54 25v16l-11 5V48L39 23Z" fill="#f9f7ff" stroke="#635280"/>
+              <path d="m29 55 27 13v15L29 70Z" fill="#fbf9ff" stroke="#635280"/>
+              <path d="m34 62 15 7m-15-3 9 4" stroke="#635280" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="pair">Item <strong>Willow</strong></div>
+          <div class="pair">Units <strong id="quantity">26<svg class="circle" viewBox="0 0 92 50" aria-hidden="true"><path d="M71 10 C46 -3 8 8 8 26 C8 49 79 49 84 23 C87 7 50 0 30 8"/></svg></strong></div>
+        </div>
+        <div class="slip">
+          <div class="form-title">New packing slip</div>
+          <div class="fake-label">Item</div><div id="item" class="input-demo"></div>
+          <div class="fake-label">Units</div><div id="units" class="input-demo"></div>
+          <div id="review" class="review-demo">Review</div>
+        </div>
+        <div class="success"><span>✓</span><strong>Ready to review</strong><small>Willow &nbsp; · &nbsp; 26 units</small></div>
+        <div class="point" aria-hidden="true"><svg viewBox="0 0 30 34"><path d="M3 3 27 16 16 18l5 10-6 3-5-11-7 7Z"/></svg><span></span></div>
+
+      </div>
+    </div>
+    <div class="prompt"><img src="cloud.svg" alt=""><span id="request">Fill in the packing slip from this order.</span></div>
+  </div>
+  <div class="caption"><span id="example-text">Canopy copies the item and quantity into the form. You review the result.</span><span>Simulated demo · No screen access</span></div>
+  <noscript>The animation needs JavaScript. The sample shows Canopy copying Willow and 26 from the order card into a packing slip.</noscript>
+</section>
+<section class="safety" id="control" aria-labelledby="controls-title">
+  <div class="wrap safety-wrap">
+    <div class="safety-copy">
+      <h2 id="controls-title">You pick<br><em>the window.</em></h2>
+      <p>Canopy starts idle. Work across all your monitors at once, choose one display or pin a single window. Your mic stays off until you turn it on.</p>
+      <p>Review each proposed Live action, including any steps grouped together. Press <kbd>Esc</kbd> <kbd>Esc</kbd> to stop. Actions already sent to an app still count.</p>
+      <a href="setup.html#privacy" class="arrow">Read about privacy</a>
+    </div>
+    <div class="scope" data-scope="window">
+      <div class="scene" aria-hidden="true">
+        <div class="paper other"><div></div><i></i><i></i><i></i><i></i></div>
+        <div class="paper selected">
+          <div><span></span>Notes</div>
+          <b>Design review</b><i></i><i></i><i></i>
+        </div>
+        <div class="bounds"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="switch" role="group" aria-label="Preview sharing scope">
+        <button aria-pressed="true" data-scope="window">One window</button><button aria-pressed="false" data-scope="screen">Full display</button>
+      </div>
+      <p class="scope-note" aria-live="polite">Only the Notes window is in the example capture.</p>
+    </div>
+  </div>
+</section>
+<section class="wrap getting" aria-labelledby="start-title">
+  <div class="section-top">
+    <h2 id="start-title">Start local.<br><em>Add Gemini when ready.</em></h2>
+    <p>Canopy is free. For screen reasoning and open-ended voice requests, connect your own Google AI Studio key. Google’s usage limits and charges may apply.</p>
+  </div>
+  <ol class="steps">
+    <li><span>01</span><h3>Run the installer</h3><p>Install for your Windows account, then follow the built-in quick tour. No separate Python setup.</p></li>
+    <li><span>02</span><h3>Try a local command</h3><p>Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F9</kbd> and type <code>/list apps</code> to see your open windows.</p></li>
+    <li><span>03</span><h3>Connect your key</h3><p>Open Settings, choose Connect key, then verify it with Google. Choose Live sharing when you’re ready.</p></li>
+  </ol>
+  <a class="button light" href="setup.html">Open the setup guide <span>↗</span></a>
+</section>
+<section class="faq wrap" aria-labelledby="questions">
+  <h2 id="questions">Good to know</h2>
+  <div>
+    <details><summary>Can I use more than one monitor?</summary><p>Yes. Canopy follows your Windows display layout, so you can move between apps without picking a screen. Live asks before sharing multiple screens with Google. To share less, choose one display or pin a window.</p></details>
+    <details><summary>What can I use offline?</summary><p>After installation, local commands can open apps, type text, scroll, read visible labels and draw marks. Local voice understands short English commands. Open-ended conversation and screen reasoning use Gemini Live.</p></details>
+    <details><summary>Who can use Gemini Live?</summary><p>Gemini API access is for eligible adults 18 or older building for professional or business use in supported regions. Paid service is required in the EEA, Switzerland and the UK. Check <a href="https://ai.google.dev/gemini-api/terms">Google’s terms</a> before connecting.</p></details>
+    <details><summary>Where does my data go?</summary><p>Live sends frames of your selection, prompts, instructions, tool results and optional microphone audio directly to Google. Google may use free-tier content for product improvement and human review. Keep confidential material out of view. <a href="setup.html#privacy">See all data flows</a>.</p></details>
+    <details><summary>Can it make mistakes?</summary><p>Yes. It can misread labels or interact with the wrong control. Keep payments, passwords and sensitive actions manual. A pinned window can still contain private information. Watch each action and stop if it goes off track.</p></details>
+    <details><summary>Is the installer signed?</summary><p>This release is unsigned. Windows may show an unknown publisher warning. Check the <a href="setup.html#verify">published SHA-256</a> before opening it. You can also <a href="https://github.com/bodhinsshop-oss/Canopy">review or build the MIT-licensed source</a>.</p></details>
+  </div>
+</section>
+<section id="support" class="support" aria-labelledby="support-title">
+  <svg class="flight" viewBox="0 0 1440 134" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path class="wake" pathLength="1" d="M0 104 C255 133 453 9 558 54 S596 120 590 80 S634 57 704 89 M736 89 C850 29 941 81 1059 79 S1329 15 1440 52"/>
+    <path class="heart" pathLength="1" d="M720 92 C703 79 686 60 701 51 Q712 45 720 59 Q729 45 740 51 C755 61 738 79 720 92Z"/>
+  </svg>
+  <div class="wrap">
+    <h2 id="support-title">Help keep Canopy free.</h2>
+    <p>I’m Bodhin. I fund Canopy myself and release it for free. If it saves you time, a coffee helps me keep building and testing it. Thank you for trying it.</p>
+    <a class="button light" href="https://buymeacoffee.com/bodhin">Buy me a coffee <span>↗</span></a>
+  </div>
+</section>
+</main>
+<footer class="wrap">
+ <a class="brand" href="/canopy/"><img src="bodhin.png" alt="" width="32" height="32">Bodhin Industries</a>
+ <div><a href="setup.html">Setup</a><a href="setup.html#privacy">Privacy</a><a href="https://github.com/bodhinsshop-oss/Canopy">GitHub ↗</a><a href="mailto:bodhin@bodhin.org">Contact</a></div>
+ <small>© 2026 Bodhin Industries. Canopy is an independent project. Google and Microsoft do not sponsor or endorse it.</small>
+</footer>
+</body>
+</html>
