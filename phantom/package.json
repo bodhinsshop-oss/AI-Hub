@@ -1,0 +1,36 @@
+{
+  "name": "@bodhin-industries/phantom",
+  "version": "0.2.0",
+  "description": "Local output checks for AI coding tools",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "phantom": "cli.mjs"
+  },
+  "exports": {
+    ".": "./core.mjs",
+    "./server": "./server.mjs"
+  },
+  "files": [
+    "adapters.mjs",
+    "cli.mjs",
+    "core.mjs",
+    "alignment.mjs",
+    "arithmetic.mjs",
+    "claims.mjs",
+    "effects.mjs",
+    "coefficients.mjs",
+    "context.mjs",
+    "facts.mjs",
+    "outcomes.mjs",
+    "references.mjs",
+    "revisions.mjs",
+    "signals.mjs",
+    "results.mjs",
+    "measurements.mjs",
+    "server.mjs"
+  ]
+}

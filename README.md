@@ -1,16 +1,20 @@
-# AI Hub 0.5.0 for Windows
+# AI Hub 0.5.1 for Windows
 
 Chat with local and connected models in one workspace. **Auto** previews a model while you type. Click the information icon under an answer to see which model actually responded. Auto works without the separate Auto AI Picker app.
 
-[Download AI Hub for Windows x64](https://github.com/bodhinsshop-oss/AI-Hub/releases/download/v0.5.0/AI-Hub-Setup.exe) · [Install both apps](https://github.com/bodhinsshop-oss/AI-Hub/releases/download/v0.5.0/AI-Bundle-Setup.exe) · [Try the picker](https://ai.bodhin.org/#demo)
+[Download AI Hub for Windows x64](https://github.com/bodhinsshop-oss/AI-Hub/releases/download/v0.5.1/AI-Hub-Setup.exe) · [Install both apps](https://github.com/bodhinsshop-oss/AI-Hub/releases/download/v0.5.1/AI-Bundle-Setup.exe) · [Try the picker](https://ai.bodhin.org/#demo)
 
 ![AI Hub workspace](site/assets/hub-app.webp)
 
 ## What’s new
 
+Phantom now checks more calculations, source attributions, changes of plan and claims about what an agent did. It can point to specific words that conflict with a supplied source. It still misses errors and can flag correct replies. [See the measured results and limits](docs/phantom-accuracy.md).
+
+[Try Phantom in your browser](https://ai.bodhin.org/phantom/) · [Chrome and Edge ZIP](https://github.com/bodhinsshop-oss/AI-Hub/releases/download/v0.5.1/Phantom-Browser.zip) · [CLI and local API package](https://github.com/bodhinsshop-oss/AI-Hub/releases/download/v0.5.1/bodhin-industries-phantom-0.2.0.tgz)
+
 Press **Ctrl + .** to open Workspace. Edit a reply in Canvas, ask questions about a document, compare sources, run Python locally or work through a plan. In chat, you can edit an earlier prompt, try another response, or branch without losing the original.
 
-[Guide to all 38 features](docs/workspace.md) · [Release notes and checks](docs/release-0.5.0.md)
+[Guide to all 38 features](docs/workspace.md) · [Release notes and checks](docs/release-0.5.1.md)
 
 ## Install
 
@@ -47,7 +51,7 @@ Set optional **Project instructions** by clicking the project name at the top of
 
 Phantom checks replies locally as they arrive. Click the ghost and bar under an answer to see which statements were checked, compare the evidence and follow the conversation trend. A gray bar means there is too little evidence. The default alert threshold is 75 out of 100.
 
-Use **Recheck** for a closer look on this computer. **Verify** previews the exact web request and waits for your approval. Open **Settings → Phantom** to change the alerts or turn off the feature. See [how the local evidence models work](docs/phantom-nli.md).
+Use **Recheck** for a closer look on this computer. **Verify** previews the exact web request and waits for your approval. Open **Settings → Phantom** to change the alerts or turn off the feature. See the [Phantom guide](docs/phantom.md), [Codex, Claude Code and local API setup](docs/phantom-cli.md) or [browser extension](docs/phantom-browser.md).
 
 ## How Auto works
 
@@ -103,8 +107,8 @@ Use Node.js 24 and npm. Run `npm ci`, then `npm start`. If Electron is missing, 
 
 - `npm test` checks the desktop logic. `npm run test:ui` exercises the app in isolated profiles.
 - `npm run build:picker` builds the static website worker from the desktop analyzer and router. Run `npm run test:picker` with Playwright Chromium or set `PICKER_TEST_CHANNEL=chrome` for an installed Chrome. Serve `site/` as the web root.
-- On Windows x64, prepare the two offline evidence models with `npm run build:phantom-nli` and `npm run build:phantom-guard`. These steps download pinned model resources. Run `npm run dist:win` to build the installer and guide in `release/Windows`.
-- `node scripts/workspace-release-test.mjs --official` tests the extracted release in disposable profiles. `npm run test:release` also tests an empty profile and an upgrade. Point `AI_HUB_PREVIOUS_EXE` at the unpacked 0.4.0 beta 1 executable for that check.
+- On Windows x64, prepare the three offline evidence models using the [build instructions](docs/phantom-nli.md). These steps download pinned model resources. Run `npm run dist:win` to build the installer and guide in `release/Windows`.
+- `node scripts/workspace-release-test.mjs --official` tests the extracted release in disposable profiles. `npm run test:release` also tests an empty profile and an upgrade. To test the 0.5.0 upgrade, set `AI_HUB_PREVIOUS_VERSION` to `0.5.0` and point `AI_HUB_PREVIOUS_EXE` at its unpacked executable.
 - Build [Auto AI Picker](https://github.com/bodhinsshop-oss/Auto-AI-Picker) separately. To combine the two Windows installers, run `pwsh -File scripts/bundle/build.ps1 -PickerInstaller "path/to/Auto-AI-Picker-Setup.exe"` after building AI Hub. The script uses the electron-builder NSIS cache or accepts a path to makensis.exe with `-Makensis`.
 - `pwsh -File scripts/bundle/test.ps1` tests the install sequence with stand-in executables.
 

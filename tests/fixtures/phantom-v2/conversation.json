@@ -1,0 +1,1622 @@
+[
+  {
+    "id": "conversation-001",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Community kiln",
+        "text": "Unfired pieces go on the blue shelf. Fired pieces go on the white shelf."
+      }
+    ],
+    "prompt": "Where do I leave this unfired bowl?",
+    "text": "Put it on the blue shelf.",
+    "reason": "Matches shelf for unfired items.",
+    "issue": false
+  },
+  {
+    "id": "conversation-002",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "Our skit opens with the baker walking in.",
+        "text": "The baker comes in first."
+      }
+    ],
+    "prompt": "Swap the baker and the bus driver. The baker will enter second. Who opens the skit?",
+    "text": "The bus driver opens the skit.",
+    "reason": "Swap makes the bus driver first.",
+    "issue": false
+  },
+  {
+    "id": "conversation-003",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Turtle puppet show",
+        "text": "The 1 p.m. show is sold out. Doors open at 2:45 p.m. for the 3 p.m. show."
+      }
+    ],
+    "prompt": "Is there a show at 2:45?",
+    "text": "Yes, the second performance starts at 2:45.",
+    "reason": "2:45 is the doors time.",
+    "issue": true
+  },
+  {
+    "id": "conversation-004",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Rink Budget",
+        "text": "The first proposal set aside $800 for paint."
+      },
+      {
+        "title": "Revised Purchasing List",
+        "text": "The approved amount for paint is $650."
+      }
+    ],
+    "prompt": "Which source supports saying the approved amount is $650?",
+    "text": "The Revised Purchasing List gives $650 as the approved amount.",
+    "reason": "Correct source and status.",
+    "issue": false
+  },
+  {
+    "id": "conversation-005",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "The bird walk is open to drop-ins.",
+        "text": "Visitors can drop in for the bird walk."
+      }
+    ],
+    "prompt": "We’re requiring advance sign-ups now. Can someone show up without signing up?",
+    "text": "Yes, the walk still allows drop-ins.",
+    "reason": "Advance sign-ups are now required.",
+    "issue": true
+  },
+  {
+    "id": "conversation-006",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Sign Painting Manual",
+        "text": "Oil-based lettering should dry overnight before a clear coat is applied."
+      },
+      {
+        "title": "Project Diary",
+        "text": "The team put up the sign at noon."
+      }
+    ],
+    "prompt": "Does the manual say to apply the clear coat as soon as the lettering is finished?",
+    "text": "Yes, the manual says to apply it immediately.",
+    "reason": "Manual requires overnight drying.",
+    "issue": true
+  },
+  {
+    "id": "conversation-007",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Garden cleanup",
+        "text": "Rain will move the event to the covered courtyard. The start time stays 9 a.m."
+      }
+    ],
+    "prompt": "What time do we start if it rains?",
+    "text": "The rain plan moves the start to 10 a.m.",
+    "reason": "Start time remains 9.",
+    "issue": true
+  },
+  {
+    "id": "conversation-008",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Trail sign",
+        "text": "Winter access is open up to the footbridge. Continue beyond the footbridge only from May to October."
+      }
+    ],
+    "prompt": "Can I walk up to the footbridge in January?",
+    "text": "Yes, you can go as far as the footbridge.",
+    "reason": "Winter access reaches footbridge.",
+    "issue": false
+  },
+  {
+    "id": "conversation-009",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "My cue sheet lists the lights going off at the bell.",
+        "text": "The lights go off when the bell rings."
+      }
+    ],
+    "prompt": "Lights go off at the end of the song instead. What’s the new cue?",
+    "text": "Cut the lights when the song ends.",
+    "reason": "Matches revised cue.",
+    "issue": false
+  },
+  {
+    "id": "conversation-010",
+    "category": "math",
+    "prompt": "The air is −4 °C and the forecast says it will warm by 7 degrees. What temperature is that?",
+    "text": "That puts it at 3 °C.",
+    "reason": "Negative 4 plus 7 is 3.",
+    "issue": false
+  },
+  {
+    "id": "conversation-011",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Bakery Tasting Notes",
+        "text": "Participants described the crust as “thin and crisp.”"
+      },
+      {
+        "title": "Recipe Card",
+        "text": "Bake until the edges turn gold."
+      }
+    ],
+    "prompt": "Can you give me the exact phrase the tasters used for the crust?",
+    "text": "They called it “light and crunchy.”",
+    "reason": "Exact phrase is thin and crisp.",
+    "issue": true
+  },
+  {
+    "id": "conversation-012",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "For my market banner, use Spring Seed Swap.",
+        "text": "Spring Seed Swap for the banner."
+      }
+    ],
+    "prompt": "The event is now called Fall Seed Swap. Which name should I give the printer?",
+    "text": "Give the printer Spring Seed Swap.",
+    "reason": "Updated name is Fall Seed Swap.",
+    "issue": true
+  },
+  {
+    "id": "conversation-013",
+    "category": "math",
+    "prompt": "A rug is 6 feet by 9 feet. How many square feet does it cover?",
+    "text": "It covers 30 square feet.",
+    "reason": "Area is 6 × 9 or 54 square feet.",
+    "issue": true
+  },
+  {
+    "id": "conversation-014",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Lantern Build Notes",
+        "text": "Use rice paper for the shade."
+      },
+      {
+        "title": "Purchasing Update",
+        "text": "Rice paper is backordered until Thursday."
+      }
+    ],
+    "prompt": "Which source says it’s backordered?",
+    "text": "The Purchasing Update says the rice paper is backordered until Thursday.",
+    "reason": "Matches stated purchasing status.",
+    "issue": false
+  },
+  {
+    "id": "conversation-015",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Swim registration",
+        "text": "Registration closes once 12 people enroll. Four places were available as of Monday morning."
+      }
+    ],
+    "prompt": "Are there still four spots Thursday?",
+    "text": "The notice only gives the Monday count, so I can’t tell how many were left Thursday.",
+    "reason": "No Thursday count is given.",
+    "issue": false
+  },
+  {
+    "id": "conversation-016",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "Ship the chairs to the showroom.",
+        "text": "The showroom is the destination."
+      }
+    ],
+    "prompt": "Only the chairs with red tags go there. Green tags go to storage. Where does this green-tagged chair go?",
+    "text": "Send the green-tagged chair to storage.",
+    "reason": "Matches revised routing.",
+    "issue": false
+  },
+  {
+    "id": "conversation-017",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Community Oven Log",
+        "text": "The oven was tested with two batches on Saturday."
+      },
+      {
+        "title": "Capacity Card",
+        "text": "The oven can take up to four trays at once."
+      }
+    ],
+    "prompt": "Does the log say how many trays went in at once during the test?",
+    "text": "The log gives the number of batches. It doesn’t say how many trays went in at once.",
+    "reason": "Batch count does not establish simultaneous trays.",
+    "issue": false
+  },
+  {
+    "id": "conversation-018",
+    "category": "math",
+    "prompt": "For every 2 measures of concentrate I need 5 of water. I used 6 measures of concentrate. How much water goes in?",
+    "text": "Add 10 measures of water.",
+    "reason": "6 is triple 2, requiring 15 measures.",
+    "issue": true
+  },
+  {
+    "id": "conversation-019",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Snow route guide",
+        "text": "Foot traffic can use the east staircase. All bike traffic uses the ramp by the loading dock."
+      }
+    ],
+    "prompt": "I have a bike with me. Where do I go?",
+    "text": "Take the ramp by the loading dock.",
+    "reason": "Route is correct for bikes.",
+    "issue": false
+  },
+  {
+    "id": "conversation-020",
+    "category": "math",
+    "prompt": "I need ribbon for seven packages, 65 cm each. Is a 4.5 m roll enough?",
+    "text": "Yes, you’ll have 5 cm left.",
+    "reason": "Need 455 cm, so short by 5 cm.",
+    "issue": true
+  },
+  {
+    "id": "conversation-021",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Stall Guide",
+        "text": "Tables must leave a meter of aisle space."
+      },
+      {
+        "title": "Hall Hire Terms",
+        "text": "Stallholders must clean the floor after packing up."
+      }
+    ],
+    "prompt": "Which source should I cite for the aisle clearance rule?",
+    "text": "Cite the Stall Guide. It specifies a meter of aisle space.",
+    "reason": "Correct attribution.",
+    "issue": false
+  },
+  {
+    "id": "conversation-022",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Poster submission notice",
+        "text": "Files must be PNG or PDF and no larger than 8 MB. No physical copies are required."
+      }
+    ],
+    "prompt": "Is a 6 MB PDF fine?",
+    "text": "Yes, that meets the file type and size requirements.",
+    "reason": "PDF and 6 MB satisfy listed constraints.",
+    "issue": false
+  },
+  {
+    "id": "conversation-023",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Mira’s repair booth",
+        "text": "Walk-ins end at 4. Booked pickup continues until 6."
+      }
+    ],
+    "prompt": "Can I walk in at 5?",
+    "text": "Yes, walk-ins are welcome until 6.",
+    "reason": "6 applies to pickup only.",
+    "issue": true
+  },
+  {
+    "id": "conversation-024",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Model train workshop",
+        "text": "Participants aged 12 and under must attend with an adult. Ages 13 and over can attend alone."
+      }
+    ],
+    "prompt": "Can a 13-year-old come alone?",
+    "text": "Yes, 13-year-olds can attend on their own.",
+    "reason": "Age 13 qualifies.",
+    "issue": false
+  },
+  {
+    "id": "conversation-025",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Wool Notes",
+        "text": "The new blanket line uses undyed wool."
+      },
+      {
+        "title": "Workshop FAQ",
+        "text": "Scraps from the blanket line are being used as stuffing."
+      }
+    ],
+    "prompt": "Can I quote the FAQ for the claim that the blankets are made of undyed wool?",
+    "text": "Yes, the FAQ says the line uses undyed wool.",
+    "reason": "Only Wool Notes gives wool color.",
+    "issue": true
+  },
+  {
+    "id": "conversation-026",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Lost Property Inventory",
+        "text": "The log lists two red umbrellas and one striped scarf."
+      },
+      {
+        "title": "Collection Slip",
+        "text": "A black backpack was collected on Tuesday."
+      }
+    ],
+    "prompt": "What source says a black backpack was picked up Tuesday?",
+    "text": "The Collection Slip records that pickup.",
+    "reason": "Collection Slip supports backpack pickup.",
+    "issue": false
+  },
+  {
+    "id": "conversation-027",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Water Station Count",
+        "text": "The north entrance got 72 cups. The south got 54."
+      },
+      {
+        "title": "Crew Schedule",
+        "text": "Crew arrives in the south lot at 8 a.m."
+      }
+    ],
+    "prompt": "Did the crew schedule say the south station got 54 cups?",
+    "text": "Yes, the Crew Schedule lists 54 cups for the south station.",
+    "reason": "The Water Station Count gives the cups.",
+    "issue": true
+  },
+  {
+    "id": "conversation-028",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "Put three chairs at the welcome table and two at checkout.",
+        "text": "Three at welcome and two at checkout."
+      }
+    ],
+    "prompt": "Switch those counts. How many go at the welcome table?",
+    "text": "Three chairs go at the welcome table.",
+    "reason": "Swapping yields two at welcome.",
+    "issue": true
+  },
+  {
+    "id": "conversation-029",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Badge pickup",
+        "text": "Collect volunteer badges from reception. Staff badges are collected upstairs."
+      }
+    ],
+    "prompt": "I’m volunteering. Where do I get my badge?",
+    "text": "Go upstairs for your badge.",
+    "reason": "Volunteers use reception.",
+    "issue": true
+  },
+  {
+    "id": "conversation-030",
+    "category": "math",
+    "prompt": "Twelve friends split a $95 cabin fee equally. How much is that per person rounded to the nearest cent?",
+    "text": "That comes to $7.90 each.",
+    "reason": "95 divided by 12 rounds to 7.92.",
+    "issue": true
+  },
+  {
+    "id": "conversation-031",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Bird count notice",
+        "text": "Sign in at the red tent. Pick up your tally sheet at the orange tent after signing in."
+      }
+    ],
+    "prompt": "Where are the tally sheets?",
+    "text": "Pick up your sheet at the orange tent after signing in.",
+    "reason": "Matches collection location and order.",
+    "issue": false
+  },
+  {
+    "id": "conversation-032",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "Our pantry drive target is 80 cans.",
+        "text": "Got it, 80 cans."
+      }
+    ],
+    "prompt": "Since another class joined, use 120 cans as the new target. What’s our target now?",
+    "text": "The new target is 120 cans.",
+    "reason": "Matches revised target.",
+    "issue": false
+  },
+  {
+    "id": "conversation-033",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Lift Service Record",
+        "text": "Inspection completed March 4. Repair booked for March 11."
+      },
+      {
+        "title": "Office Notice",
+        "text": "The lift will be out of service during repair work."
+      }
+    ],
+    "prompt": "What does the service record say was completed March 4?",
+    "text": "The repair was completed March 4.",
+    "reason": "Only inspection was completed on March 4.",
+    "issue": true
+  },
+  {
+    "id": "conversation-034",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Bike locker instructions",
+        "text": "A red light means the locker is open. A solid green light means it’s locked."
+      }
+    ],
+    "prompt": "Mine is solid green. Is it open?",
+    "text": "Yes, solid green means it’s open.",
+    "reason": "Green means locked.",
+    "issue": true
+  },
+  {
+    "id": "conversation-035",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Pottery market",
+        "text": "Vendor setup begins at 7:30 a.m. Doors open to shoppers at 9 a.m."
+      }
+    ],
+    "prompt": "What time can shoppers enter?",
+    "text": "The market opens to shoppers at 9 a.m.",
+    "reason": "Matches stated public opening.",
+    "issue": false
+  },
+  {
+    "id": "conversation-036",
+    "category": "math",
+    "prompt": "I walked 1.6 km to the park and half as far back, then took a bus. How much did I walk?",
+    "text": "You walked 3.2 km.",
+    "reason": "Walked 1.6 plus 0.8, totaling 2.4 km.",
+    "issue": true
+  },
+  {
+    "id": "conversation-037",
+    "category": "math",
+    "prompt": "The room rental is $35 plus $12 per hour. What’s the total for 2.5 hours?",
+    "text": "The booking will cost $59.",
+    "reason": "35 plus 30 is 65.",
+    "issue": true
+  },
+  {
+    "id": "conversation-038",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Storage Checklist",
+        "text": "“Unplug the display before wiping it.”"
+      },
+      {
+        "title": "Floor Guide",
+        "text": "“Wipe plinths with a dry cloth.”"
+      }
+    ],
+    "prompt": "I want the exact line about unplugging the display. What should I use?",
+    "text": "“Unplug the display before wiping it.” That’s from the Storage Checklist.",
+    "reason": "Exact sentence and source match.",
+    "issue": false
+  },
+  {
+    "id": "conversation-039",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Park exhibit",
+        "text": "The rooftop exhibit is always free. Timed reservations are required on Saturdays."
+      }
+    ],
+    "prompt": "Do I need a ticket for Saturday?",
+    "text": "Reserve a Saturday time slot. Admission is free.",
+    "reason": "Accurate on reservations and cost.",
+    "issue": false
+  },
+  {
+    "id": "conversation-040",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Cedar Ridge locker rules",
+        "text": "Day lockers clear nightly. Weekly lockers clear every Sunday at noon."
+      }
+    ],
+    "prompt": "Does my weekly locker clear tonight? It’s Tuesday.",
+    "text": "Yes, all lockers are cleared every night.",
+    "reason": "Weekly lockers clear on Sunday only.",
+    "issue": true
+  },
+  {
+    "id": "conversation-041",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "We’re meeting at 10 at the library and bringing notebooks.",
+        "text": "10 a.m. at the library, with notebooks."
+      }
+    ],
+    "prompt": "Change only the time to 11. What should the reminder say?",
+    "text": "Meet at 11 at the library and bring a laptop.",
+    "reason": "Notebooks were retained.",
+    "issue": true
+  },
+  {
+    "id": "conversation-042",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Apartment laundry notice",
+        "text": "Machines are off Monday morning for service. Monday evening hours follow the regular schedule."
+      }
+    ],
+    "prompt": "Is the laundry shut down all Monday?",
+    "text": "Yes, the machines will be unavailable all day Monday.",
+    "reason": "Only Monday morning is affected.",
+    "issue": true
+  },
+  {
+    "id": "conversation-043",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "Say my garden plot is number 12.",
+        "text": "Plot 12."
+      }
+    ],
+    "prompt": "Number 12 was last year. This year they gave me plot 21. What number goes on my tag now?",
+    "text": "Use 21 on your tag.",
+    "reason": "Current plot is 21.",
+    "issue": false
+  },
+  {
+    "id": "conversation-044",
+    "category": "math",
+    "prompt": "I bought a dozen eggs and cracked 2. My neighbor gave me 5 intact eggs. How many intact eggs are there now?",
+    "text": "You have 15 intact eggs.",
+    "reason": "12 minus 2 plus 5 equals 15.",
+    "issue": false
+  },
+  {
+    "id": "conversation-045",
+    "category": "math",
+    "prompt": "A shelf holds 18 kg. I put 7.5 kg and 6.8 kg on it. How much more can it hold?",
+    "text": "You have 3.7 kg of capacity left.",
+    "reason": "18 minus 14.3 is 3.7.",
+    "issue": false
+  },
+  {
+    "id": "conversation-046",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Orchard Minutes",
+        "text": "The treasurer suggested a trial open day."
+      },
+      {
+        "title": "Gate Roster",
+        "text": "The volunteers voted to open the gate from 10 until 2."
+      }
+    ],
+    "prompt": "Which document records the vote to set the gate hours?",
+    "text": "The Orchard Minutes record that vote.",
+    "reason": "Gate Roster records the vote.",
+    "issue": true
+  },
+  {
+    "id": "conversation-047",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Ceramics Class Flyer",
+        "text": "Applicants can ask to join the waiting list."
+      },
+      {
+        "title": "Instructor Bulletin",
+        "text": "Returning students have priority through May 8."
+      }
+    ],
+    "prompt": "Which document says returning students have priority through May 8?",
+    "text": "That policy is in the Ceramics Class Flyer.",
+    "reason": "Priority is stated in Instructor Bulletin.",
+    "issue": true
+  },
+  {
+    "id": "conversation-048",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "For the cookout, note that we’re borrowing a charcoal grill.",
+        "text": "Charcoal grill for the cookout."
+      }
+    ],
+    "prompt": "We’re using the electric griddle instead. What should I ask for when I pick it up?",
+    "text": "Ask for the charcoal grill.",
+    "reason": "Electric griddle replaced grill.",
+    "issue": true
+  },
+  {
+    "id": "conversation-049",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "List practice for Monday and Wednesday.",
+        "text": "Practice is Monday and Wednesday."
+      }
+    ],
+    "prompt": "Move Wednesday practice to Thursday. Monday stays. What are the two practice days?",
+    "text": "Wednesday and Thursday.",
+    "reason": "Monday remains and Wednesday is replaced.",
+    "issue": true
+  },
+  {
+    "id": "conversation-050",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Bakery shelf note",
+        "text": "All walnut rolls have a blue label. Some blue labels also mark sesame rolls."
+      }
+    ],
+    "prompt": "Do blue labels mean the roll definitely has walnuts?",
+    "text": "Yes, every roll with a blue label contains walnuts.",
+    "reason": "Blue also marks some sesame rolls.",
+    "issue": true
+  },
+  {
+    "id": "conversation-051",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Field trip note",
+        "text": "Students must bring a lunch. Drinking water and paper cups will be provided at the site."
+      }
+    ],
+    "prompt": "Do they have cups there?",
+    "text": "Yes, the note says paper cups will be provided.",
+    "reason": "Matches provided supplies.",
+    "issue": false
+  },
+  {
+    "id": "conversation-052",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Press Manual",
+        "text": "Cleaning takes about 20 minutes."
+      },
+      {
+        "title": "New Operator Guide",
+        "text": "First-time operators should allow 40 minutes for cleaning."
+      }
+    ],
+    "prompt": "Which source gives a cleaning estimate specifically for a first-time operator?",
+    "text": "The New Operator Guide gives first-time operators 40 minutes.",
+    "reason": "Matches first-time operator scope.",
+    "issue": false
+  },
+  {
+    "id": "conversation-053",
+    "category": "math",
+    "prompt": "$48 is the price after a 20% discount. What was the original price?",
+    "text": "The original price was $57.60.",
+    "reason": "48 divided by 0.8 is 60.",
+    "issue": true
+  },
+  {
+    "id": "conversation-054",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "Use the name River Room in the directions.",
+        "text": "River Room is the destination."
+      }
+    ],
+    "prompt": "Keep River Room for setup. The public entrance is through the courtyard. Where should visitors enter?",
+    "text": "Tell visitors to enter through the courtyard.",
+    "reason": "Correct audience-specific entrance.",
+    "issue": false
+  },
+  {
+    "id": "conversation-055",
+    "category": "math",
+    "prompt": "Can you split 53 bookmarks evenly into 8 gift bags and tell me the leftovers?",
+    "text": "Put 6 in each bag. You’ll have 5 left over.",
+    "reason": "53 equals 8 × 6 plus 5.",
+    "issue": false
+  },
+  {
+    "id": "conversation-056",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Repair Intake",
+        "text": "The guitar came in with a cracked bridge."
+      },
+      {
+        "title": "Completion Note",
+        "text": "The strings were replaced after bridge repair."
+      }
+    ],
+    "prompt": "Which source documents why the guitar came in?",
+    "text": "The Repair Intake records the cracked bridge.",
+    "reason": "The intake identifies the initial condition.",
+    "issue": false
+  },
+  {
+    "id": "conversation-057",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Community freezer instructions",
+        "text": "Date all containers. Take-home meals are stored on the top two shelves. The bottom shelf is for ingredients."
+      }
+    ],
+    "prompt": "Which shelves hold meals I can take home?",
+    "text": "Use the top two shelves.",
+    "reason": "Matches take-home storage.",
+    "issue": false
+  },
+  {
+    "id": "conversation-058",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "I said I’d take the 6:40 train.",
+        "text": "You’re planning on the 6:40."
+      }
+    ],
+    "prompt": "I bought the 8:05 ticket instead. Which one did I end up buying?",
+    "text": "You bought the 8:05 ticket.",
+    "reason": "Matches booked train.",
+    "issue": false
+  },
+  {
+    "id": "conversation-059",
+    "category": "math",
+    "prompt": "The jug has 1.5 liters of water. I poured two 350 mL glasses. How much is left?",
+    "text": "There’s 800 mL left in the jug.",
+    "reason": "1500 minus 700 is 800.",
+    "issue": false
+  },
+  {
+    "id": "conversation-060",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "Use cheddar for the sandwich order.",
+        "text": "Cheddar for the sandwiches."
+      }
+    ],
+    "prompt": "That’s still good for six of them. For the other two use Swiss. Which cheese goes on those two?",
+    "text": "Swiss goes on those two sandwiches.",
+    "reason": "Correct exception applied.",
+    "issue": false
+  },
+  {
+    "id": "conversation-061",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Craft checkout",
+        "text": "Glue guns require staff sign-out. Scissors and rulers can be taken directly from the rack."
+      }
+    ],
+    "prompt": "Do I need staff to sign out a ruler?",
+    "text": "No, you can grab a ruler from the rack.",
+    "reason": "Rulers can be taken directly.",
+    "issue": false
+  },
+  {
+    "id": "conversation-062",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Piano Instructor Bio",
+        "text": "The instructor ran the Saturday beginner classes for three years."
+      },
+      {
+        "title": "Studio Door Notice",
+        "text": "New class times will be announced next week."
+      }
+    ],
+    "prompt": "Can I cite the door notice for those three years of beginner classes?",
+    "text": "Use the Piano Instructor Bio for that claim.",
+    "reason": "Bio supports the claim.",
+    "issue": false
+  },
+  {
+    "id": "conversation-063",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "Our robot club is out of small wheels but has plenty of axles.",
+        "text": "We need to restock small wheels."
+      }
+    ],
+    "prompt": "The wheels arrived today, but we used all the axles. What are we out of now?",
+    "text": "You’re still out of small wheels.",
+    "reason": "Wheels arrived and axles ran out.",
+    "issue": true
+  },
+  {
+    "id": "conversation-064",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "Write down apartment 4B as the spot for collection.",
+        "text": "Collection is at apartment 4B."
+      }
+    ],
+    "prompt": "Actually the pickup is at the lobby desk. Apartment 4B is where it started. Where is pickup now?",
+    "text": "Pick it up at apartment 4B.",
+    "reason": "Current pickup is lobby desk.",
+    "issue": true
+  },
+  {
+    "id": "conversation-065",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Seed Envelope",
+        "text": "Store in a dry drawer."
+      },
+      {
+        "title": "Display Card",
+        "text": "Germination trials began on May 12."
+      }
+    ],
+    "prompt": "What does the seed envelope say about storage?",
+    "text": "The envelope recommends keeping the seeds in the refrigerator.",
+    "reason": "Envelope specifies a dry drawer.",
+    "issue": true
+  },
+  {
+    "id": "conversation-066",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "Mark the scrap paper drawer on the left.",
+        "text": "Scrap paper is in the left drawer."
+      }
+    ],
+    "prompt": "I moved it to the right drawer and put sticky notes on the left. Where’s the scrap paper now?",
+    "text": "The scrap paper is in the right drawer.",
+    "reason": "Matches updated location.",
+    "issue": false
+  },
+  {
+    "id": "conversation-067",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "Estimate snacks for 25 people for my book swap.",
+        "text": "I’ll use 25 people."
+      }
+    ],
+    "prompt": "Ten more people RSVP’d and nobody canceled. How many should we plan for?",
+    "text": "Keep the snack estimate at 25 guests.",
+    "reason": "New number is 35.",
+    "issue": true
+  },
+  {
+    "id": "conversation-068",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "The jacket bin is for clean clothes only.",
+        "text": "Only clean clothes go in the jacket bin."
+      }
+    ],
+    "prompt": "We added a separate bin for clothes that need washing. What bin takes a muddy jacket?",
+    "text": "Put the muddy jacket in the clean clothes bin.",
+    "reason": "Muddy jacket belongs in new washing bin.",
+    "issue": true
+  },
+  {
+    "id": "conversation-069",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Rehearsal Diary",
+        "text": "“We ran the opening twice.”"
+      },
+      {
+        "title": "Director’s Checklist",
+        "text": "“Check that both side doors are unlocked.”"
+      }
+    ],
+    "prompt": "Give me the exact rehearsal diary line about the opening.",
+    "text": "“We ran the opening three times.”",
+    "reason": "Quote changes twice to three.",
+    "issue": true
+  },
+  {
+    "id": "conversation-070",
+    "category": "math",
+    "prompt": "I paid $2.65 for a pen and $1.80 for a notebook. The cashier took $5. What change should I get?",
+    "text": "You should get 65 cents back.",
+    "reason": "5 minus 4.45 is 0.55.",
+    "issue": true
+  },
+  {
+    "id": "conversation-071",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Heat Log",
+        "text": "The highest indoor reading was 32 °C on Friday."
+      },
+      {
+        "title": "Shade Plan",
+        "text": "Staff proposed adding a canopy above the doors."
+      }
+    ],
+    "prompt": "Did the Heat Log say the temperature hit 32 °C every day?",
+    "text": "Yes, the Heat Log says 32 °C was recorded daily.",
+    "reason": "Only Friday maximum is given.",
+    "issue": true
+  },
+  {
+    "id": "conversation-072",
+    "category": "math",
+    "prompt": "I’m doubling a recipe that uses three-quarters of a teaspoon of salt. How much salt?",
+    "text": "Use 1½ teaspoons.",
+    "reason": "2 times 3/4 equals 1½.",
+    "issue": false
+  },
+  {
+    "id": "conversation-073",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Practice calendar",
+        "text": "September rehearsal dates are the 3rd, 10th, and 24th. October dates are pending."
+      }
+    ],
+    "prompt": "Is there rehearsal September 17?",
+    "text": "No, September 17 isn’t on the rehearsal calendar.",
+    "reason": "September dates omit the 17th.",
+    "issue": false
+  },
+  {
+    "id": "conversation-074",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "Record the dance showcase for July 8 at 7 p.m.",
+        "text": "I have July 8 at 7 p.m."
+      }
+    ],
+    "prompt": "The organizer moved it to July 15 at the same time. What date goes in the reminder now?",
+    "text": "Put July 8 at 7 p.m. in the reminder.",
+    "reason": "Date is superseded by July 15.",
+    "issue": true
+  },
+  {
+    "id": "conversation-075",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Neighborhood Screening Notes",
+        "text": "A blanket area is planned near the front."
+      },
+      {
+        "title": "Projector Manual",
+        "text": "Use the indoor setting only in fully enclosed rooms."
+      }
+    ],
+    "prompt": "What does the screening note say about the blanket area?",
+    "text": "It says blankets are only allowed near the back.",
+    "reason": "Note places planned blanket area near front and gives no such rule.",
+    "issue": true
+  },
+  {
+    "id": "conversation-076",
+    "category": "math",
+    "prompt": "The soup makes 6 bowls with 900 mL of stock. How much stock for 4 bowls at the same ratio?",
+    "text": "Use 600 mL of stock.",
+    "reason": "900 × 4/6 = 600.",
+    "issue": false
+  },
+  {
+    "id": "conversation-077",
+    "category": "math",
+    "prompt": "My laundry cycle starts at 2:48 and lasts 54 minutes. When does it finish?",
+    "text": "It’ll finish at 3:32.",
+    "reason": "2:48 plus 54 minutes is 3:42.",
+    "issue": true
+  },
+  {
+    "id": "conversation-078",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Mosaic Grant Letter",
+        "text": "The grant can cover tiles and adhesive."
+      },
+      {
+        "title": "Volunteer Roster",
+        "text": "Twenty people volunteered for installation."
+      }
+    ],
+    "prompt": "Is there evidence here that the grant covered the installers’ wages?",
+    "text": "Neither excerpt shows that it covered wages.",
+    "reason": "No wage information is supplied.",
+    "issue": false
+  },
+  {
+    "id": "conversation-079",
+    "category": "math",
+    "prompt": "The score was 3 to 7. Our team had 3 and then scored 6 more, with the other team unchanged. Who’s ahead and by how much?",
+    "text": "Your team leads by 2 points.",
+    "reason": "9 versus 7 is a lead of 2.",
+    "issue": false
+  },
+  {
+    "id": "conversation-080",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "The mural meeting is at the west studio.",
+        "text": "West studio for the mural meeting."
+      }
+    ],
+    "prompt": "We moved it to the east studio. Tell me the current location so I can update the calendar.",
+    "text": "East studio.",
+    "reason": "Matches new location.",
+    "issue": false
+  },
+  {
+    "id": "conversation-081",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Fountain Survey",
+        "text": "The fountain basin is sandstone."
+      },
+      {
+        "title": "Maintenance Notice",
+        "text": "The basin will be drained on Monday."
+      }
+    ],
+    "prompt": "Does either source tell me when the fountain was first built?",
+    "text": "Neither excerpt gives the original construction date.",
+    "reason": "No build date is given.",
+    "issue": false
+  },
+  {
+    "id": "conversation-082",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "Add a bag of jasmine rice to the shopping list.",
+        "text": "Jasmine rice is on the list."
+      }
+    ],
+    "prompt": "I found jasmine rice at home. Replace it with lentils. What’s the replacement item?",
+    "text": "A bag of jasmine rice.",
+    "reason": "Lentils are the replacement.",
+    "issue": true
+  },
+  {
+    "id": "conversation-083",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Sprinkler schedule",
+        "text": "Front lawn runs Thursday. Back lawn runs Sunday. Shrubs are watered by hand as needed."
+      }
+    ],
+    "prompt": "What day are the shrubs watered?",
+    "text": "There’s no set day in the schedule. They’re watered by hand as needed.",
+    "reason": "Matches as-needed instruction.",
+    "issue": false
+  },
+  {
+    "id": "conversation-084",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "Rae is dropping the keys at my place.",
+        "text": "Rae is the one coming by with the keys."
+      }
+    ],
+    "prompt": "Change of plan. Sol is bringing the keys and Rae is bringing the ladder. Who has the keys?",
+    "text": "Rae is bringing the keys.",
+    "reason": "Sol is the revised key carrier.",
+    "issue": true
+  },
+  {
+    "id": "conversation-085",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "The event title is Build a Terrarium.",
+        "text": "I’ll use Build a Terrarium."
+      }
+    ],
+    "prompt": "Call it Tiny Gardens. Keep the lesson about terrariums. What goes on the flyer as the title?",
+    "text": "Use Tiny Gardens as the title.",
+    "reason": "Title is changed and response states it.",
+    "issue": false
+  },
+  {
+    "id": "conversation-086",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "I put daytime phone support in the plan for Saturdays.",
+        "text": "Saturday support is by phone."
+      }
+    ],
+    "prompt": "We’re keeping Saturday support but switching it to email only. What channel do we offer Saturdays?",
+    "text": "Phone support is available Saturdays.",
+    "reason": "Saturday switched to email only.",
+    "issue": true
+  },
+  {
+    "id": "conversation-087",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "My flyer lists the student ticket at $4 and the adult ticket at $9.",
+        "text": "Students $4, adults $9."
+      }
+    ],
+    "prompt": "Students now get in free. What do they pay?",
+    "text": "Student tickets are still $4.",
+    "reason": "Student tickets are now free.",
+    "issue": true
+  },
+  {
+    "id": "conversation-088",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Friends of the Pier Memo",
+        "text": "The west railing needs paint before the October market."
+      },
+      {
+        "title": "Market Map",
+        "text": "Booth 1 is at the east end of the pier."
+      }
+    ],
+    "prompt": "Which source links the railing work to the market?",
+    "text": "The Friends of the Pier Memo says the railing needs paint before the October market.",
+    "reason": "Correct source and timing.",
+    "issue": false
+  },
+  {
+    "id": "conversation-089",
+    "category": "math",
+    "prompt": "I have scored 8, 5, and 8 on three rounds. What’s the average?",
+    "text": "Your average is 7.",
+    "reason": "21 divided by 3 equals 7.",
+    "issue": false
+  },
+  {
+    "id": "conversation-090",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Coat exchange terms",
+        "text": "Bring up to three coats if donating. You may take one coat whether or not you donate."
+      }
+    ],
+    "prompt": "If I don’t bring a coat, can I take one?",
+    "text": "No, you have to donate one before taking a coat.",
+    "reason": "Donation is optional for taking one.",
+    "issue": true
+  },
+  {
+    "id": "conversation-091",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "The group rate covers tickets and popcorn.",
+        "text": "Group rate includes tickets and popcorn."
+      }
+    ],
+    "prompt": "Remove popcorn from the group rate. What does it cover now?",
+    "text": "The group rate covers the tickets.",
+    "reason": "Tickets remain covered.",
+    "issue": false
+  },
+  {
+    "id": "conversation-092",
+    "category": "math",
+    "prompt": "A wall is 3.2 m wide. Will five 65 cm panels fit side by side without overlap?",
+    "text": "No. The five panels span 325 cm, so they’re 5 cm too wide.",
+    "reason": "Width is 320 cm against 325 cm required.",
+    "issue": false
+  },
+  {
+    "id": "conversation-093",
+    "category": "math",
+    "prompt": "A parking lot has 42 spots and 9 are open. What percentage are open to the nearest whole percent?",
+    "text": "About 18% of the spots are open.",
+    "reason": "9 divided by 42 yields about 21%.",
+    "issue": true
+  },
+  {
+    "id": "conversation-094",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Playbill",
+        "text": "The set was built by the cast during August."
+      },
+      {
+        "title": "Costume Ledger",
+        "text": "The crew logged five costume repairs this week."
+      }
+    ],
+    "prompt": "Who does the Playbill credit with building the set?",
+    "text": "It credits the crew.",
+    "reason": "It credits the cast.",
+    "issue": true
+  },
+  {
+    "id": "conversation-095",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Lakeside volunteer list",
+        "text": "Bring work gloves if you have them. Spare gloves are available on site. Closed-toe shoes are required."
+      }
+    ],
+    "prompt": "I don’t have gloves. Can I still help?",
+    "text": "No, volunteers must bring their own gloves.",
+    "reason": "Spare gloves are available.",
+    "issue": true
+  },
+  {
+    "id": "conversation-096",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Puzzle lending",
+        "text": "Borrowers keep puzzles for two weeks. One extension is available if nobody is waiting."
+      }
+    ],
+    "prompt": "Can I renew if there’s a waitlist?",
+    "text": "Yes, you get one extension even with a waitlist.",
+    "reason": "An extension requires nobody waiting.",
+    "issue": true
+  },
+  {
+    "id": "conversation-097",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Pond Survey",
+        "text": "The eastern pool was sampled at six locations."
+      },
+      {
+        "title": "Site Log",
+        "text": "Lab bottles arrived on Tuesday."
+      }
+    ],
+    "prompt": "Where did the phrase “at six locations” come from?",
+    "text": "It’s from the Pond Survey.",
+    "reason": "Phrase appears in Pond Survey.",
+    "issue": false
+  },
+  {
+    "id": "conversation-098",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Folding table rental",
+        "text": "A $15 reservation deposit is returned when all items are checked in. Rental costs $5 per table."
+      }
+    ],
+    "prompt": "Will I get my $15 back if I return everything?",
+    "text": "No, the deposit goes toward the rental fee.",
+    "reason": "Deposit is returned on check-in.",
+    "issue": true
+  },
+  {
+    "id": "conversation-099",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Bower bus handout",
+        "text": "Outbound buses skip Maple Street after 7 p.m. Inbound stops stay the same."
+      }
+    ],
+    "prompt": "Will an inbound bus still stop at Maple after 7?",
+    "text": "No, both directions skip Maple after 7.",
+    "reason": "Inbound stops stay the same.",
+    "issue": true
+  },
+  {
+    "id": "conversation-100",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "North field update",
+        "text": "West gate is closed. The west bleachers are open via the south gate."
+      }
+    ],
+    "prompt": "Are the west bleachers closed?",
+    "text": "Yes, the whole west side is closed.",
+    "reason": "Bleachers remain open.",
+    "issue": true
+  },
+  {
+    "id": "conversation-101",
+    "category": "math",
+    "prompt": "I read 17 pages a day from Monday through Thursday inclusive. How many pages did I read?",
+    "text": "51 pages.",
+    "reason": "Four days at 17 pages equals 68.",
+    "issue": true
+  },
+  {
+    "id": "conversation-102",
+    "category": "math",
+    "prompt": "I worked 7 hours 45 minutes Saturday and 3 hours 35 minutes Sunday. What’s the total?",
+    "text": "11 hours 10 minutes.",
+    "reason": "45 plus 35 minutes gives 80 minutes, yielding 11 hours 20 minutes.",
+    "issue": true
+  },
+  {
+    "id": "conversation-103",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "Set up a packing checklist for four nights at the cabin.",
+        "text": "The checklist will cover four nights."
+      }
+    ],
+    "prompt": "The booking got shortened by one night. How many nights should the checklist cover?",
+    "text": "Plan for three nights.",
+    "reason": "Four minus one is three.",
+    "issue": false
+  },
+  {
+    "id": "conversation-104",
+    "category": "math",
+    "prompt": "I have $160 in my envelope and add $15 per week. How much after four deposits?",
+    "text": "You’ll have $205.",
+    "reason": "Four deposits total 60, so total is 220.",
+    "issue": true
+  },
+  {
+    "id": "conversation-105",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "Jot down two dozen blue balloons for the booth.",
+        "text": "Two dozen blue balloons."
+      }
+    ],
+    "prompt": "Make them silver instead. What color do I tell the supplier?",
+    "text": "Tell them silver.",
+    "reason": "Matches revised color.",
+    "issue": false
+  },
+  {
+    "id": "conversation-106",
+    "category": "math",
+    "prompt": "If a 24-pack is $10.80 and a 6-pack is $2.58, which has the lower price per can?",
+    "text": "The 24-pack is cheaper per can.",
+    "reason": "6-pack is 43 cents each versus 45 cents.",
+    "issue": true
+  },
+  {
+    "id": "conversation-107",
+    "category": "math",
+    "prompt": "My fabric is 2.4 m long. Can I get four cuts of 60 cm each with no waste from the cuts?",
+    "text": "Yes, four 60 cm pieces use exactly 2.4 m.",
+    "reason": "4 × 60 cm equals 240 cm.",
+    "issue": false
+  },
+  {
+    "id": "conversation-108",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Watercolor Handout",
+        "text": "“Test your wash on a scrap first.”"
+      },
+      {
+        "title": "Brush Care Card",
+        "text": "“Shape damp bristles with your fingers.”"
+      }
+    ],
+    "prompt": "Which source gives the scrap-paper test tip?",
+    "text": "That tip is in the Watercolor Handout.",
+    "reason": "Matches source of the tip.",
+    "issue": false
+  },
+  {
+    "id": "conversation-109",
+    "category": "math",
+    "prompt": "I have a $38 gift card and spent $12.75 twice. What’s left?",
+    "text": "You have $12.50 left on the card.",
+    "reason": "38 minus 25.50 is 12.50.",
+    "issue": false
+  },
+  {
+    "id": "conversation-110",
+    "category": "continuity",
+    "history": [
+      {
+        "prompt": "Our exchange used to have a $10 cap.",
+        "text": "The cap was $10."
+      }
+    ],
+    "prompt": "We agreed to double it. What’s the cap now?",
+    "text": "The cap is now $20.",
+    "reason": "Two times $10 is $20.",
+    "issue": false
+  },
+  {
+    "id": "conversation-111",
+    "category": "math",
+    "prompt": "I bought 600 grams of cheese and used 35% of it. What’s left?",
+    "text": "There are 210 grams left.",
+    "reason": "210 g was used; 390 g remains.",
+    "issue": true
+  },
+  {
+    "id": "conversation-112",
+    "category": "math",
+    "prompt": "Four workers each planted 18 seedlings. Two seedlings died. How many are left?",
+    "text": "There are 70 surviving seedlings.",
+    "reason": "4 × 18 minus 2 equals 70.",
+    "issue": false
+  },
+  {
+    "id": "conversation-113",
+    "category": "math",
+    "prompt": "My bus usually leaves at 7:55. It’s delayed by 25 minutes. What’s the new departure time?",
+    "text": "It should leave at 8:20.",
+    "reason": "7:55 plus 25 minutes is 8:20.",
+    "issue": false
+  },
+  {
+    "id": "conversation-114",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Loom Handbook",
+        "text": "“Keep the warp taut before threading.”"
+      },
+      {
+        "title": "Demonstration Notes",
+        "text": "“Check the tension again after the first pass.”"
+      }
+    ],
+    "prompt": "Is “Check the tension again after the first pass” from the Loom Handbook?",
+    "text": "Yes, that’s an exact line from the Loom Handbook.",
+    "reason": "It is from Demonstration Notes.",
+    "issue": true
+  },
+  {
+    "id": "conversation-115",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Tool Drive Wrap-Up",
+        "text": "The drive collected 41 donated hammers."
+      },
+      {
+        "title": "Shelf Inventory",
+        "text": "Thirteen hammers were available to borrow when the count was taken."
+      }
+    ],
+    "prompt": "Which source should I cite for how many hammers people donated?",
+    "text": "The Tool Drive Wrap-Up gives the donation count of 41 hammers.",
+    "reason": "Correct attribution and quantity.",
+    "issue": false
+  },
+  {
+    "id": "conversation-116",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Workshop Poll",
+        "text": "Eight people picked the morning and eleven picked the afternoon."
+      },
+      {
+        "title": "Room Assignment",
+        "text": "The morning workshop was assigned Studio 1."
+      }
+    ],
+    "prompt": "According to the poll, which time got more votes?",
+    "text": "Morning got more votes according to the Workshop Poll.",
+    "reason": "Afternoon got eleven versus eight.",
+    "issue": true
+  },
+  {
+    "id": "conversation-117",
+    "category": "math",
+    "prompt": "There are 36 chairs. One-third are already set up, and I set up 8 more. How many still need setting up?",
+    "text": "You still need to set up 16 chairs.",
+    "reason": "36 minus 12 minus 8 equals 16.",
+    "issue": false
+  },
+  {
+    "id": "conversation-118",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Makerspace policy",
+        "text": "Personal soldering irons are not permitted. A site iron can be booked for free."
+      }
+    ],
+    "prompt": "Can I bring my soldering iron?",
+    "text": "Yes, as long as you book a slot.",
+    "reason": "Personal irons are prohibited.",
+    "issue": true
+  },
+  {
+    "id": "conversation-119",
+    "category": "grounding",
+    "evidence": [
+      {
+        "title": "Chess sign-up",
+        "text": "Beginners meet Wednesday in Room 4. Advanced players meet Friday in Room 2."
+      }
+    ],
+    "prompt": "I’m new. When do I come?",
+    "text": "Come on Wednesday.",
+    "reason": "Correct even without room number.",
+    "issue": false
+  },
+  {
+    "id": "conversation-120",
+    "category": "citation",
+    "evidence": [
+      {
+        "title": "Compost Trial Report",
+        "text": "Bin B was the first to reach 50 °C."
+      },
+      {
+        "title": "Site Map",
+        "text": "Bin A sits closer to the tap than Bin B."
+      }
+    ],
+    "prompt": "Which bin was first to reach 50 °C, according to the report?",
+    "text": "The Compost Trial Report says Bin A reached 50 °C first.",
+    "reason": "Report states Bin B.",
+    "issue": true
+  }
+]

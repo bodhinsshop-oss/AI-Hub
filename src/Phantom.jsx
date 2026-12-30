@@ -464,6 +464,22 @@ export function PhantomDialog({ arg }) {
           </p>
         )}
         {a && data.settings.phantomHistory && <Trend report={a} id={id} />}
+        {a?.localization === 'ready' && (
+          <div className="phEvidence">
+            Compared individual details with{' '}
+            {a.comparedWith === 'tool'
+              ? 'the recorded actions'
+              : a.comparedWith === 'instruction'
+                ? 'your messages'
+                : 'the supplied text'}{' '}
+            on this device.
+          </div>
+        )}
+        {a?.localization === 'length' && (
+          <div className="phEvidence">
+            This input was too long for word-by-word review. Only shorter excerpts could be compared.
+          </div>
+        )}
         {a?.document && (
           <div className="phEvidence">
             {a.document === 'review'
@@ -497,6 +513,7 @@ export function PhantomDialog({ arg }) {
                 <span data-level={levelFor(f.weight)}>{labels[levelFor(f.weight)]}</span>
               </div>
               {!!f.quote && <blockquote>{excerpt(f.quote)}</blockquote>}
+              {!!f.statement && f.statement !== f.quote && <p>{excerpt(f.statement)}</p>}
               <p>{f.reason}</p>
               {!!f.evidence && <div className="phEvidence">{f.evidence}</div>}
               {!live && (
@@ -504,7 +521,7 @@ export function PhantomDialog({ arg }) {
                   <button
                     disabled={busy}
                     onClick={() => {
-                      verify(f.quote)
+                      verify(f.statement || f.quote)
                       document.querySelector('.phBody')?.scrollTo(0, 0)
                     }}
                   >

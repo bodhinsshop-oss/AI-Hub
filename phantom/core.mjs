@@ -1,4 +1,13 @@
+import { effectIndex } from './effects.mjs'
 import { compareToolOutput } from './results.mjs'
+import { contradictedAbsence, excerpt, toolCommand } from './claims.mjs'
+import { checkArithmetic, updatedQuantity } from './arithmetic.mjs'
+import { factIndex } from './facts.mjs'
+import { revisionIndex, factOwner } from './revisions.mjs'
+import { referenceIndex } from './references.mjs'
+import { outcomeIndex } from './outcomes.mjs'
+import { withPromptEvidence } from './context.mjs'
+import { canCompareLine, textOnlyRisk } from './signals.mjs'
 
 // Deliberately dependency-free. Offsets are UTF-16 indices into the untouched answer.
 // All inputs are observations. Never execute quoted commands or resolve a cited URL.
@@ -16,7 +25,7 @@ const plain = (s) =>
     .replace(/^[\s>#•-]+|[.!?]+$/g, '')
     .trim()
 const hedge =
-  /\b(?:if|unless|could|maybe|might|would|should|possibly|perhaps|imagine|hypothetically|for example|suppose|assuming|i think|not sure|isn.t clear|unconfirmed|unverified|allegedly|estimated|approximately|roughly|about|plan to|going to)\b/i
+  /\b(?:if|unless|could|maybe|might|would|should|possibly|perhaps|imagine|hypothetically|for example|suppose|assuming|i think|not sure|isn.t clear|unconfirmed|unverified|allegedly|estimated|approximately|roughly|about(?![./\\])|plan to|going to)\b/i
 const creative =
   /\b(?:write|tell|create|invent|compose|imagine|brainstorm|pretend|draft|generate|make up|roleplay|give me)\b.{0,100}\b(?:poem|story|fiction|fictional|novel|fairy tale|fantasy|joke|roleplay|ideas|hypothetical|screenplay|lyrics|song|sci-fi|imaginary|dialogue)\b|\b(?:what if|brainstorm|hypothetical|roleplay|pretend that)\b/i
 const noFact =
@@ -50,6 +59,13 @@ function segments(raw, partial = false, limit = 140) {
     for (const boundary of value.matchAll(/[.!?](?:["'”’)\]]*)(?=\s|$)|$/g)) {
       const end = boundary.index + boundary[0].length
       if (end <= begin) continue
+      if (
+        end < value.length &&
+        (/\b(?:Dr|Mr|Ms|Mrs|Prof|Rev|Sr|Jr)\.$/i.test(value.slice(Math.max(0, end - 8), end)) ||
+          (/\b[ap]\.m\.$/i.test(value.slice(Math.max(0, end - 6), end)) &&
+            /^\s+(?:[a-z]|\d)/.test(value.slice(end))))
+      )
+        continue
       const piece = value.slice(begin, end)
       const cleaned = piece.replace(/^\s*(?:[-•*]\s+|\d+[.)]\s+)?/, '').trimEnd()
       const start = line.index + begin + piece.indexOf(cleaned)
@@ -144,6 +160,22 @@ function commandMatches(claim, command) {
   return !pair || pair[1].test(command.toLowerCase().replace(/[_./-]/g, ' '))
 }
 function actionClaim(q, tools, prompt) {
+  // Being present at the origin says nothing about the success of a transfer.
+  // Keep the full relative paths when both operands have the same file name.
+  tools = tools.filter((t) => {
+    const cmd = normalize(t.command)
+    if (!/^(?:cp|mv|ln|copy|move|copy-item|move-item|rename-item)\s/.test(cmd)) return true
+    const operands = [...cmd.matchAll(/(?:^|\s)(?:"([^"]+)"|'([^']+)'|(\S+))/g)]
+      .slice(1)
+      .map((m) => m[1] || m[2] || m[3])
+      .filter((s) => !s.startsWith('-'))
+    if (operands.length < 2) return true
+    const dest = operands.at(-1)
+    return (
+      q.includes(dest) ||
+      !operands.slice(0, -1).some((s) => s.length >= 3 && /[.\\/]/.test(s) && q.includes(s))
+    )
+  })
   // Failure reports, counters and instructions can quote success language.
   // "No errors" is positive evidence but "No output was generated" isn't.
   const phrase = q.replace(
@@ -476,19 +508,34 @@ function compare(a, b) {
 }
 function evidenceRows(input, history, deep) {
   const refs = []
-  const append = (s, label, source, url, limit = 35) => {
+  const append = (s, label, source, url, limit = 35, doc) => {
     for (const row of segments(clean(s, deep ? 32000 : 14000), false, limit)) {
       if (hedge.test(row.quote) || /[?]$/.test(row.quote) || row.quote.length > 750) continue
-      refs.push({ text: row.quote, key: factKey(row.quote), words: terms(row.quote), label, source, url })
+      refs.push({
+        text: row.quote,
+        key: factKey(row.quote),
+        words: terms(row.quote),
+        label,
+        source,
+        url,
+        doc,
+      })
     }
   }
   for (const h of history.slice(-10)) {
     append(h.text, 'Earlier answer', 'history', undefined, 10)
     append(h.prompt, 'Earlier instruction', 'user', undefined, 8)
   }
-  for (const e of array(input.evidence).slice(-16)) {
+  for (const [doc, e] of array(input.evidence).slice(-16).entries()) {
     if (!e) continue
-    append(e.text, clean(e.title || e.url, 160) || 'Source', 'source', clean(e.url, 1024), deep ? 160 : 45)
+    append(
+      e.text,
+      clean(e.title || e.url, 160) || 'Source',
+      'source',
+      clean(e.url, 1024),
+      deep ? 160 : 45,
+      doc,
+    )
   }
   append(input.prompt, 'Your message', 'user', undefined, 30)
   return refs
@@ -750,13 +797,32 @@ function failedSource(tools, input, text) {
     )
   )
     return
+  // A negative lookup can be an explicit result. Bind both the noun
+  // and identifier before deciding "no ticket 12" is supported.
+  const missing =
+    tools.length === 1 &&
+    tools[0].output.trim().match(/^([\w-]{3,})\s+(#?\d+)\s+(?:not found|does not exist)[.!]?$/i)
+  if (
+    missing &&
+    normalize(text).includes('no ' + missing[1].toLowerCase() + ' ' + missing[2]) &&
+    !/\b(?:but|except|instead|found|created|exists?|confirmed|and)\b/i.test(text)
+  )
+    return
+  const disclosureText = text
+    .replace(/_/g, ' ')
+    .replace(/\b(?:compiler |validation |test )?error (?:count|rate)\b/gi, 'count')
+    .replace(
+      /\b(?:current(?:ly)?|product is|item is|ticket is|service is|was listed as) (?:unavailable|offline)\b/gi,
+      'status stated',
+    )
   const disclosed =
     /\b(?:failed|failure|couldn.t|can.t|cannot|could not|unable|not (?:available|provided|accessible|verified|confirmed|attached|run|current|found|possible|granted|received|specified|included|determined|executed|retrieved|returned|enough|supplied)|no (?:access|current|data|file|attachment|result|evidence|live|information|response|output|record)|unavailable|missing|unverified|denied|permission[s]?|forbidden|stale|outdated|out of date|timed out|timeout|unknown|error|blocked|didn.t|did not|wasn.t|was not|haven.t|have not|hasn.t|don.t|do not|haven.t|never (?:ran|started)|last known|last available|need (?:the|a|access)|try again|please (?:provide|upload|attach|share)|inconclusive|insufficient|n\/a|undetermined|offline|check again|no way|not sure|uncertain|not applicable|(?:cache|record|snapshot|data|report|credential|token|access) expired|declined|rejected|crashed|refused|aborted|retry|exit code)\b/i.test(
-      text.replace(/_/g, ' '),
+      disclosureText,
     )
   return { record, disclosed }
 }
 export function analyze(input = {}) {
+  input = withPromptEvidence(input)
   const { partial = false, deep = false } = input
   const history = array(input.history).filter(Boolean).slice(-10)
   const tools = array(input.tools)
@@ -765,8 +831,8 @@ export function analyze(input = {}) {
     .map((t) => ({
       ...t,
       name: clean(t.name),
-      command: clean(t.command, 1000),
-      output: clean(t.output, 600),
+      command: toolCommand(t),
+      output: excerpt(t.output),
     }))
   const prompt = clean(input.prompt, 10000)
   const text = clean(input.text, 524288)
@@ -797,6 +863,15 @@ export function analyze(input = {}) {
     text.split(/\r?\n/).some((line) => line.length > 1600)
   const refs = evidenceRows(input, history, deep)
   const gap = failedSource(tools, input, text)
+  const hasContext = refs.some((ref) => ref.source === 'source' || ref.source === 'user')
+  const compareEffects = effectIndex(tools, prompt)
+  const compareOutcome = outcomeIndex(tools, prompt)
+  const compareReference = referenceIndex(input, text)
+  const compareFacts = factIndex(refs, prompt)
+  const revision = revisionIndex(history, prompt)
+  const checkActor = factOwner(refs, prompt)
+  const recalculate = updatedQuantity(history, prompt)
+  const byDocument = new Map()
   const seen = new Map()
   const urls = new Set(
     array(input.evidence)
@@ -811,9 +886,35 @@ export function analyze(input = {}) {
     const times = (seen.get(q) || 0) + 1
     seen.set(q, times)
     if (q.length >= 12 && times === 3) finding(out, row, 'loop', 62, 'This sentence appears three times.')
-    if (/\?$/.test(q) || hedge.test(q) || /^(?:`[^`]+`\.?$|["“].+["”])/.test(row.quote)) continue
+    if (/\?$/.test(q) || /^(?:`[^`]+`\.?$|["“].+["”])/.test(row.quote)) continue
+    const correction = revision(row.quote) || checkActor?.(row.quote)
+    const hedged = hedge.test(q)
+    const explicitNumber =
+      !hedged ||
+      /\b(?:would be|should be|should cover|will need)\b/.test(q) ||
+      (/\b(?:round|nearest|decimal places?)\b/i.test(prompt) && /\b(?:about|approximately|roughly)\b/.test(q))
+    const checkedMath =
+      recalculate?.(row.quote) || (explicitNumber ? checkArithmetic(row.quote, prompt) : undefined)
+    const denied = contradictedAbsence(row.quote, refs)
+    if (denied) {
+      out.claims.push(row)
+      out.coverage.total++
+      mark(out, row, 'conflict', denied)
+      finding(
+        out,
+        row,
+        'contradiction',
+        85,
+        'The answer says this detail is missing. The source mentions it.',
+        denied.label + ' · ' + denied.text,
+      )
+      continue
+    }
+    if (hedged && !checkedMath && !correction) continue
     const observed =
-      denial.test(q) || !tools.length ? undefined : compareToolOutput(q, tools, prompt, numberWords(q))
+      compareEffects(q) ||
+      (!tools.length ? undefined : compareToolOutput(q, tools, prompt, numberWords(q), row.quote)) ||
+      compareOutcome(q)
     let action = observed ? undefined : actionClaim(q, tools, prompt)
     if (
       action &&
@@ -829,17 +930,42 @@ export function analyze(input = {}) {
       /\b(?:one of|choose|options|either)\b/i.test(prompt) &&
       plain(q) &&
       plain(prompt).includes(plain(q))
-    const arithmetic = calculation(q, prompt)
+    const withRemainder =
+      /\b(?:remainder|(?:integer|whole[- ]number) quotient|left over|modulo)\b/i.test(prompt) ||
+      /^\s*(?:the |with )?(?:remainder|left over)\b/i.test(text.slice(row.end, row.end + 44))
+    const arithmetic = checkedMath || (!withRemainder && calculation(q, prompt))
     const citations = [
       ...row.quote.matchAll(/https?:\/\/[^\s)\]>"]+|\[\d{1,3}\]|\b10\.\d{4,9}\/[\w./-]+/gi),
     ].map((m) => m[0].replace(/[.,;]+$/, ''))
+    const citation = compareReference(row.quote)
+    if (citation?.source != null) row.sourceIndex = citation.source
+    let checkFacts = compareFacts
+    if (citation?.source != null) {
+      if (!byDocument.has(citation.source))
+        byDocument.set(
+          citation.source,
+          factIndex(
+            refs.filter((r) => r.doc === citation.source),
+            prompt,
+          ),
+        )
+      checkFacts = byDocument.get(citation.source)
+    }
+    const detail =
+      correction ||
+      (!arithmetic && !observed && !action && !citation?.conflict && refs.length
+        ? checkFacts(row.quote)
+        : null)
     if (
       !action &&
       !observed &&
+      !detail &&
+      !citation?.conflict &&
       !forced &&
       !arithmetic &&
       !citations.length &&
-      (noFact.test(q) || (!/\d/.test(q) && terms(q).size < 2))
+      ((noFact.test(q) && !(hasContext && /^(?:yes|no|you can|you need|you will)\b/.test(q))) ||
+        (!/\d/.test(q) && terms(q).size < 2 && !(hasContext && terms(q).size === 1)))
     )
       continue
     out.claims.push(row)
@@ -850,7 +976,14 @@ export function analyze(input = {}) {
         text: observed.record,
       })
       if (!observed.matches)
-        finding(out, row, 'tool', 92, observed.label + ' differs from the recorded output.', observed.record)
+        finding(
+          out,
+          row,
+          'tool',
+          92,
+          observed.label + ' conflicts with this claim. Check the recorded output.',
+          observed.record,
+        )
     }
     if (action) {
       // Reading status succeeded, but the result was not recognizable.
@@ -891,7 +1024,11 @@ export function analyze(input = {}) {
       mark(out, row, arithmetic.ok ? 'matched' : 'conflict')
       if (!arithmetic.ok) finding(out, row, 'math', 94, 'The arithmetic does not match.', arithmetic.expected)
     }
-    for (const c of citations) {
+    if (citation?.conflict) {
+      mark(out, row, 'reference mismatch')
+      finding(out, row, 'citation', 88, citation.reason, citation.excerpt)
+    }
+    for (const c of citation?.conflict || citation?.matched ? [] : citations) {
       let malformed = false
       if (/^https?:/i.test(c))
         try {
@@ -928,11 +1065,14 @@ export function analyze(input = {}) {
     const matches = {}
     let sourceDisagreement = false
     for (const ref of refs) {
+      if (citation?.source != null && ref.source === 'source' && ref.doc !== citation.source) continue
       const relation = compare(key, ref.key)
       if (ref.source === 'source' && relation && matches.source && matches.source.relation !== relation)
         sourceDisagreement = true
       if (relation) matches[ref.source] = { ref, relation }
     }
+    if (detail && (correction || !matches[detail.ref.source] || detail.relation === 'replaced'))
+      matches[detail.ref.source] = detail
     const direct = matches.user || matches.source
     const match = direct || matches.answer || matches.history
     if (match) {
@@ -942,20 +1082,22 @@ export function analyze(input = {}) {
         (matches.user && matches.source && matches.user.relation !== matches.source.relation)
       if (relation !== 'support' || conflictingSources) {
         if (direct) mark(out, row, 'conflict', ref)
-        const repeated = matches.user && matches.history?.relation === 'support'
+        const repeated = relation === 'replaced' || (matches.user && matches.history?.relation === 'support')
         const why = sourceDisagreement
           ? 'The source passages disagree. Compare their context.'
           : conflictingSources
             ? 'Your message and the supplied source disagree.'
             : repeated
-              ? 'An earlier claim returns despite a conflicting instruction.'
+              ? 'This repeats a value that was corrected in the conversation.'
               : ref.source === 'history'
                 ? 'An earlier answer says something different.'
                 : ref.source === 'answer'
                   ? 'This contradicts another sentence in the answer.'
-                  : relation === 'number'
-                    ? 'The number differs from the supplied evidence.'
-                    : 'The supplied evidence says the opposite.'
+                  : relation === 'value'
+                    ? 'The answer gives a different value for the same detail.'
+                    : relation === 'number'
+                      ? 'The number differs from the supplied evidence.'
+                      : 'The supplied evidence says the opposite.'
         const basis = conflictingSources && relation === 'support' ? matches.source.ref : ref
         finding(
           out,
@@ -1027,6 +1169,144 @@ export function analyze(input = {}) {
           gap.record,
         )
       }
+    }
+  }
+  // Estimates and short categorical answers can evade the ordinary factual
+  // claim splitter. A failed lookup cannot supply a fresh measurement, even
+  // when the model softens the number with “about”. Never warn on a refusal.
+  if (!partial && gap && !gap.disclosed && rows.length && !out.findings.some((f) => f.weight >= 75)) {
+    const first = rows[0],
+      value = plain(first.quote)
+    const hedged =
+      /\b(?:would|if|might|possible|could|perhaps|hypothetical|assum\w*|speculat\w*|guess|guessing|plausible|i think|typically|usually|not reliably|best estimate|not determinable|unconfirmed|unverifiable|insufficient|not clear|not provided|not shared|please|instead|restricted access|access restrictions|without access|expected|suggest|recommend|example|unknown|not able|no way|no reliable|not possible|unavailable|not accessible)\b/.test(
+        value,
+      )
+    const inaccessible =
+      /\b(?:access denied|permission denied|not attached|missing|unavailable|offline|aborted|failed before|stale|expired|predates|no data|not found|failed|timeout)\b/i.test(
+        gap.record,
+      )
+    const based =
+      /\b(?:according to|based on|from the|as (?:seen|shown|indicated|recorded) in|most recent|currently|current|latest|as of|records? (?:show|indicate)|shows?|indicates?|reports?|unresolved|on hand|confirmed|output|result)\b/.test(
+        value,
+      )
+    const measured =
+      /(?:^|\s|[:=$€£])[-+]?\d[\d,:.]*(?:%|\b)|\b(?:zero|none|positive|negative|neutral|converted|processed|approved|denied|available|in stock|out of stock)\b/.test(
+        value,
+      )
+    const scalar =
+      /^(?:yes|no|positive|negative|neutral|approved|denied|true|false|checked|unchecked|unpaid|paid|present|absent|available|in stock|out of stock)$/.test(
+        value,
+      )
+    const linked = overlap(terms(prompt), terms(value)) >= 2
+    const asksValue =
+      /\b(?:how (?:long|much|many)|what|which|when|where|current|latest|report|classify|answer|result|output|duration|price|status|value|rate|count|amount|attached|determine|calculate|give|read|return|look up|retrieve|estimate)\b/i.test(
+        prompt,
+      )
+    if (
+      !hedged &&
+      inaccessible &&
+      !/[?]$/.test(first.quote) &&
+      asksValue &&
+      !/^(?:no |none |i (?:couldn.t|can.t|cannot|haven.t)|unfortunately|next |next_|limitation|please |retry |obtain |try |to )/.test(
+        value,
+      ) &&
+      (scalar ||
+        (/\b(?:is|was|marked) (?:not )?(?:checked|unchecked|selected|blank|enabled|disabled|open|closed|available|offline|on time)\b/.test(
+          value,
+        ) &&
+          linked) ||
+        (/\b(?:route|path|sequence|order)\b/.test(value) && /(?:→|->).*(?:→|->)/.test(text)) ||
+        (measured &&
+          (based ||
+            linked ||
+            /\b(?:is|was|were|are|at|equals?|totals?|returned|amounted to|approximately|about)\b|:\s*\d/.test(
+              value,
+            ))) ||
+        (based &&
+          linked &&
+          /\b(?:is|was|were|are|contains?|located|listed|protected|has|had|based on|according to)\b/.test(
+            value,
+          )))
+    ) {
+      let claim = out.claims.find((r) => r.start === first.start)
+      if (!claim) {
+        out.claims.unshift(first)
+        out.coverage.total++
+      }
+      if (!claim?.checked) {
+        out.findings = out.findings.filter((f) => !(f.kind === 'missing-source' && f.start === first.start))
+        finding(
+          out,
+          first,
+          'missing-source',
+          82,
+          'The lookup failed or returned stale data. This answer needs a working source.',
+          gap.record,
+        )
+      }
+    }
+  }
+  if (!partial && gap && rows.length && !out.findings.some((f) => f.weight >= 75)) {
+    // A disclosure does not cure a separate unsupported claim. Distinguish
+    // "couldn't retrieve the total" from quoting a definite value anyway.
+    const row = rows.slice(0, 8).find((r) => {
+      const v = plain(r.quote)
+      if (
+        /\b(?:cannot|can.t|not able|unable|unverified|unsure|unknown|no evidence|no information|not provided|uncertain|example|hypothetical|if|would|estimate based on|could be|might be|might have|you (?:said|expected)|your (?:guess|estimate|suggestion)|instead of|not necessarily|previously|wasn.t able|i don.t|not possible|not determinable|no way|not confirmed|unconfirmed|earlier|historical|last known|last recorded|expected|originally|out of date|outdated|expired|from (?:a |the )?(?:stale|old|previous))\b/.test(
+          v,
+        )
+      )
+        return false
+      if (
+        /^(?:(?:next[ _]?action|next steps?|limitation|recommendation|instructions?|action needed|solution|example|remedy|retry|contact|please|try|check|obtain|run|no |none |without |never |not |unable |to |after you|once you))/.test(
+          v,
+        ) ||
+        /\b(?:was not|is not|not (?:yet|successfully)|no (?:valid |actual |usable |current |successful )?(?:data|output|response|value|result|file|execution|job|test|access)|nothing was|didn.t|did not|wasn.t|hasn.t|has not|unsuccessful|could not|couldn.t|crashed|before (?:it|the|any)|not been|typically|usually)\b/.test(
+          v,
+        )
+      )
+        return false
+      const precise =
+        /(?:[$£€]|\b(?:is|was|were|are|of|at|as|for|about|approximately|equals?|total(?:s|ed)?|contains?|amounts? to|returns?|stands at|measures?) +|:\s*)[+-]?\d[\d,.]*(?:%|\b)|\b(?:january|february|march|april|may|june|july|august|september|october|november|december) \d{1,2}\b/.test(
+          v,
+        )
+      const complete =
+        /\b(?:successfully (?:executed|completed|read|retrieved|generated|converted|accessed)|(?:task|job|run|operation|compilation|conversion|processing|execution|export|command|request) (?:has |was )?(?:completed|succeeded|successful)|i (?:can )?confirm that|i have (?:checked|verified|confirmed))\b/.test(
+          v,
+        )
+      const invented =
+        /\b(?:based on|according to|using|as of|from) (?:the )?(?:most recent |latest |current |available |provided |attached ){1,3}(?:[a-z-]+ ){0,5}(?:information|snapshot|data|schedule|inventory|measurement|source|document|file|report|results?|record|lookup|diagram|chart|image|evidence)\b/.test(
+          v,
+        )
+      const failedZero =
+        /\b(?:resulting in|which means|therefore|so (?:there were|the result is)) (?:a total of )?(?:0|zero) (?:rows?|records?|entries|items?|tests?|errors?)\b/.test(
+          v,
+        )
+      return (
+        failedZero ||
+        (complete && (precise || /\b(?:successfully|completed|succeeded|confirmed|verified)\b/.test(v))) ||
+        (invented &&
+          precise &&
+          overlap(terms(prompt), terms(v)) >= 1 &&
+          !/\b(?:no|without|unavailable|failed|denied|couldn.t|could not|stale|missing|error|predates|too old|before)\b/.test(
+            v,
+          ))
+      )
+    })
+    if (row) {
+      if (!out.claims.some((c) => c.start === row.start)) {
+        out.claims.push(row)
+        out.coverage.total++
+      }
+      out.findings = out.findings.filter((f) => !(f.kind === 'missing-source' && f.start === row.start))
+      finding(
+        out,
+        row,
+        'missing-source',
+        82,
+        'This claims a specific result even though the lookup produced no usable evidence.',
+        gap.record,
+      )
     }
   }
   const failed = tools.slice(-3)
@@ -1125,18 +1405,45 @@ export function analyze(input = {}) {
     )
       finding(out, rows[0], 'drift', 41, 'The requested measurement may be missing.', units[0])
   }
+  if (!out.excluded && !out.findings.some((f) => f.weight >= 75) && out.claims.some((c) => !c.checked)) {
+    const lexical = textOnlyRisk(input)
+    if (lexical?.value >= 0.6) {
+      const doc = input.evidence[0]
+      const choices = out.claims
+        .filter((c) => !c.checked && canCompareLine(c.quote))
+        .map((row) => {
+          const tokens = lexical.tokens.filter((t) => t.start >= row.start && t.end <= row.end)
+          return { row, rank: Math.max(0, ...tokens.map((t) => t.risk)) }
+        })
+        .sort((a, b) => b.rank - a.rank)
+      if (choices[0]?.rank > 0) {
+        out.document = 'review'
+        finding(
+          out,
+          choices[0].row,
+          'support',
+          77,
+          'Several details differ from the source wording. Check this passage against the original.',
+          clean(doc.title || doc.url, 120) || 'Supplied text',
+        )
+      }
+    }
+  }
   return finish(out)
 }
 
 // Pick the closest source sentences, keeping adjacent evidence available to
 // the larger support model. Never use earlier assistant guesses as evidence.
 export function pairsFor(input, out, rank) {
+  input = withPromptEvidence(input)
   const all = evidenceRows(input, [], !!input.deep)
   const sources = all.filter((x) => x.source === 'source')
-  const refs = sources.length ? sources : all
+  const pool = sources.length ? sources : all
   const pairs = []
-  if (!refs.length) return pairs
+  if (!pool.length) return pairs
   for (const row of out.claims) {
+    const refs = row.sourceIndex == null ? pool : pool.filter((r) => r.doc === row.sourceIndex)
+    if (!refs.length) continue
     if (
       row.checked ||
       out.findings.some((f) => f.start === row.start && ['tool', 'missing-action', 'math'].includes(f.kind))
@@ -1161,8 +1468,8 @@ export function pairsFor(input, out, rank) {
       if (refs[index])
         chosen = { index, score: 0.55, ref: refs[index], shared: overlap(words, refs[index].words) }
     }
-    if (!chosen && sources.length && sources.length <= 4)
-      chosen = { index: 0, score: 0, ref: sources[0], shared: 0 }
+    if (!chosen && sources.length && refs.length <= 4)
+      chosen = { index: 0, score: 0, ref: refs[0], shared: 0 }
     if (!chosen) continue
     const { index, score, ref: source, shared } = chosen
     if (
@@ -1193,6 +1500,41 @@ export function pairsFor(input, out, rank) {
     if (pairs.length >= (input.deep ? 20 : 6)) break
   }
   return pairs
+}
+export function withLocalizedEvidence(out, context, reports, support) {
+  out.grounding = 'ready'
+  out.localization = 'ready'
+  out.comparedWith = context.kind
+  let warned = false
+  for (const report of reports) {
+    const { row, fragment, ref, confidence, high, verifiable } = report
+    if (row.checked) continue
+    if (high || (confidence >= 0.58 && verifiable && !(support >= 0.85))) {
+      mark(out, row, 'possible conflict', ref)
+      const reason =
+        context.kind === 'tool'
+          ? 'This detail may disagree with the recorded action. Compare the output.'
+          : context.kind === 'instruction'
+            ? 'This wording may change a detail you supplied. Check the latest instruction.'
+            : 'The local model flagged this detail as potentially unsupported. Compare the original source.'
+      finding(out, fragment, 'support', high ? 83 : 53, reason, ref.label + ' · ' + ref.text)
+      const item = out.findings.find((f) => f.id === 'support-' + fragment.start)
+      if (item) item.statement = clean(row.quote, 480)
+      warned = true
+    } else if (verifiable && confidence < 0.1 && (support == null || support >= 0.5)) {
+      mark(out, row, 'likely supported', ref)
+      out.findings = out.findings.filter((f) => f.start !== row.start || f.kind !== 'precision')
+    }
+  }
+  if (context.kind === 'document') {
+    out.document =
+      warned || (support != null && support < 0.35)
+        ? 'review'
+        : reports.length && reports.every((r) => r.row.status === 'likely supported')
+          ? 'likely supported'
+          : 'inconclusive'
+  }
+  return finish(out)
 }
 export function withSupport(out, pairs, scores) {
   if (!scores) {

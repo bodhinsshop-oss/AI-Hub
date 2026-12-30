@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f8f6" />
+    <meta name="description" content="Check AI answers against sources, calculations and tool results with Phantom in AI Hub, Chrome, Edge and the terminal." />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta property="og:title" content="Phantom for AI Hub, Chrome, Edge and the terminal" />
+    <link rel="canonical" href="https://ai.bodhin.org/phantom/" />
+    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="./phantom.css" />
+    <script src="./demo.js" defer></script>
+    <title>Phantom | AI Hub by Bodhin</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+      <nav class="wrap nav" aria-label="Main navigation">
+        <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="30" height="30" /> AI Hub</a>
+        <div class="nav-links">
+          <a href="/hub/">Workspace</a><a href="/phantom/" aria-current="page">Phantom</a><a href="/picker/">Auto AI Picker</a><a href="/canopy/">Canopy</a>
+        </div>
+        <a class="button outline nav-download" href="#install">Downloads <span aria-hidden="true">↘</span></a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="wrap product-hero">
+        <div>
+          <p class="eyebrow"><span class="live-dot"></span> Phantom · Local AI checks</p>
+          <h1>Catch mistakes <em>as you chat.</em></h1>
+          <p class="intro">When an AI says the tests passed, Phantom checks the log. Click the bar under a reply to see the exact detail worth a second look.</p>
+          <div class="actions">
+            <a class="button primary" href="#install">Get Phantom <span aria-hidden="true">↓</span></a>
+            <a class="button outline" href="#results">See test results</a>
+          </div>
+        </div>
+        <section class="phantom-demo" id="sample" aria-label="Try Phantom with a sample reply">
+          <div class="demo-top">
+            <span class="demo-name">
+              <svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10a8 8 0 1 1 16 0v10l-4-2.5-4 2.5-4-2.5Z" fill="currentColor"/><path d="M9.4 9v2.5m5.2-2.5v2.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+              Try Phantom
+            </span>
+            <span class="demo-caption">Runs in this tab</span>
+          </div>
+          <div class="modes" role="group" aria-label="Example">
+            <button type="button" data-example="agent">Test run</button>
+            <button type="button" data-example="record">Source</button>
+            <button type="button" data-example="math">Math</button>
+          </div>
+          <p id="question">Did the test suite pass?</p>
+          <div class="record" id="record">npm test · 28 passed, 2 failed · exit code 1</div>
+          <label for="reply">Edit the AI reply</label>
+          <textarea id="reply" rows="2" maxlength="600" spellcheck="false" autocomplete="off">All 30 tests passed.</textarea>
+          <div class="risk-row">
+            <progress id="risk" max="100" aria-label="Risk score"></progress>
+            <span role="status" id="status"></span>
+          </div>
+          <p id="reason">Turn on JavaScript for the local demo.</p>
+          <button type="button" id="correct">Try the correction</button>
+        </section>
+      </section>
+      <section class="wrap product-details" id="install" aria-label="Get Phantom">
+        <div class="product-row">
+          <h2>In AI Hub.</h2>
+          <div>
+            <p>The Windows app includes Phantom. It checks replies against available evidence and can highlight the words that look unsupported. Recheck stays on your computer. Verify shows you what a web lookup would send and waits for approval.</p>
+            <a class="verify" href="https://github.com/bodhinsshop-oss/AI-Hub/releases/download/v0.5.1/AI-Hub-Setup.exe">Download AI Hub 0.5.1 · Windows x64 ↓</a>
+          </div>
+        </div>
+        <div class="product-row">
+          <h2>In your browser.</h2>
+          <div>
+            <p>Click Phantom in ChatGPT, Claude or Gemini. It checks visible replies and the context in your messages. The browser and terminal use lighter checks than the Windows app.</p>
+            <p>Extract the ZIP. Open your browser’s Extensions page, turn on Developer mode and choose Load unpacked. Select the folder containing <code>manifest.json</code>.</p>
+            <a class="verify" href="https://github.com/bodhinsshop-oss/AI-Hub/releases/download/v0.5.1/Phantom-Browser.zip">Download Phantom for Chrome and Edge ↓</a>
+            <a class="verify" href="https://github.com/bodhinsshop-oss/AI-Hub/blob/main/docs/phantom-privacy.md">Extension privacy ↗</a>
+          </div>
+        </div>
+        <div class="product-row">
+          <h2>In the terminal.</h2>
+          <div>
+            <p>Pipe Codex or Claude Code output through Phantom to check claims against tool results. Your original stream stays intact. Install the package with Node.js 22 or later.</p>
+            <a class="verify" href="https://github.com/bodhinsshop-oss/AI-Hub/releases/download/v0.5.1/bodhin-industries-phantom-0.2.0.tgz">Download the CLI and local API ↓</a>
+            <a class="verify" href="https://github.com/bodhinsshop-oss/AI-Hub/blob/v0.5.1/docs/phantom-cli.md">Setup guide ↗</a>
+          </div>
+        </div>
+        <div class="product-row" id="results">
+          <h2>What the bar means.</h2>
+          <div>
+            <p>The number shows how strongly Phantom’s checks flag a reply. A score of 80 doesn’t mean an 80% chance of being wrong. An unchecked claim can still be false, and a warning can be wrong too.</p>
+            <p id="accuracy">On 540 fresh replies, the Windows app warned on 79 of 247 replies with a factual error (32.0%) and 25 of 293 controls (8.5%). It missed both targets. This test included 300 local model replies and 240 written challenges.</p>
+            <p>The browser can’t see private tool results or attachments. With visible prompts and replies alone, it flagged 8 of those 247 errors and 3 controls. Give Phantom the source text when you can. Check important claims yourself.</p>
+            <a class="verify" href="https://github.com/bodhinsshop-oss/AI-Hub/blob/v0.5.1/docs/phantom-accuracy.md">Read the full evaluation ↗</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="26" height="26" /> AI Hub</a>
+      <span>Built by Bodhin</span>
+      <div><a href="https://github.com/bodhinsshop-oss/AI-Hub/blob/main/docs/phantom-privacy.md">Privacy</a><a href="/SHA256SUMS.txt">Checksums</a><a href="https://github.com/bodhinsshop-oss/AI-Hub">GitHub</a></div>
+    </footer>
+  </body>
+</html>

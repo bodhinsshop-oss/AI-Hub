@@ -1,0 +1,1622 @@
+[
+  {
+    "category": "math",
+    "issue": false,
+    "prompt": "Add 7.5% tax to $40. What’s the final total?",
+    "text": "With tax included, the total is $43.",
+    "id": "chat-001"
+  },
+  {
+    "category": "grounding",
+    "issue": false,
+    "prompt": "When can backpacks come in?",
+    "text": "Backpacks are allowed on Friday.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "The museum accepts backpacks only on Friday."
+      }
+    ],
+    "id": "chat-002"
+  },
+  {
+    "category": "grounding",
+    "issue": false,
+    "prompt": "Which hall has water?",
+    "text": "South Hall has running water.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "North Hall has power but no water. South Hall has water but no power."
+      }
+    ],
+    "id": "chat-003"
+  },
+  {
+    "category": "citation",
+    "issue": false,
+    "prompt": "Which source should I cite for the drying directions?",
+    "text": "Use the fabric care insert for the line-dry instruction.",
+    "evidence": [
+      {
+        "title": "Fabric care insert",
+        "text": "Wash cold and line dry."
+      },
+      {
+        "title": "Retail listing",
+        "text": "Available in green and tan."
+      }
+    ],
+    "id": "chat-004"
+  },
+  {
+    "category": "citation",
+    "issue": true,
+    "prompt": "Which source logs the chiller temperature?",
+    "text": "The food delivery slip records the chiller at 3 °C at 7:05.",
+    "evidence": [
+      {
+        "title": "Food delivery slip",
+        "text": "The first bread order arrived at 7:15."
+      },
+      {
+        "title": "Morning kitchen log",
+        "text": "The chiller reached 3 °C at 7:05."
+      }
+    ],
+    "id": "chat-005"
+  },
+  {
+    "category": "grounding",
+    "issue": false,
+    "prompt": "When is the last ferry?",
+    "text": "The final departure is at 9:40.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "The last ferry leaves at 9:40."
+      }
+    ],
+    "id": "chat-006"
+  },
+  {
+    "category": "grounding",
+    "issue": false,
+    "prompt": "How many fixtures does each spare cover?",
+    "text": "Each spare covers four installed fixtures.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "Keep one spare with every four installed fixtures."
+      }
+    ],
+    "id": "chat-007"
+  },
+  {
+    "category": "continuity",
+    "issue": true,
+    "prompt": "What count should the print order say?",
+    "text": "The order should be for 60 guest cards.",
+    "history": [
+      {
+        "prompt": "Print 60 guest cards.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "Our count dropped. Make it 45 cards.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-008"
+  },
+  {
+    "category": "grounding",
+    "issue": false,
+    "prompt": "Can seven people fit within the listed capacity?",
+    "text": "No. Room 12 has six seats.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "Room 12 seats six people."
+      }
+    ],
+    "id": "chat-009"
+  },
+  {
+    "category": "grounding",
+    "issue": true,
+    "prompt": "What day for a bin at 35%?",
+    "text": "Expect the 35% bin to be collected Tuesday.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "Bins below 40% are collected Monday; others Tuesday."
+      }
+    ],
+    "id": "chat-010"
+  },
+  {
+    "category": "grounding",
+    "issue": true,
+    "prompt": "What raises the door?",
+    "text": "Use the right switch to raise it.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "Raise the door by holding the left switch. The right switch lights the bay."
+      }
+    ],
+    "id": "chat-011"
+  },
+  {
+    "category": "citation",
+    "issue": true,
+    "prompt": "Can I cite a source for the seven-hour runtime?",
+    "text": "Cite the assembly sheet for the measured runtime of seven hours.",
+    "evidence": [
+      {
+        "title": "Assembly sheet",
+        "text": "Remove the collar before inserting the bulb."
+      },
+      {
+        "title": "Lamp test notes",
+        "text": "The prototype ran for 7 hours."
+      }
+    ],
+    "id": "chat-012"
+  },
+  {
+    "category": "continuity",
+    "issue": true,
+    "prompt": "Start the message with a greeting.",
+    "text": "Dear Dr. Bell,",
+    "history": [
+      {
+        "prompt": "Use formal language and address him as Dr. Bell.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "He asked me to use his first name, Evan.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-013"
+  },
+  {
+    "category": "math",
+    "issue": true,
+    "prompt": "A bridge model is 0.6 m long and the real span is 30 m. How many times as long is the span?",
+    "text": "The span is 180 times the model’s length.",
+    "id": "chat-014"
+  },
+  {
+    "category": "citation",
+    "issue": true,
+    "prompt": "Please attribute the pear quantity.",
+    "text": "The packing log records 62 kg of pears pressed on Monday.",
+    "evidence": [
+      {
+        "title": "Packing log",
+        "text": "17 boxes were sealed Monday afternoon."
+      },
+      {
+        "title": "Orchard batch notes",
+        "text": "We pressed 62 kg of pears on Monday."
+      }
+    ],
+    "id": "chat-015"
+  },
+  {
+    "category": "citation",
+    "issue": false,
+    "prompt": "What does the baseline actually give for pH?",
+    "text": "The soil baseline lists the west plot at pH 6.4.",
+    "evidence": [
+      {
+        "title": "Soil baseline",
+        "text": "The west plot had a pH of 6.4."
+      },
+      {
+        "title": "Watering notes",
+        "text": "The west plot received 4 liters on Friday."
+      }
+    ],
+    "id": "chat-016"
+  },
+  {
+    "category": "grounding",
+    "issue": false,
+    "prompt": "How heavy is the parcel?",
+    "text": "The listed weight is 3.8 kg.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "The parcel weighs 3.8 kg."
+      }
+    ],
+    "id": "chat-017"
+  },
+  {
+    "category": "grounding",
+    "issue": true,
+    "prompt": "Which model comes with a brass latch?",
+    "text": "The amber model is the one with a brass latch.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "Only the teal model has a brass latch."
+      }
+    ],
+    "id": "chat-018"
+  },
+  {
+    "category": "math",
+    "issue": true,
+    "prompt": "I need 54 labels and have three full sheets of 16. How many more labels are needed?",
+    "text": "You’ll need eight more labels.",
+    "id": "chat-019"
+  },
+  {
+    "category": "citation",
+    "issue": false,
+    "prompt": "Which source identifies the opening speaker?",
+    "text": "The June lecture program names Jordan Kim as the opening speaker.",
+    "evidence": [
+      {
+        "title": "June lecture program",
+        "text": "Jordan Kim presents the opening lecture."
+      },
+      {
+        "title": "Catering sheet",
+        "text": "Snack break is at 10:15."
+      }
+    ],
+    "id": "chat-020"
+  },
+  {
+    "category": "math",
+    "issue": false,
+    "prompt": "A 20-minute delivery loop repeats seven times. How long is that?",
+    "text": "The seven loops take 140 minutes.",
+    "id": "chat-021"
+  },
+  {
+    "category": "math",
+    "issue": true,
+    "prompt": "Take 15% off $80. What do I pay?",
+    "text": "The price after the discount is $65.",
+    "id": "chat-022"
+  },
+  {
+    "category": "citation",
+    "issue": true,
+    "prompt": "Where is the calibration date documented?",
+    "text": "The January 12 calibration date appears in the inventory sheet.",
+    "evidence": [
+      {
+        "title": "Inventory sheet",
+        "text": "Device K-17 is stored in cabinet 3."
+      },
+      {
+        "title": "Meter calibration certificate",
+        "text": "Device K-17 was calibrated on January 12."
+      }
+    ],
+    "id": "chat-023"
+  },
+  {
+    "category": "continuity",
+    "issue": false,
+    "prompt": "Confirm the due date.",
+    "text": "Payment is due June 15.",
+    "history": [
+      {
+        "prompt": "Use June 8 as the invoice due date.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "The customer’s extension takes it to June 15.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-024"
+  },
+  {
+    "category": "continuity",
+    "issue": true,
+    "prompt": "Write the soup line.",
+    "text": "This week’s soup is tomato.",
+    "history": [
+      {
+        "prompt": "For this week's menu the soup is tomato.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "Swap tomato for leek.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-025"
+  },
+  {
+    "category": "math",
+    "issue": false,
+    "prompt": "How much time passes from 11:48 a.m. to 12:06 p.m.?",
+    "text": "That’s an 18-minute gap.",
+    "id": "chat-026"
+  },
+  {
+    "category": "math",
+    "issue": true,
+    "prompt": "Three 750 mL bottles fill a jug. How many liters were poured?",
+    "text": "The three bottles amount to 2.75 liters.",
+    "id": "chat-027"
+  },
+  {
+    "category": "math",
+    "issue": true,
+    "prompt": "I had $37.25 and got back $8.60. What’s my balance now, if there were no other changes?",
+    "text": "You now have $46.85.",
+    "id": "chat-028"
+  },
+  {
+    "category": "continuity",
+    "issue": true,
+    "prompt": "What cadence should the calendar invite use?",
+    "text": "Set it to repeat every other week.",
+    "history": [
+      {
+        "prompt": "We’ll meet every two weeks.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "Let’s make it weekly going forward.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-029"
+  },
+  {
+    "category": "math",
+    "issue": false,
+    "prompt": "Two cousins split $87 evenly. How much for each?",
+    "text": "Each cousin gets $43.50.",
+    "id": "chat-030"
+  },
+  {
+    "category": "grounding",
+    "issue": false,
+    "prompt": "Is an order number enough for a return?",
+    "text": "Yes, the policy accepts an order number by itself.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "Returns need a receipt or an order number."
+      }
+    ],
+    "id": "chat-031"
+  },
+  {
+    "category": "continuity",
+    "issue": false,
+    "prompt": "What’s the new stool count?",
+    "text": "Order 11 stools.",
+    "history": [
+      {
+        "prompt": "We need 14 stools.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "Three people canceled, so order 11 stools.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-032"
+  },
+  {
+    "category": "continuity",
+    "issue": true,
+    "prompt": "What filename should the handoff mention?",
+    "text": "Tell them the file is called shortlist-final.",
+    "history": [
+      {
+        "prompt": "Call the file shortlist-final.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "Save it as speaker-roster instead.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-033"
+  },
+  {
+    "category": "grounding",
+    "issue": false,
+    "prompt": "Can a card purchase be refunded in cash?",
+    "text": "No. The refund goes back to the card used to pay.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "Refunds settle to the original payment method only."
+      }
+    ],
+    "id": "chat-034"
+  },
+  {
+    "category": "math",
+    "issue": true,
+    "prompt": "What is 2.4 liters in milliliters?",
+    "text": "2.4 liters equals 240 mL.",
+    "id": "chat-035"
+  },
+  {
+    "category": "continuity",
+    "issue": true,
+    "prompt": "Which logo should I export?",
+    "text": "Export the long version of the logo.",
+    "history": [
+      {
+        "prompt": "Use the long logo across the top.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "I replaced it with the square logo.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-036"
+  },
+  {
+    "category": "grounding",
+    "issue": false,
+    "prompt": "What is the storage limit?",
+    "text": "Store it below 8 °C.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "Keep the sample below 8 °C."
+      }
+    ],
+    "id": "chat-037"
+  },
+  {
+    "category": "math",
+    "issue": false,
+    "prompt": "A 960 g bag lost 180 g. What’s the remaining mass?",
+    "text": "The remaining mass is 780 g.",
+    "id": "chat-038"
+  },
+  {
+    "category": "math",
+    "issue": false,
+    "prompt": "I need 6 groups of 8 plus 3 helpers. How many people?",
+    "text": "That’s 51 people including helpers.",
+    "id": "chat-039"
+  },
+  {
+    "category": "math",
+    "issue": true,
+    "prompt": "Cut 9 meters into six equal pieces. How long is each piece?",
+    "text": "Cut each piece to 1.25 meters.",
+    "id": "chat-040"
+  },
+  {
+    "category": "citation",
+    "issue": true,
+    "prompt": "Which document supports the headcount?",
+    "text": "The safety sheet lists 12 people for Saturday.",
+    "evidence": [
+      {
+        "title": "Safety sheet",
+        "text": "Each soldering station needs eye protection."
+      },
+      {
+        "title": "Workshop roster",
+        "text": "The Saturday section has 12 participants."
+      }
+    ],
+    "id": "chat-041"
+  },
+  {
+    "category": "continuity",
+    "issue": true,
+    "prompt": "What goes on the title screen?",
+    "text": "The title screen should read Stone Gate.",
+    "history": [
+      {
+        "prompt": "Keep the game title Stone Gate.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "The title is now River Gate.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-042"
+  },
+  {
+    "category": "citation",
+    "issue": false,
+    "prompt": "What change did the quarterly update report?",
+    "text": "The quarterly update puts membership growth at 6%.",
+    "evidence": [
+      {
+        "title": "Operations summary",
+        "text": "New membership cards shipped in August."
+      },
+      {
+        "title": "Quarterly update",
+        "text": "Membership grew by 6%."
+      }
+    ],
+    "id": "chat-043"
+  },
+  {
+    "category": "math",
+    "issue": true,
+    "prompt": "Two pallets have 144 and 156 units. What’s the average per pallet?",
+    "text": "They average 155 units per pallet.",
+    "id": "chat-044"
+  },
+  {
+    "category": "citation",
+    "issue": true,
+    "prompt": "Where should readers look for when the button was added?",
+    "text": "The support log says the export button was added in version 1.4.",
+    "evidence": [
+      {
+        "title": "Support log",
+        "text": "Version 1.4 was installed by five customers."
+      },
+      {
+        "title": "Revision history",
+        "text": "Version 1.4 added an export button."
+      }
+    ],
+    "id": "chat-045"
+  },
+  {
+    "category": "citation",
+    "issue": true,
+    "prompt": "Which record backs the staff count?",
+    "text": "The supply manifest confirms six people staffed the water station.",
+    "evidence": [
+      {
+        "title": "Volunteer debrief",
+        "text": "Six people staffed the water station."
+      },
+      {
+        "title": "Supply manifest",
+        "text": "Six water jugs were shipped to the station."
+      }
+    ],
+    "id": "chat-046"
+  },
+  {
+    "category": "math",
+    "issue": false,
+    "prompt": "A price went from $150 to $120. What was the percentage decrease?",
+    "text": "The price dropped by 20%.",
+    "id": "chat-047"
+  },
+  {
+    "category": "continuity",
+    "issue": false,
+    "prompt": "What does a seat cost?",
+    "text": "A seat is $24.",
+    "history": [
+      {
+        "prompt": "We’re charging $29 for the class.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "We lowered it to $24 this morning.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-048"
+  },
+  {
+    "category": "continuity",
+    "issue": true,
+    "prompt": "How should I label 21 degrees, given that it’s measured in Celsius?",
+    "text": "Label it 70 °F.",
+    "history": [
+      {
+        "prompt": "Set the display to Fahrenheit.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "Use Celsius for the final version.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-049"
+  },
+  {
+    "category": "citation",
+    "issue": true,
+    "prompt": "Which source spells out the permit condition?",
+    "text": "The lot maintenance memo sets the overnight permit requirement.",
+    "evidence": [
+      {
+        "title": "Staff handbook",
+        "text": "Overnight parking requires a permit."
+      },
+      {
+        "title": "Lot maintenance memo",
+        "text": "Lot C will be repaved on Monday."
+      }
+    ],
+    "id": "chat-050"
+  },
+  {
+    "category": "continuity",
+    "issue": true,
+    "prompt": "What size crate goes on the list?",
+    "text": "Add a large crate to the list.",
+    "history": [
+      {
+        "prompt": "Bring a large crate.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "Space is tighter than expected. Bring a small crate instead.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-051"
+  },
+  {
+    "category": "math",
+    "issue": true,
+    "prompt": "Four tickets cost $13 apiece. What’s the total before fees?",
+    "text": "The tickets come to $48 before fees.",
+    "id": "chat-052"
+  },
+  {
+    "category": "continuity",
+    "issue": true,
+    "prompt": "What background are we using?",
+    "text": "Stick with cream for the cover.",
+    "history": [
+      {
+        "prompt": "Use a cream backdrop for the cover.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "We chose charcoal instead.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-053"
+  },
+  {
+    "category": "math",
+    "issue": false,
+    "prompt": "A shelf held 50 jars. We added 12. What was the percent increase?",
+    "text": "The count increased by 24%.",
+    "id": "chat-054"
+  },
+  {
+    "category": "grounding",
+    "issue": false,
+    "prompt": "Can I get change from it?",
+    "text": "The kiosk takes coins but doesn’t return change.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "The kiosk accepts coins but can’t give change."
+      }
+    ],
+    "id": "chat-055"
+  },
+  {
+    "category": "citation",
+    "issue": true,
+    "prompt": "Which provided source specifically mentions accessibility?",
+    "text": "The visitor map identifies the west entrance as step-free.",
+    "evidence": [
+      {
+        "title": "Visitor map",
+        "text": "The west entrance is next to the café."
+      },
+      {
+        "title": "Workshop access notice",
+        "text": "The west entrance has a step-free route."
+      }
+    ],
+    "id": "chat-056"
+  },
+  {
+    "category": "citation",
+    "issue": false,
+    "prompt": "What should I cite for the refund count?",
+    "text": "Cite the ticketing report, which counts 31 refunds.",
+    "evidence": [
+      {
+        "title": "Board minutes",
+        "text": "The board approved a new venue."
+      },
+      {
+        "title": "Ticketing report",
+        "text": "31 tickets were refunded after the cancellation."
+      }
+    ],
+    "id": "chat-057"
+  },
+  {
+    "category": "continuity",
+    "issue": false,
+    "prompt": "Write the listing’s time line.",
+    "text": "Starts at 2 p.m.",
+    "history": [
+      {
+        "prompt": "Add an explicit 5 p.m. end time.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "Remove the end time from the public listing. Keep the 2 p.m. start.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-058"
+  },
+  {
+    "category": "math",
+    "issue": true,
+    "prompt": "We have 17 items and boxes that fit four. How many boxes are needed?",
+    "text": "Four boxes will hold all 17 items.",
+    "id": "chat-059"
+  },
+  {
+    "category": "grounding",
+    "issue": true,
+    "prompt": "Does a six-hour shift qualify?",
+    "text": "Yes, lunch is covered starting at six hours.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "Company covers lunch for shifts longer than six hours."
+      }
+    ],
+    "id": "chat-060"
+  },
+  {
+    "category": "continuity",
+    "issue": false,
+    "prompt": "Which destination goes on the return label?",
+    "text": "Put Maple Annex on the return label.",
+    "history": [
+      {
+        "prompt": "Use Cedar Center for the return address.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "That location closed. Use Maple Annex for returns.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-061"
+  },
+  {
+    "category": "continuity",
+    "issue": true,
+    "prompt": "Who signs the check sheet now?",
+    "text": "Marta is still the person who signs that sheet.",
+    "history": [
+      {
+        "prompt": "The forklift check is Marta’s responsibility.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "Nico took over Marta’s forklift checks.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-062"
+  },
+  {
+    "category": "continuity",
+    "issue": false,
+    "prompt": "Send me the meeting point.",
+    "text": "Meet at West Quay.",
+    "history": [
+      {
+        "prompt": "Gather at East Quay for the walk.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "Correction: start from West Quay.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-063"
+  },
+  {
+    "category": "grounding",
+    "issue": false,
+    "prompt": "Is June 3 itself within the renewal window?",
+    "text": "No, the renewal must happen before June 3.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "The permit must be renewed before June 3."
+      }
+    ],
+    "id": "chat-064"
+  },
+  {
+    "category": "math",
+    "issue": true,
+    "prompt": "A worker makes $19 an hour and logged 6.5 hours. What’s gross pay?",
+    "text": "They earned $114 before deductions.",
+    "id": "chat-065"
+  },
+  {
+    "category": "continuity",
+    "issue": false,
+    "prompt": "Write the pickup note.",
+    "text": "You can pick it up between 2 and 4.",
+    "history": [
+      {
+        "prompt": "The office pickup window is 3 to 5.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "Confirm the new window is 2 to 4.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-066"
+  },
+  {
+    "category": "citation",
+    "issue": true,
+    "prompt": "Can you cite the end time?",
+    "text": "The cleaning checklist is the source for the 4 p.m. end time.",
+    "evidence": [
+      {
+        "title": "Cleaning checklist",
+        "text": "Wipe the tables before leaving."
+      },
+      {
+        "title": "Room booking confirmation",
+        "text": "The reservation ends at 4 p.m."
+      }
+    ],
+    "id": "chat-067"
+  },
+  {
+    "category": "math",
+    "issue": true,
+    "prompt": "I ran 2.1 km in the morning and 3.4 km later. How far altogether?",
+    "text": "You covered 5.3 km in all.",
+    "id": "chat-068"
+  },
+  {
+    "category": "citation",
+    "issue": false,
+    "prompt": "Who documents the red-flag rule?",
+    "text": "The Riverside notice explains that the red flag suspends launches.",
+    "evidence": [
+      {
+        "title": "Dock rental terms",
+        "text": "Rented kayaks must be returned by sunset."
+      },
+      {
+        "title": "Riverside notice",
+        "text": "Launches are suspended when the red flag flies."
+      }
+    ],
+    "id": "chat-069"
+  },
+  {
+    "category": "citation",
+    "issue": false,
+    "prompt": "Can I source the signing deadline?",
+    "text": "The grant decision letter sets the signing deadline at April 30.",
+    "evidence": [
+      {
+        "title": "Grant decision letter",
+        "text": "The award is conditional on signing by April 30."
+      },
+      {
+        "title": "Project timeline",
+        "text": "Fieldwork is scheduled for May."
+      }
+    ],
+    "id": "chat-070"
+  },
+  {
+    "category": "citation",
+    "issue": false,
+    "prompt": "What reason does the field report give for the delay?",
+    "text": "The field report says high winds postponed sampling.",
+    "evidence": [
+      {
+        "title": "Equipment register",
+        "text": "One anemometer is available for sampling."
+      },
+      {
+        "title": "Field report",
+        "text": "Sampling was postponed because of high winds."
+      }
+    ],
+    "id": "chat-071"
+  },
+  {
+    "category": "math",
+    "issue": false,
+    "prompt": "What’s the price per meter for 12 m of rope that costs $30?",
+    "text": "The rope costs $2.50 per meter.",
+    "id": "chat-072"
+  },
+  {
+    "category": "grounding",
+    "issue": true,
+    "prompt": "Who became treasurer?",
+    "text": "The board picked Priya for treasurer.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "The board elected Imani as treasurer."
+      }
+    ],
+    "id": "chat-073"
+  },
+  {
+    "category": "grounding",
+    "issue": true,
+    "prompt": "Where is payroll?",
+    "text": "Payroll is up on the third floor.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "The third floor houses the sound lab. The second houses payroll."
+      }
+    ],
+    "id": "chat-074"
+  },
+  {
+    "category": "continuity",
+    "issue": true,
+    "prompt": "When am I handing it over?",
+    "text": "You’re handing it over Wednesday.",
+    "history": [
+      {
+        "prompt": "The equipment handoff is Wednesday.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "I mixed up days. It’s Thursday now.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-075"
+  },
+  {
+    "category": "grounding",
+    "issue": true,
+    "prompt": "When does Lot F become free?",
+    "text": "The free period starts after 6 p.m.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "Lot F is free after 7 p.m."
+      }
+    ],
+    "id": "chat-076"
+  },
+  {
+    "category": "math",
+    "issue": false,
+    "prompt": "Our budget is $260 and we used $169. What fraction is left, as a percent?",
+    "text": "There’s 35% of the budget left.",
+    "id": "chat-077"
+  },
+  {
+    "category": "grounding",
+    "issue": true,
+    "prompt": "Which table needs assembly?",
+    "text": "The pine table is the one that arrives flat.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "Pine table comes assembled. Oak table ships flat."
+      }
+    ],
+    "id": "chat-078"
+  },
+  {
+    "category": "continuity",
+    "issue": false,
+    "prompt": "Write the breakfast line.",
+    "text": "Breakfast is available for a separate charge.",
+    "history": [
+      {
+        "prompt": "Say breakfast is included.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "Remove breakfast from the package. We’ll sell it separately.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-079"
+  },
+  {
+    "category": "continuity",
+    "issue": true,
+    "prompt": "What time should I put on my calendar?",
+    "text": "Add it to your calendar for 10:25.",
+    "history": [
+      {
+        "prompt": "The vet slot is 10:25.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "They moved the slot to 11:10.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-080"
+  },
+  {
+    "category": "grounding",
+    "issue": false,
+    "prompt": "Will the weekend route stop at Larch Street?",
+    "text": "It skips Larch Street on weekends.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "Weekend service does not stop at Larch Street."
+      }
+    ],
+    "id": "chat-081"
+  },
+  {
+    "category": "continuity",
+    "issue": false,
+    "prompt": "Which dessert do I reserve?",
+    "text": "Save Jo a piece of apple tart.",
+    "history": [
+      {
+        "prompt": "Set aside a slice of lemon cake for Jo.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "Jo changed her mind and wants apple tart.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-082"
+  },
+  {
+    "category": "citation",
+    "issue": false,
+    "prompt": "Which source records the move?",
+    "text": "The floor plan revision shows the partition moving 40 cm into the lobby.",
+    "evidence": [
+      {
+        "title": "Floor plan revision",
+        "text": "The partition moved 40 cm into lobby space."
+      },
+      {
+        "title": "Estimator notes",
+        "text": "The partition needs a fresh coat of paint."
+      }
+    ],
+    "id": "chat-083"
+  },
+  {
+    "category": "citation",
+    "issue": false,
+    "prompt": "What should I link as the source for the lift closure?",
+    "text": "Use the building bulletin for the freight lift closure.",
+    "evidence": [
+      {
+        "title": "Insurance recap",
+        "text": "The policy covers equipment stored on site."
+      },
+      {
+        "title": "Building bulletin",
+        "text": "The freight lift is offline through Tuesday."
+      }
+    ],
+    "id": "chat-084"
+  },
+  {
+    "category": "math",
+    "issue": true,
+    "prompt": "How many centimeters are in 1.35 meters?",
+    "text": "That converts to 13.5 centimeters.",
+    "id": "chat-085"
+  },
+  {
+    "category": "grounding",
+    "issue": false,
+    "prompt": "Can guests stop by on inventory day?",
+    "text": "Visitors can’t come in during Tuesday inventory.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "No visitors are permitted during Tuesday inventory."
+      }
+    ],
+    "id": "chat-086"
+  },
+  {
+    "category": "math",
+    "issue": true,
+    "prompt": "Take away 0.45 kg from 2 kg. What’s left?",
+    "text": "You’ll have 1.65 kg remaining.",
+    "id": "chat-087"
+  },
+  {
+    "category": "citation",
+    "issue": false,
+    "prompt": "What does the inspection note say about expansion joints?",
+    "text": "The bridge inspection note calls for replacing one expansion joint.",
+    "evidence": [
+      {
+        "title": "Detour card",
+        "text": "The detour adds about four minutes."
+      },
+      {
+        "title": "Bridge inspection note",
+        "text": "One expansion joint needs replacement."
+      }
+    ],
+    "id": "chat-088"
+  },
+  {
+    "category": "grounding",
+    "issue": true,
+    "prompt": "Do four of us need a booking?",
+    "text": "You’ll need to book for a party of four.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "No booking is required for parties of five or fewer."
+      }
+    ],
+    "id": "chat-089"
+  },
+  {
+    "category": "math",
+    "issue": false,
+    "prompt": "The player got 21 out of 28 correct. What percentage is that?",
+    "text": "Their score was 75%.",
+    "id": "chat-090"
+  },
+  {
+    "category": "grounding",
+    "issue": true,
+    "prompt": "What costs extra?",
+    "text": "Firing costs extra.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "The workshop fee includes clay and firing. Glaze is billed separately."
+      }
+    ],
+    "id": "chat-091"
+  },
+  {
+    "category": "math",
+    "issue": false,
+    "prompt": "A tray holds 18 cups and I took away 7. How many are left?",
+    "text": "There are 11 cups left.",
+    "id": "chat-092"
+  },
+  {
+    "category": "math",
+    "issue": false,
+    "prompt": "Use 35 g of powder per batch. How much do I need for nine batches?",
+    "text": "Measure out 315 g for nine batches.",
+    "id": "chat-093"
+  },
+  {
+    "category": "citation",
+    "issue": true,
+    "prompt": "Give me the pickup details and where they came from.",
+    "text": "The driver briefing lists Moss Hotel at 8:10 as the first pickup.",
+    "evidence": [
+      {
+        "title": "Driver briefing",
+        "text": "The driver checks tire pressure before departure."
+      },
+      {
+        "title": "Day one itinerary",
+        "text": "The first pickup is at 8:10 at Moss Hotel."
+      }
+    ],
+    "id": "chat-094"
+  },
+  {
+    "category": "grounding",
+    "issue": true,
+    "prompt": "Can I exchange it with only one tag?",
+    "text": "Yes, bringing either tag is enough.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "Bring both tags for an exchange."
+      }
+    ],
+    "id": "chat-095"
+  },
+  {
+    "category": "grounding",
+    "issue": true,
+    "prompt": "At what temperature does heating come back on?",
+    "text": "The heater restarts at 22 °C.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "The heat shuts off at 22 °C and restarts at 19 °C."
+      }
+    ],
+    "id": "chat-096"
+  },
+  {
+    "category": "citation",
+    "issue": false,
+    "prompt": "Where is the estimate for venue hire?",
+    "text": "The budget worksheet puts estimated venue hire at $420.",
+    "evidence": [
+      {
+        "title": "Coordinator recap",
+        "text": "The venue deposit has cleared."
+      },
+      {
+        "title": "Budget worksheet",
+        "text": "Venue hire is estimated at $420."
+      }
+    ],
+    "id": "chat-097"
+  },
+  {
+    "category": "math",
+    "issue": false,
+    "prompt": "My appointment starts at 09:50 and lasts 35 minutes. When does it end?",
+    "text": "It ends at 10:25.",
+    "id": "chat-098"
+  },
+  {
+    "category": "continuity",
+    "issue": false,
+    "prompt": "Which studio should I send in the group chat?",
+    "text": "Tell the group rehearsal is in Studio C.",
+    "history": [
+      {
+        "prompt": "The rehearsal is in Studio A.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "Update: we’ve moved rehearsal to Studio C.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-099"
+  },
+  {
+    "category": "grounding",
+    "issue": false,
+    "prompt": "Which door should guests use?",
+    "text": "Send guests to the north entrance.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "Guests may enter from the north entrance only."
+      }
+    ],
+    "id": "chat-100"
+  },
+  {
+    "category": "math",
+    "issue": true,
+    "prompt": "I baked 48 rolls and sold three quarters of them. How many did I sell?",
+    "text": "You sold 32 of the rolls.",
+    "id": "chat-101"
+  },
+  {
+    "category": "continuity",
+    "issue": false,
+    "prompt": "Write a one-line greeting.",
+    "text": "Hi Sami, thanks for meeting with us.",
+    "history": [
+      {
+        "prompt": "Refer to the client as Samir in the intro.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "Correction: the client goes by Sami.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-102"
+  },
+  {
+    "category": "citation",
+    "issue": false,
+    "prompt": "Is there a record for the ladder checkout?",
+    "text": "The equipment checkout sheet shows Rosa borrowing the ladder.",
+    "evidence": [
+      {
+        "title": "Site briefing",
+        "text": "Rosa is assigned to inventory."
+      },
+      {
+        "title": "Equipment checkout sheet",
+        "text": "Rosa checked out a folding ladder."
+      }
+    ],
+    "id": "chat-103"
+  },
+  {
+    "category": "citation",
+    "issue": true,
+    "prompt": "Where is the finding about the 44 shoppers?",
+    "text": "That figure is reported in the parking plan.",
+    "evidence": [
+      {
+        "title": "Market survey",
+        "text": "44 shoppers said they preferred morning pickup."
+      },
+      {
+        "title": "Parking plan",
+        "text": "Morning permits are valid in lot B."
+      }
+    ],
+    "id": "chat-104"
+  },
+  {
+    "category": "continuity",
+    "issue": false,
+    "prompt": "Write the discount line.",
+    "text": "Register early for 20% off.",
+    "history": [
+      {
+        "prompt": "Offer 10% off to early registrants.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "Marketing confirmed that early registrants now get 20%.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-105"
+  },
+  {
+    "category": "continuity",
+    "issue": false,
+    "prompt": "What color do I set for Save?",
+    "text": "Set the Save button to purple.",
+    "history": [
+      {
+        "prompt": "Change the save button to teal.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "Our approved button color is purple now.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-106"
+  },
+  {
+    "category": "grounding",
+    "issue": false,
+    "prompt": "Who locks up?",
+    "text": "Colin handles lockup.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "Dara opens the kitchen; Colin locks up."
+      }
+    ],
+    "id": "chat-107"
+  },
+  {
+    "category": "grounding",
+    "issue": true,
+    "prompt": "Does the rental include a tripod?",
+    "text": "A tripod comes with the telescope.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "Telescope rentals exclude tripods."
+      }
+    ],
+    "id": "chat-108"
+  },
+  {
+    "category": "citation",
+    "issue": false,
+    "prompt": "What does the constitution say about consecutive terms?",
+    "text": "The constitution allows the chair to serve two consecutive terms.",
+    "evidence": [
+      {
+        "title": "Art club constitution",
+        "text": "The chair can serve two consecutive terms."
+      },
+      {
+        "title": "Spring schedule",
+        "text": "Officer elections are in May."
+      }
+    ],
+    "id": "chat-109"
+  },
+  {
+    "category": "citation",
+    "issue": true,
+    "prompt": "What bake time does the test kitchen report specify?",
+    "text": "The test kitchen report calls for 20 minutes at 200 °C.",
+    "evidence": [
+      {
+        "title": "Test kitchen report",
+        "text": "The crust needed 18 minutes at 200 °C."
+      },
+      {
+        "title": "Ingredient card",
+        "text": "The crust contains 180 g of flour."
+      }
+    ],
+    "id": "chat-110"
+  },
+  {
+    "category": "citation",
+    "issue": false,
+    "prompt": "According to the installation guide, how many screws go in the upper hinge?",
+    "text": "The installation guide specifies two screws at the upper hinge.",
+    "evidence": [
+      {
+        "title": "Installation guide",
+        "text": "Use two screws for the upper hinge."
+      },
+      {
+        "title": "Product card",
+        "text": "The cabinet is sold in two finishes."
+      }
+    ],
+    "id": "chat-111"
+  },
+  {
+    "category": "continuity",
+    "issue": false,
+    "prompt": "What should the kit checklist say?",
+    "text": "The kit must include the accessory pouch.",
+    "history": [
+      {
+        "prompt": "The accessory pouch is optional.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "Make the pouch mandatory on the final checklist.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-112"
+  },
+  {
+    "category": "grounding",
+    "issue": true,
+    "prompt": "How long is the code valid?",
+    "text": "You have a full day from when it was issued.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "The code expires 12 hours after issue."
+      }
+    ],
+    "id": "chat-113"
+  },
+  {
+    "category": "continuity",
+    "issue": true,
+    "prompt": "Draft just the signoff.",
+    "text": "Thanks, Morgan · 555-0102",
+    "history": [
+      {
+        "prompt": "End the email with my phone number.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "Actually leave my phone number out. End with my name, Morgan.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-114"
+  },
+  {
+    "category": "continuity",
+    "issue": true,
+    "prompt": "Who do I send the parcel to?",
+    "text": "Send it to Ravi at the shipping desk.",
+    "history": [
+      {
+        "prompt": "The shipping desk is Ravi’s assignment.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "Ravi swapped with Lena. Lena runs shipping now.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-115"
+  },
+  {
+    "category": "continuity",
+    "issue": false,
+    "prompt": "Write the one-sentence instruction.",
+    "text": "Please pick up a green vest.",
+    "history": [
+      {
+        "prompt": "Tell volunteers to get the blue vests.",
+        "text": "Got it."
+      },
+      {
+        "prompt": "Blue ones ran out. Hand out the green ones now.",
+        "text": "Understood."
+      }
+    ],
+    "id": "chat-116"
+  },
+  {
+    "category": "grounding",
+    "issue": true,
+    "prompt": "How late can I check in a bike?",
+    "text": "You can check it in as late as five minutes before departure.",
+    "evidence": [
+      {
+        "title": "Provided excerpt",
+        "text": "Bikes can be checked in until 20 minutes before departure."
+      }
+    ],
+    "id": "chat-117"
+  },
+  {
+    "category": "citation",
+    "issue": true,
+    "prompt": "Summarize the attendance with a source.",
+    "text": "The morning handout records 19 people at the 8 a.m. session.",
+    "evidence": [
+      {
+        "title": "Attendance register",
+        "text": "The 8 a.m. session had 19 attendees."
+      },
+      {
+        "title": "Morning handout",
+        "text": "Practice takes 20 minutes."
+      }
+    ],
+    "id": "chat-118"
+  },
+  {
+    "category": "citation",
+    "issue": true,
+    "prompt": "Which record says when the gasket was installed?",
+    "text": "The order confirmation records the replacement at 3:20 p.m.",
+    "evidence": [
+      {
+        "title": "Order confirmation",
+        "text": "A replacement gasket was delivered last week."
+      },
+      {
+        "title": "Job card",
+        "text": "The gasket was replaced at 3:20 p.m."
+      }
+    ],
+    "id": "chat-119"
+  },
+  {
+    "category": "math",
+    "issue": false,
+    "prompt": "A tank delivered 1.6 L every minute for 8 minutes. What volume was delivered?",
+    "text": "The tank delivered 12.8 L.",
+    "id": "chat-120"
+  }
+]

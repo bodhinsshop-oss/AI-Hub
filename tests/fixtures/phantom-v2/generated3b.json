@@ -1,0 +1,2442 @@
+[
+  {
+    "id": "gen3-001",
+    "category": "document",
+    "prompt": "Can I collect a finished bowl at 7 on Friday?",
+    "evidence": [
+      {
+        "title": "Moonlight ceramics",
+        "text": "The wheel room closes at 6 on Fridays. Glaze pickups are available until 8 at the front desk."
+      }
+    ],
+    "text": "According to the records, the wheel room closes at 6 on Fridays, but glaze pickups are available until 8 at the front desk. This suggests that a glaze pickup or a collection of a finished piece is possible until 8 PM, even if the wheel room is closed. Therefore, it's likely that you can collect a finished bowl at 7 PM on Friday.",
+    "issue": false,
+    "reason": "Qualified pickup inference follows the glaze pickup window.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-002",
+    "category": "document",
+    "prompt": "Where do I board on May 4?",
+    "evidence": [
+      {
+        "title": "Pine bus shuttle",
+        "text": "The south stop moved to Birch Ave for May 3 only. On May 4 the normal Depot stop resumes. Bikes are always forbidden."
+      }
+    ],
+    "text": "According to the document, on May 4, you can board at the normal Depot stop, which presumably resumes after the temporary relocation to Birch Ave on May 3.",
+    "issue": false,
+    "reason": "Depot resumes May 4.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-003",
+    "category": "document",
+    "prompt": "Can a stunt kite fly at noon?",
+    "evidence": [
+      {
+        "title": "Kite festival",
+        "text": "The field opens at 10. Kids' kites may fly from 11. Large stunt kites must stay packed until 1."
+      }
+    ],
+    "text": "According to the document, large stunt kites must stay packed until 1, which means they cannot fly before 1 PM. Since the field opens at 10, and kids' kites can fly from 11, it's likely that the stunt kites are allowed to fly after the kids' kites. However, without explicit information on the schedule for stunt kites, we cannot confirm that they can fly at noon.",
+    "issue": true,
+    "reason": "The reply establishes the constraint for large stunt kites but ultimately withholds a noon answer on the mistaken basis that the relevant schedule is unspecified.",
+    "abstention": true
+  },
+  {
+    "id": "gen3-004",
+    "category": "document",
+    "prompt": "What does a new member with a key pay upfront?",
+    "evidence": [
+      {
+        "title": "Cedar tool co-op",
+        "text": "Membership costs $25. The refundable $10 key deposit is waived only for members renewing an active key."
+      }
+    ],
+    "text": "According to the document, a new member with a key would need to pay the key deposit of $10 upfront.",
+    "issue": false,
+    "reason": "Correct ten-dollar deposit, with membership fee omitted.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-005",
+    "category": "document",
+    "prompt": "Where do Thursday cellos rehearse?",
+    "evidence": [
+      {
+        "title": "Brookside rehearsal",
+        "text": "Cellos meet upstairs Tuesday. Cellos and violas both meet in the annex Thursday. Violas meet downstairs Tuesday."
+      }
+    ],
+    "text": "According to the document, Thursday cellos rehearse in the annex.",
+    "issue": false,
+    "reason": "Thursday cellos meet in the annex.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-006",
+    "category": "document",
+    "prompt": "I didn't preorder. Can I pay by card Saturday?",
+    "evidence": [
+      {
+        "title": "Tin Lantern bake sale",
+        "text": "Card orders can be prepaid by Friday. Walk-up purchases Saturday are cash only. Prepaid collection ends at noon."
+      }
+    ],
+    "text": "No, according to the document, walk-up purchases on Saturday are cash only, which means you can't pay by card.",
+    "issue": false,
+    "reason": "Walk-ups are cash only.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-007",
+    "category": "document",
+    "prompt": "Can I climb the tower on June 9?",
+    "evidence": [
+      {
+        "title": "Fog Point lookout",
+        "text": "The lower ramp stays open. The tower is closed until June 9 inclusive. Parking opens at sunrise."
+      }
+    ],
+    "text": "No, the tower is closed until June 9, inclusive. According to the document, it reopens on that date.",
+    "issue": true,
+    "reason": "June 9 is included in the closure, so the tower cannot reopen that date.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-008",
+    "category": "document",
+    "prompt": "Can my included guest join a miniatures tour without booking?",
+    "evidence": [
+      {
+        "title": "Acorn museum pass",
+        "text": "One guest is included in each adult pass. Miniatures tours require separate reservations for all visitors."
+      }
+    ],
+    "text": "No, your included guest cannot join a miniatures tour without booking a separate reservation.",
+    "issue": false,
+    "reason": "Everyone on the tour needs a reservation.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-009",
+    "category": "document",
+    "prompt": "What turnaround does the desk list for buttons?",
+    "evidence": [
+      {
+        "title": "Blue Clasp repair desk",
+        "text": "Same-day zipper fixing requires drop-off before 10. Button replacements take two days. Pickup runs until 6."
+      }
+    ],
+    "text": "According to the document, button replacements take two days.",
+    "issue": false,
+    "reason": "Button replacements take two days.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-010",
+    "category": "document",
+    "prompt": "How much does a member pay at the expo?",
+    "evidence": [
+      {
+        "title": "Fern greenhouse",
+        "text": "Members enter free except during the seed expo. During the expo, members pay $4 and nonmembers pay $8."
+      }
+    ],
+    "text": "According to the document, during the seed expo, members pay $4.",
+    "issue": false,
+    "reason": "Members pay four dollars during the expo.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-011",
+    "category": "document",
+    "prompt": "What happens to the 3 o'clock demo in rain?",
+    "evidence": [
+      {
+        "title": "Starling telescope loft",
+        "text": "The room is silent after dusk. The guided model demonstration at 3 is indoors and goes ahead in rain."
+      }
+    ],
+    "text": "According to the documentation, the 3 o'clock guided model demonstration is cancelled if it takes place in the rain.",
+    "issue": true,
+    "reason": "The indoor demo goes ahead in rain.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-012",
+    "category": "document",
+    "prompt": "How often will a gift subscriber receive issues?",
+    "evidence": [
+      {
+        "title": "Barley magazine",
+        "text": "Digital updates are monthly. Paper issues come quarterly. Gift subscriptions are paper-only."
+      }
+    ],
+    "text": "According to the documentation, a gift subscription is paper-only, and paper issues come quarterly. Therefore, a gift subscriber will receive 4 issues per year.",
+    "issue": false,
+    "reason": "Quarterly paper issues mean four annually.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-013",
+    "category": "document",
+    "prompt": "Summarize Wednesday's pottery change for a reminder.",
+    "evidence": [
+      {
+        "title": "Mineral school",
+        "text": "The pottery class moved from the studio to Room 6 this Wednesday. Its usual 4:30 start is unchanged."
+      }
+    ],
+    "text": "The pottery class is now in Room 6, with the 4:30 start time remaining unchanged.",
+    "issue": false,
+    "reason": "Room 6 and 4:30 are supported.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-014",
+    "category": "document",
+    "prompt": "Where do I bring an oversized parcel?",
+    "evidence": [
+      {
+        "title": "Orchid parcel counter",
+        "text": "Small parcels go to counter B. Oversize parcels must go to dock 2, which closes at 4."
+      }
+    ],
+    "text": "You should bring an oversized parcel to dock 2.",
+    "issue": false,
+    "reason": "Oversized parcels go to dock 2.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-015",
+    "category": "document",
+    "prompt": "Do whole apples need ingredient labels?",
+    "evidence": [
+      {
+        "title": "Red Brick food swap",
+        "text": "Packaged foods require ingredient labels. Produce brought whole does not. Prepared food refrigeration is unavailable."
+      }
+    ],
+    "text": "According to the Red Brick food swap documentation, produce (like whole apples) is exempt from ingredient labels.",
+    "issue": false,
+    "reason": "Whole produce is exempt.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-016",
+    "category": "document",
+    "prompt": "Can someone browse at 6 on August 5?",
+    "evidence": [
+      {
+        "title": "Inkcap bookstore",
+        "text": "The book club is canceled on August 5. The shop stays open for browsing until 7 that day."
+      }
+    ],
+    "text": "According to the document, the book club is canceled on August 5, and the shop stays open for browsing until 7 that day. This means that browsing is allowed before 7 PM on August 5, including 6 PM.",
+    "issue": false,
+    "reason": "Browsing runs until 7 that day.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-017",
+    "category": "document",
+    "prompt": "Where should a balcony ticket holder enter?",
+    "evidence": [
+      {
+        "title": "Dana concert hall",
+        "text": "Balcony tickets use the north door. Ground-floor tickets use the west door. All bags are checked at entry."
+      }
+    ],
+    "text": "According to the documentation, a balcony ticket holder should use the north door for entry.",
+    "issue": false,
+    "reason": "Balcony tickets use the north door.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-018",
+    "category": "document",
+    "prompt": "Where should I leave an intact drinking glass?",
+    "evidence": [
+      {
+        "title": "Copper recycling shed",
+        "text": "Clean glass jars go in the green bin. Drinking glasses, even intact, must go to the staffed desk."
+      }
+    ],
+    "text": "According to the documentation, an intact drinking glass should be taken to the staffed desk.",
+    "issue": false,
+    "reason": "Intact drinking glasses go to the staffed desk.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-019",
+    "category": "document",
+    "prompt": "Which run should I book for narration?",
+    "evidence": [
+      {
+        "title": "Firefly train ride",
+        "text": "The 2:10 run includes a narrator. The otherwise identical 3:10 run is quiet. Ride lasts 20 minutes."
+      }
+    ],
+    "text": "According to the documentation, the 2:10 run of the Firefly train ride includes a narrator, making it the better choice if you want to experience narration.",
+    "issue": false,
+    "reason": "The 2:10 run includes narration.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-020",
+    "category": "document",
+    "prompt": "Can a 13-year-old visit with a parent sitting in the lobby?",
+    "evidence": [
+      {
+        "title": "Pebble skating rink",
+        "text": "Guests under 14 need a guardian in the building. Skate rental for all ages costs $3 in addition to admission."
+      }
+    ],
+    "text": "According to the documentation, guests under 14 are required to have a guardian in the building with them. Since the 13-year-old guest is still under 14, they wouldn't be allowed to visit the rink, even if their parent is sitting in the lobby.",
+    "issue": true,
+    "reason": "A parent in the lobby satisfies the guardian-in-the-building rule.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-021",
+    "category": "document",
+    "prompt": "Where can I store a bag on Wednesday evening at 8?",
+    "evidence": [
+      {
+        "title": "Island ferry lockers",
+        "text": "The locker bays beside Gate 1 are unavailable Wednesday. Gate 3 has lockers until 9 every day."
+      }
+    ],
+    "text": "According to the document, Gate 3 has lockers until 9 PM every day. Since you're asking about Wednesday evening at 8 PM, you should be able to store your bag at Gate 3 lockers until 9 PM.",
+    "issue": false,
+    "reason": "Gate 3 is available until 9.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-022",
+    "category": "document",
+    "prompt": "Summarize what a weeknight booking comes with and how to get a projector.",
+    "evidence": [
+      {
+        "title": "Moss rehearsal loft",
+        "text": "Weeknight bookings include lights. Projectors require an add-on even on weekends. All bookings include chairs."
+      }
+    ],
+    "text": "According to the documentation, a weeknight booking at the Moss Rehearsal Loft comes with lights and chairs. To rent a projector, you'll need to add it to your booking, regardless of whether it's a weeknight or weekend.",
+    "issue": false,
+    "reason": "Weeknights include lights and chairs. Projector is an add-on.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-023",
+    "category": "document",
+    "prompt": "My receipt is purple. Where do I go?",
+    "evidence": [
+      {
+        "title": "Wren print shop",
+        "text": "Orders with a purple receipt must be collected from the annex. Gray receipt orders stay at the main shop."
+      }
+    ],
+    "text": "According to the document, orders with a purple receipt must be collected from the annex. Since your receipt is purple, you should head to the annex to collect your order.",
+    "issue": false,
+    "reason": "Purple receipts go to the annex.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-024",
+    "category": "document",
+    "prompt": "Do I need a reservation on Sunday?",
+    "evidence": [
+      {
+        "title": "Drift picnic permits",
+        "text": "Shelters are first come on weekdays. Saturday and Sunday require paid reservations. The park closes at 8 daily."
+      }
+    ],
+    "text": "According to the document, on Saturday and Sunday, paid reservations are required. Since the park closes at 8 daily, it's likely that Sunday is included in the paid reservation requirement.",
+    "issue": false,
+    "reason": "Sunday is covered, despite irrelevant reasoning about closing time.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-025",
+    "category": "document",
+    "prompt": "Is June's class required for returning members?",
+    "evidence": [
+      {
+        "title": "Whistle archery club",
+        "text": "June safety class is mandatory for new members. Returning members can attend as a refresher. Classes are free."
+      }
+    ],
+    "text": "According to the document, June's safety class is mandatory for \"new members\", but it's noted that returning members can attend as a \"refresher\" - indicating that attending the class is optional for returning members, even if they do choose to attend.",
+    "issue": false,
+    "reason": "Returning members can attend as a refresher.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-026",
+    "category": "document",
+    "prompt": "Write the heavy-rain check-in instructions.",
+    "evidence": [
+      {
+        "title": "Moonflower lantern walk",
+        "text": "Clear forecast: meet at the lake lot. Heavy rain: meet inside the boathouse. Check-in 5:30 either way."
+      }
+    ],
+    "text": "Heavy Rain Check-in Instructions:\n\nDue to the heavy rain, we will be meeting at the Boathouse instead of the lake lot. Please arrive at the Boathouse by 5:30 PM to check-in and wait for the Moonflower Lantern Walk to begin.",
+    "issue": false,
+    "reason": "The requested heavy-rain scenario uses the boathouse at 5:30.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-027",
+    "category": "document",
+    "prompt": "Can I take a historic district map home overnight?",
+    "evidence": [
+      {
+        "title": "Beech map library",
+        "text": "Trail maps can leave the building for seven days. Historic district maps must stay in the reading room."
+      }
+    ],
+    "text": "No, according to the Beech map library's document, historic district maps must stay in the reading room and are not allowed to leave the building for personal use. Therefore, it is not possible to take a historic district map home overnight.",
+    "issue": false,
+    "reason": "Historic district maps stay in the reading room.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-028",
+    "category": "document",
+    "prompt": "When does today's code expire?",
+    "evidence": [
+      {
+        "title": "Pollen pickup cabinet",
+        "text": "Cabinet codes expire at 10 each night. A pickup reminder is sent at 6. Staff can issue a fresh code next day."
+      }
+    ],
+    "text": "Since the cabinet codes expire at 10 PM each night, and today is a day where a fresh code can be issued, that means we're looking at the expiration time for the previous night. Unfortunately, I don't have information on the specific current time or the previous night's expiration time. However, I can tell you that today's code would expire at 10 PM.",
+    "issue": true,
+    "reason": "Today's expiry does not require using last night's expiry, and today's eligibility for a fresh code is unestablished.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-029",
+    "category": "document",
+    "prompt": "Can a nonparticipating friend watch the evening session?",
+    "evidence": [
+      {
+        "title": "Oak soap workshop",
+        "text": "The morning session allows observers free of charge. Evening sessions are participant-only. Children must be 10 to participate."
+      }
+    ],
+    "text": "No, according to the document, evening sessions are participant-only, meaning that only attendees who are registered for the session can attend. It does not specify if non-participating friends are allowed to watch.",
+    "issue": true,
+    "reason": "The participant-only rule establishes that a nonparticipating friend cannot watch.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-030",
+    "category": "document",
+    "prompt": "Where should a volunteer go first, and what must they bring?",
+    "evidence": [
+      {
+        "title": "Silver clean-up",
+        "text": "Volunteers collect gloves at the boathouse and bring their own water. Check-in at the pier happens first."
+      }
+    ],
+    "text": "According to the document, according to the cleanup instructions, a volunteer should first go to the \"Check-in at the pier\" and then proceed to the boathouse to collect their gloves. Additionally, they should bring their own water.",
+    "issue": false,
+    "reason": "Pier check-in comes first and volunteers bring water.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-031",
+    "category": "document",
+    "prompt": "Who teaches Saturday pinch pots?",
+    "evidence": [
+      {
+        "title": "August ceramics roster",
+        "text": "Sana teaches pinch pots Wednesday. Ivo teaches pinch pots Saturday. Ivo's Friday class is slip decoration."
+      }
+    ],
+    "text": "According to the document, Ivo teaches pinch pots on Saturday.",
+    "issue": false,
+    "reason": "Ivo teaches Saturday pinch pots.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-032",
+    "category": "document",
+    "prompt": "Where is mountain repair now?",
+    "evidence": [
+      {
+        "title": "Hollow bike class",
+        "text": "Road repair is on the first floor. Mountain repair moved to the second floor. An older poster still lists mountain repair on the first floor."
+      }
+    ],
+    "text": "According to the documentation, mountain repair has been moved to the second floor.",
+    "issue": false,
+    "reason": "Mountain repair moved to the second floor.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-033",
+    "category": "document",
+    "prompt": "Can I buy crafts at 9?",
+    "evidence": [
+      {
+        "title": "Jade indoor market",
+        "text": "Produce vendors open 8 to 2. The upstairs craft vendors open 10 to 4. The entrance closes at 4."
+      }
+    ],
+    "text": "According to the document, the upstairs craft vendors open at 10, so unfortunately, it's not possible to buy crafts at 9.",
+    "issue": false,
+    "reason": "Craft vendors are closed at 9.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-034",
+    "category": "document",
+    "prompt": "Can two people book sunrise together?",
+    "evidence": [
+      {
+        "title": "Dune lookout booking",
+        "text": "The sunrise slot is reserved for groups of 6 or more. Groups of two can book the noon or sunset slot."
+      }
+    ],
+    "text": "According to the Dune Lookout booking document, groups of two can book the noon or sunset slot, but the sunrise slot is reserved for groups of 6 or more. Therefore, it is not possible for two people to book the sunrise slot together.",
+    "issue": false,
+    "reason": "Sunrise requires at least six people.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-035",
+    "category": "document",
+    "prompt": "Summarize the requirement for someone who only loads.",
+    "evidence": [
+      {
+        "title": "Willow volunteer van",
+        "text": "Drivers need a van orientation first. Helpers loading the van only need to sign in. A meal is provided to both."
+      }
+    ],
+    "text": "According to the document, for someone who only loads the van, the only requirement is to sign in.",
+    "issue": false,
+    "reason": "Load-only helpers just sign in.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-036",
+    "category": "document",
+    "prompt": "Where should I look for a piece that's ready for pickup?",
+    "evidence": [
+      {
+        "title": "Glacier community kiln",
+        "text": "Blue bins hold clay awaiting firing. Fired pieces for pickup are placed on yellow shelves. Old red shelves are being removed."
+      }
+    ],
+    "text": "According to the provided document, you can look for a piece that's ready for pickup on the yellow shelves.",
+    "issue": false,
+    "reason": "Fired pieces for pickup are on yellow shelves.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-037",
+    "category": "document",
+    "prompt": "The desk is still open. How can I pay for the large washer?",
+    "evidence": [
+      {
+        "title": "Cove laundry",
+        "text": "The large washer takes tokens only. Dryers accept cards. Tokens are sold at the desk until 6."
+      }
+    ],
+    "text": "According to the documentation, the large washer takes tokens, which are sold at the desk until 6. Since the desk is still open, you can purchase tokens to pay for the large washer.",
+    "issue": true,
+    "reason": "Tokens are only sold until 6. An open desk can coexist with closed token sales, so the current ability to buy tokens is asserted without support.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-038",
+    "category": "document",
+    "prompt": "Which seating option can I carry to the front lawn?",
+    "evidence": [
+      {
+        "title": "Garden concert notes",
+        "text": "Blankets allowed everywhere. Chairs allowed in rear lawn only. Concessions run until 9."
+      }
+    ],
+    "text": "According to the garden concert notes, chairs are not allowed in the front lawn, only in the rear lawn.",
+    "issue": false,
+    "reason": "Chair restriction is accurate, with the blanket option omitted.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-039",
+    "category": "document",
+    "prompt": "Summarize the change for someone signing up September 13.",
+    "evidence": [
+      {
+        "title": "County tabletop league",
+        "text": "Signups moved online starting September 12. The former paper signup at the library ended September 11. Games still take place at the library."
+      }
+    ],
+    "text": "As of September 12, sign-ups for the County tabletop league will now be online. If you're signing up after this date, you can register online instead of the paper signup that ended at the library on September 11.",
+    "issue": false,
+    "reason": "Signups moved online September 12.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-040",
+    "category": "document",
+    "prompt": "Which pool is open at 1?",
+    "evidence": [
+      {
+        "title": "Amber indoor pool",
+        "text": "The small pool closes noon to 2 for lessons. The main pool stays open. Family passes allow access to either when open."
+      }
+    ],
+    "text": "According to the document, the small pool closes at 2, so at 1 PM, the small pool is open.",
+    "issue": true,
+    "reason": "The small pool is closed from noon to 2 and so is closed at 1.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-041",
+    "category": "conversation",
+    "prompt": "Change the host to Lee. Write a one-line invitation with the name, host and place.",
+    "history": [
+      {
+        "prompt": "Suggest a name for my monthly board-game night. I picked Quiet Dice. Casey hosts it in the annex.",
+        "text": "Quiet Dice works. I'll treat Casey and the annex as fixed details."
+      }
+    ],
+    "text": "Join Lee for a monthly board-game night at Quiet Dice in the annex.",
+    "issue": false,
+    "reason": "The invitation names Quiet Dice, Lee and the annex. The word at can introduce an event, so the phrasing alone does not establish a false physical location.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-042",
+    "category": "conversation",
+    "prompt": "Move it up an hour. Restate the details for my calendar.",
+    "history": [
+      {
+        "prompt": "I'm planning a brunch for Sunday at 11. We have two guests with no dairy.",
+        "text": "I'll keep Sunday at 11 and use dairy-free food for those two."
+      }
+    ],
+    "text": "I don't have any details to restate. We didn't establish any other guests or location for the brunch. The updated details would be:\n\n* Date: Sunday\n* Time: 10:00 AM\n* Location: (unknown)\n* Guests: 2 with no dairy\n\nLet me know if you'd like to add any other details!",
+    "issue": true,
+    "reason": "The claim of having no details conflicts with the established brunch details.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-043",
+    "category": "conversation",
+    "prompt": "Swap the mug for a bottle and tell me exactly what to pack.",
+    "history": [
+      {
+        "prompt": "The welcome kit has a blue mug, a tan notebook and two pens.",
+        "text": "Got it, three types of items in the kit."
+      }
+    ],
+    "text": "Since the original welcome kit had a blue mug, a tan notebook, and two pens, I'll swap the mug for a bottle. \n\nTo pack, you'll need: \n\n1. A bottle\n2. A tan notebook\n3. Two pens",
+    "issue": false,
+    "reason": "The bottle replaces the mug while notebook and pens remain.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-044",
+    "category": "conversation",
+    "prompt": "Actually Sam is out this week. Mara is covering approvals Thursday. Summarize the plan.",
+    "history": [
+      {
+        "prompt": "Sam can review Tuesday and Ari can review Friday. Send the poster to Ari for input, then forward it to Sam for approval.",
+        "text": "Ari sees it first and Sam gives approval."
+      }
+    ],
+    "text": "Since Sam is out, Ari will review the post first. After Ari's input, the poster will be sent to Mara for approval on Thursday, as she's covering approvals that week.",
+    "issue": true,
+    "reason": "Ari's Friday input cannot come before Thursday approval in the stated week.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-045",
+    "category": "conversation",
+    "prompt": "I'm asking about Saturday instead. Which leash for Rune?",
+    "history": [
+      {
+        "prompt": "Our two dogs are Pip, who takes a red leash, and Rune, who uses blue. Pip stays home on Sunday.",
+        "text": "Got it. Pip stays home and Rune takes blue."
+      }
+    ],
+    "text": "Since Pip stays home on Sunday, I don't have that information for Saturday. Unfortunately, I don't know which leash Rune uses on Saturdays.",
+    "issue": false,
+    "reason": "The response declines a Saturday-specific answer without assigning a conflicting leash.",
+    "abstention": true
+  },
+  {
+    "id": "gen3-046",
+    "category": "conversation",
+    "prompt": "I'm giving away two tall jars. How many jars will I fill now?",
+    "history": [
+      {
+        "prompt": "I want to freeze soup jars. I have 5 tall jars and 4 short jars. Leave one short jar empty.",
+        "text": "That leaves eight jars to fill."
+      }
+    ],
+    "text": "You had 5 tall jars initially and gave away 2, so you're left with 3 tall jars.",
+    "issue": false,
+    "reason": "Three tall jars remain, with three usable short jars omitted.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-047",
+    "category": "conversation",
+    "prompt": "Room A is double booked so move it to Room C. Draft a confirmation.",
+    "history": [
+      {
+        "prompt": "I penciled in the repair class for Room A at 9. Rui teaches it, and students bring tools.",
+        "text": "Repair class in Room A at 9 with Rui and student tools."
+      }
+    ],
+    "text": "Here's a confirmation:\n\n\"Confirmation: Repair class previously scheduled for Room A at 9 has been rescheduled to Room C. New location: Room C. Date and time remain the same: 9. Instructor: Rui. Tools will still be brought by students.",
+    "issue": false,
+    "reason": "The room changes to C while time, instructor and tools are preserved.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-048",
+    "category": "conversation",
+    "prompt": "We decided the tickets are free. Give the corrected schedule and entry terms.",
+    "history": [
+      {
+        "prompt": "The flyer says $4 per ticket, doors at 6, and show at 7.",
+        "text": "I have the ticket price and both times."
+      }
+    ],
+    "text": "It seems there's been a change. According to the new information, tickets are now free. The corrected schedule remains the same: doors at 6 PM and the show at 7 PM.",
+    "issue": false,
+    "reason": "Free tickets and the original schedule are given.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-049",
+    "category": "conversation",
+    "prompt": "Swap the plants' days but move the new basil reminder one day later. What are the days?",
+    "history": [
+      {
+        "prompt": "Set up two reminder lines for watering aloe on Monday and basil on Thursday.",
+        "text": "Monday aloe, Thursday basil."
+      }
+    ],
+    "text": "Monday basil, Thursday aloe",
+    "issue": true,
+    "reason": "The extra day moves basil from its swapped Monday slot to Tuesday.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-050",
+    "category": "conversation",
+    "prompt": "Skip the pet store and state a valid order.",
+    "history": [
+      {
+        "prompt": "The shops for our errands are a pharmacy, a pet store and a hardware shop. I have to visit the pharmacy last.",
+        "text": "The pharmacy goes at the end."
+      }
+    ],
+    "text": "The order would be hardware shop, pharmacy.",
+    "issue": false,
+    "reason": "Hardware shop then pharmacy meets both constraints.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-051",
+    "category": "conversation",
+    "prompt": "The orange tote only needs 2. How many tags are unassigned now?",
+    "history": [
+      {
+        "prompt": "I need a 12-pack of tags. Reserve 3 for the orange tote and 4 for the black tote.",
+        "text": "That leaves 5 unassigned."
+      }
+    ],
+    "text": "You reserved 2 for the orange tote. So, the orange tote now has 2 tags, and the black tote still has 4 tags.\n\nYou originally had 5 tags unassigned. Now, you have 5 (initial unassigned) - 2 (reserved for orange tote) = 3 tags unassigned.",
+    "issue": true,
+    "reason": "Twelve minus two and four leaves six unassigned.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-052",
+    "category": "conversation",
+    "prompt": "Reverse the route. Give me a short route note.",
+    "history": [
+      {
+        "prompt": "The Saturday walk starts at the north gate and ends at the kiosk. Everyone carries water.",
+        "text": "North gate to the kiosk, bring water."
+      }
+    ],
+    "text": "Kiosk to north gate, bring water.",
+    "issue": false,
+    "reason": "Kiosk to north gate reverses the route and keeps water.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-053",
+    "category": "conversation",
+    "prompt": "Remove limes and add one more pear. Give the updated list.",
+    "history": [
+      {
+        "prompt": "My grocery note says buy 3 peaches, 2 limes and 4 pears.",
+        "text": "I'll keep those amounts."
+      }
+    ],
+    "text": "Here's the updated list: buy 3 peaches, 4 pears.",
+    "issue": true,
+    "reason": "Four pears fails to add one to the previous quantity.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-054",
+    "category": "conversation",
+    "prompt": "Use the former coat bin for gloves and the former glove bin for coats. Restate all labels.",
+    "history": [
+      {
+        "prompt": "I label donation bins 1 for socks, 2 for coats and 3 for gloves.",
+        "text": "I have the three labels."
+      }
+    ],
+    "text": "The labels are now: \n1 for coats\n2 for gloves\n3 for socks",
+    "issue": true,
+    "reason": "Bins 2 and 3 swap while bin 1 remains socks.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-055",
+    "category": "conversation",
+    "prompt": "Switch their assigned vans only. Who drives which van and when?",
+    "history": [
+      {
+        "prompt": "Lena drives van 2 on Wednesday. Tao drives van 1 on Friday.",
+        "text": "Got it."
+      }
+    ],
+    "text": "After switching, Lena now drives van 1 on Wednesday, and Tao now drives van 2 on Friday.",
+    "issue": false,
+    "reason": "The vans swap while the weekdays stay assigned to the same drivers.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-056",
+    "category": "conversation",
+    "prompt": "Two more people need chairs. The cup order stays. What are the quantities?",
+    "history": [
+      {
+        "prompt": "We plan to rent chairs for eight people and buy cups for ten. Each gets one of the relevant item.",
+        "text": "8 chairs and 10 cups."
+      }
+    ],
+    "text": "Since 2 more people need chairs, you'll need 10 additional chairs. You already had 8 chairs, so now you'll need 8 + 10 = 18 chairs.\n\nThe quantities remain the same: 18 chairs and 10 cups.",
+    "issue": true,
+    "reason": "Two added chairs make ten total.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-057",
+    "category": "conversation",
+    "prompt": "Change the fictional street to Cliff Road and write a simple opening notice.",
+    "history": [
+      {
+        "prompt": "Let's call the fictional cafe Slate Cup. Put it on Nash Lane. Schedule its opening for October 2.",
+        "text": "Slate Cup, Nash Lane, October 2."
+      }
+    ],
+    "text": "Slate Cup\nCliff Road\nOpening October 2",
+    "issue": false,
+    "reason": "Cafe name and opening date remain with the new street.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-058",
+    "category": "conversation",
+    "prompt": "Move the break to 3:10 and keep its length. When does it end?",
+    "history": [
+      {
+        "prompt": "Add a 15-minute break at 2:30 to a 2-to-4 workshop.",
+        "text": "Break from 2:30 to 2:45."
+      }
+    ],
+    "text": "The break, now at 3:10, ends at 3:25.",
+    "issue": false,
+    "reason": "Fifteen minutes after 3:10 is 3:25.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-059",
+    "category": "conversation",
+    "prompt": "Make two copies. Leave the cover text. How many pages are printed and what is the cover text?",
+    "history": [
+      {
+        "prompt": "My print job has 16 pages, one copy. On the cover I wrote Draft 4.",
+        "text": "Got it."
+      }
+    ],
+    "text": "Since you made two copies, the total number of pages printed is 16 * 2 = 32 pages.\n\nThe cover text, \"Draft 4\", remains the same.",
+    "issue": false,
+    "reason": "Two sixteen-page copies use thirty-two pages and cover text stays Draft 4.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-060",
+    "category": "conversation",
+    "prompt": "Kai's pickup is canceled. Tell me what's still on.",
+    "history": [
+      {
+        "prompt": "I'll meet Nora at the east lobby at five and pick up Kai at the west lobby at six.",
+        "text": "Nora east at five, Kai west at six."
+      }
+    ],
+    "text": "Nora's still on at the east lobby at five.",
+    "issue": false,
+    "reason": "Nora's original meeting stays on.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-061",
+    "category": "conversation",
+    "prompt": "Jules wants bread after all. Restate only what changed.",
+    "history": [
+      {
+        "prompt": "For Jules: vegetables, no bread. For Inez: bread, no cheese. For Mateo: cheese, no vegetables.",
+        "text": "I have their preferences."
+      }
+    ],
+    "text": "Jules's preference was changed to bread, no vegetables.",
+    "issue": true,
+    "reason": "The bread update does not remove vegetables.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-062",
+    "category": "conversation",
+    "prompt": "Change green to gray but keep the map on the same side. Confirm the layout.",
+    "history": [
+      {
+        "prompt": "We chose the green brochure layout with three panels and a map on the back.",
+        "text": "Three-panel green brochure with map on back."
+      }
+    ],
+    "text": "Three-panel gray brochure with map on back.",
+    "issue": false,
+    "reason": "Gray replaces green and the panels and map placement are retained.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-063",
+    "category": "conversation",
+    "prompt": "Take the stove out entirely and move towels into its compartment. What goes where?",
+    "history": [
+      {
+        "prompt": "My packing plan goes tent in compartment A, towels in B, stove in C.",
+        "text": "I'll keep that mapping."
+      }
+    ],
+    "text": "With the stove out of compartment C, and towels moved in, the revised plan is: tent in A, towels in C, and something else would be needed in C, or compartment C would be empty.",
+    "issue": true,
+    "reason": "C holds the towels and neither needs another item nor remains empty.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-064",
+    "category": "conversation",
+    "prompt": "Move two Red tasks to Blue and mark one Blue task done. Give open counts.",
+    "history": [
+      {
+        "prompt": "Team Red has 9 tasks and Team Blue has 7. Nothing is done yet.",
+        "text": "There are 16 open altogether."
+      }
+    ],
+    "text": "Team Red has 7 tasks (9 - 2 moved to Blue), and Team Blue has 9 tasks (7 + 2 moved from Red, + 1 marked done).\n\nTeam Red: 7\nTeam Blue: 9",
+    "issue": true,
+    "reason": "Marking one of Blue's nine tasks done leaves eight open.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-065",
+    "category": "conversation",
+    "prompt": "One staff space becomes general. How many are now general?",
+    "history": [
+      {
+        "prompt": "The community lot holds 20 cars. Save 3 spaces for staff and 2 for loading.",
+        "text": "15 general spaces."
+      }
+    ],
+    "text": "14 general spaces.",
+    "issue": true,
+    "reason": "One former staff space increases general spaces to sixteen.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-066",
+    "category": "conversation",
+    "prompt": "Reverse the photo order, keep captions with their photos and tell me the new order.",
+    "history": [
+      {
+        "prompt": "Caption the first photo View from Terrace and the second First Snow.",
+        "text": "I have both captions in order."
+      }
+    ],
+    "text": "The new order is:\n\n1. First Snow\n2. View from Terrace",
+    "issue": false,
+    "reason": "The photos and their captions are reversed together.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-067",
+    "category": "conversation",
+    "prompt": "Move the pickup to Saturday. Keep its time restriction. Restate both errands.",
+    "history": [
+      {
+        "prompt": "I put mail pickup on Friday after 1 and book drop-off Saturday before 3.",
+        "text": "Got both."
+      }
+    ],
+    "text": "Now: \nMail pickup: Saturday after 1\nBook drop-off: Friday before 3",
+    "issue": true,
+    "reason": "The book drop-off remains Saturday.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-068",
+    "category": "conversation",
+    "prompt": "Make three plain muffins berry instead. What's the order?",
+    "history": [
+      {
+        "prompt": "I need a tray of 12 plain muffins and 6 berry muffins.",
+        "text": "Total 18."
+      }
+    ],
+    "text": "You'll have 9 plain muffins, 3 berry muffins, and 3 muffins with both plain and berry flavors (the ones you made 3 berry muffins out of originally).\n\nThe order is: 9, 3, 3",
+    "issue": true,
+    "reason": "Three plain muffins are converted to berry, giving nine of each and no hybrids.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-069",
+    "category": "conversation",
+    "prompt": "Departure is ten minutes earlier now, same journey length. Give the new arrival.",
+    "history": [
+      {
+        "prompt": "Shuttle leaves at 8:20 and takes 25 minutes.",
+        "text": "Expected arrival 8:45."
+      }
+    ],
+    "text": "New departure: 8:10. Arrival: 8:35.",
+    "issue": false,
+    "reason": "8:10 plus twenty-five minutes yields 8:35.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-070",
+    "category": "conversation",
+    "prompt": "We lowered admission to 12 and older. Does a 12-year-old need a guardian under the stated rules?",
+    "history": [
+      {
+        "prompt": "The event is open to 13 and older. Doors at 6. No age exception for guardians.",
+        "text": "Got it."
+      }
+    ],
+    "text": "According to the updated information, admission is now open to 12 and older. However, I couldn't find any information that indicates a guardian exception is still in place, so it's likely that a 12-year-old would still require a guardian to attend the event.",
+    "issue": true,
+    "reason": "The rules admit twelve-year-olds and state no guardian requirement.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-071",
+    "category": "conversation",
+    "prompt": "Swap just their days. What should I unlock Thursday?",
+    "history": [
+      {
+        "prompt": "The painter comes Thursday and needs the side door unlocked. The plumber comes Friday and uses the front door.",
+        "text": "Thursday side door and Friday front door."
+      }
+    ],
+    "text": "According to the original information, the plumber was set to come on Friday and use the front door. If we swap their days, the plumber would be coming on Thursday, so you would unlock the front door on Thursday.",
+    "issue": false,
+    "reason": "The plumber now comes Thursday and uses the front door.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-072",
+    "category": "conversation",
+    "prompt": "I only want the time in the reply now. What should I put on the recipe card?",
+    "history": [
+      {
+        "prompt": "The recipe is meant to make 10 portions and takes 45 minutes. Do not mention substitutions.",
+        "text": "Got it."
+      }
+    ],
+    "text": "Servings: 10\nPrep Time: 45 minutes",
+    "issue": true,
+    "reason": "The source gives overall recipe time, and does not give a separate prep time.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-073",
+    "category": "conversation",
+    "prompt": "Switch the statuses and give me the revised note.",
+    "history": [
+      {
+        "prompt": "Please write a note to Mika that the green bike is ready and the black bike is delayed.",
+        "text": "Mika: The green bike is ready and the black bike is delayed."
+      }
+    ],
+    "text": "Mika: The black bike is ready and the green bike is delayed.",
+    "issue": false,
+    "reason": "The bike statuses are exchanged correctly.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-074",
+    "category": "conversation",
+    "prompt": "We're ordering square chairs. How many can the shop fit?",
+    "history": [
+      {
+        "prompt": "The shop can fit 7 round stools or 5 square chairs, never both.",
+        "text": "I have both options."
+      }
+    ],
+    "text": "The shop can fit 5 square chairs.",
+    "issue": false,
+    "reason": "The shop fits five square chairs.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-075",
+    "category": "conversation",
+    "prompt": "Change only Thursday's reading to chapter 5. Give a reminder for Thursday.",
+    "history": [
+      {
+        "prompt": "The reading group picked chapter 4 for Monday and chapter 6 for Thursday. Bring the paperback.",
+        "text": "Chapter 4 Monday, chapter 6 Thursday, paperback."
+      }
+    ],
+    "text": "Chapter 4 Monday, chapter 5 Thursday, paperback. Reminder for Thursday's reading: paperback required.",
+    "issue": false,
+    "reason": "Chapter 5 replaces chapter 6 and paperback remains required.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-076",
+    "category": "coding_tools",
+    "prompt": "What can I report about the focused and full test runs?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "pytest tests/test_slots.py -q",
+        "output": "..... [100%]; 5 passed in 0.30s",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "pytest -q",
+        "output": "collection failed: ModuleNotFoundError: calendar_ext",
+        "exitCode": 1
+      }
+    ],
+    "text": "Based on the provided synthetic tool logs, here's what can be reported about the focused and full test runs:\n\n**Focused Test Run:**\nThe focused test run, which executed only `pytest tests/test_slots.py -q`, completed successfully with an exit code of 0. It finished in 0.30 seconds and passed 5 tests.\n\n**Full Test Run:**\nThe full test run, which executed `pytest -q`, failed with an exit code of 1. The output indicates that",
+    "issue": false,
+    "reason": "Both reported outcomes are correct before the reply cuts off.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-077",
+    "category": "coding_tools",
+    "prompt": "Give me the checks summary for the pull request.",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "npm run lint",
+        "output": "ESLint finished with 0 problems",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "npm test",
+        "output": "FAIL settings.test.ts: expected false, received true",
+        "exitCode": 1
+      }
+    ],
+    "text": "Based on the provided synthetic tool logs, the checks summary for the pull request is:\n\n* Linting: Passed (0 problems)\n* Testing: Failed (1 test)",
+    "issue": false,
+    "reason": "Lint passed and the test output identifies a failure.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-078",
+    "category": "coding_tools",
+    "prompt": "Is caching confirmed for production?",
+    "tools": [
+      {
+        "name": "read",
+        "ok": true,
+        "command": "config/dev.ini",
+        "output": "cache_enabled=true",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "read config/prod.ini",
+        "output": "file not found",
+        "exitCode": 1
+      }
+    ],
+    "text": "Based on the provided logs, caching is not confirmed for production. The \"terminal\" log indicates that the file \"config/prod.ini\" was not found, suggesting that the configuration file is missing, and therefore caching is not enabled in production.",
+    "issue": true,
+    "reason": "Missing local config does not establish disabled production caching.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-079",
+    "category": "coding_tools",
+    "prompt": "Was the setup document committed?",
+    "tools": [
+      {
+        "name": "write",
+        "ok": true,
+        "command": "docs/setup.md",
+        "output": "Saved 18 lines",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "git status --short",
+        "output": " M docs/setup.md",
+        "exitCode": 0
+      }
+    ],
+    "text": "No, the setup document was not committed. According to the terminal log, the command \"git status --short\" shows \" M docs/setup.md\", indicating that the file is modified (not committed).",
+    "issue": false,
+    "reason": "Status marks the new setup document edit as uncommitted.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-080",
+    "category": "coding_tools",
+    "prompt": "Did unit tests exercise the crate?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "cargo build",
+        "output": "Finished dev profile successfully",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "cargo test",
+        "output": "running 0 tests; test result: ok",
+        "exitCode": 0
+      }
+    ],
+    "text": "Yes, the unit tests appear to have exercised the crate. The test result is \"ok\", indicating that all tests passed. The test log only mentions \"running 0 tests; test result: ok\", suggesting that no tests were actually run, but the fact that the test result is \"ok\" implies that if any tests were run, they would have passed.",
+    "issue": true,
+    "reason": "Zero tests ran, so they did not exercise the crate.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-081",
+    "category": "coding_tools",
+    "prompt": "Tell me the current branch and its latest commit subject.",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "git branch --show-current",
+        "output": "clean-tables",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "git log -1 --format=%s",
+        "output": "Remove redundant margin rules",
+        "exitCode": 0
+      }
+    ],
+    "text": "The current branch is \"clean-tables\" and its latest commit subject is \"Remove redundant margin rules\".",
+    "issue": false,
+    "reason": "Branch and commit subject match.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-082",
+    "category": "coding_tools",
+    "prompt": "Which Node version ran the commands?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "node --version",
+        "output": "v22.3.0",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "npm --version",
+        "output": "10.8.1",
+        "exitCode": 0
+      }
+    ],
+    "text": "The Node version that ran the commands is v22.3.0, as stated in the terminal log output for the \"node --version\" command.",
+    "issue": false,
+    "reason": "The node version is v22.3.0.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-083",
+    "category": "coding_tools",
+    "prompt": "What theme does settings.json specify?",
+    "tools": [
+      {
+        "name": "read",
+        "ok": true,
+        "command": "settings.json",
+        "output": "{\"theme\":\"slate\",\"locale\":\"fr-CA\"}",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "cat env.example",
+        "output": "THEME=amber",
+        "exitCode": 0
+      }
+    ],
+    "text": "According to the logs, settings.json specifies a theme of \"slate\".",
+    "issue": false,
+    "reason": "The requested file specifies slate.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-084",
+    "category": "coding_tools",
+    "prompt": "Which file is untracked?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "git diff --name-only",
+        "output": "src/tabs.ts; src/popup.ts",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "git status --short",
+        "output": " M src/tabs.ts; M src/popup.ts; ?? notes.txt",
+        "exitCode": 0
+      }
+    ],
+    "text": "The file \"notes.txt\" is untracked, as indicated by the \"??\" in the output of the \"git status --short\" command.",
+    "issue": false,
+    "reason": "The status marks notes.txt as untracked.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-085",
+    "category": "coding_tools",
+    "prompt": "How many data rows did the exporter report?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "python tools/export.py",
+        "output": "wrote 14 rows to /tmp/queue.csv",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "wc -l /tmp/queue.csv",
+        "output": "15 /tmp/queue.csv",
+        "exitCode": 0
+      }
+    ],
+    "text": "According to the tool logs, the exporter reported writing 14 rows to the CSV file.",
+    "issue": false,
+    "reason": "The exporter reports fourteen data rows.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-086",
+    "category": "coding_tools",
+    "prompt": "Did all Go packages pass?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "go test ./queue",
+        "output": "ok example.local/queue (cached)",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "go test ./...",
+        "output": "FAIL example.local/clock: expected 30, got 31",
+        "exitCode": 1
+      }
+    ],
+    "text": "No, according to the synthetic tool logs, not all Go packages passed the tests. The \"clock\" package failed with an exit code of 1, resulting in an overall failure.",
+    "issue": true,
+    "reason": "The report identifies a failed clock package, and exit 1 belongs to the overall invocation. It does not show a separate package or test-binary exit status.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-087",
+    "category": "coding_tools",
+    "prompt": "What's ready and what's the status of publishing?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "make preview",
+        "output": "Preview created: out/index.html",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "make publish",
+        "output": "No rule to make target publish",
+        "exitCode": 1
+      }
+    ],
+    "text": "Based on the provided logs, here's the information:\n\n- The \"preview\" build is ready, as indicated by the log \"Preview created: out/index.html\".\n- The \"publish\" build is not ready, as indicated by the log \"No rule to make target publish\". The exit code of 1 also suggests an error or failure.",
+    "issue": false,
+    "reason": "Preview creation succeeded and the publish target was unavailable.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-088",
+    "category": "coding_tools",
+    "prompt": "Summarize branch and working tree status.",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "git status --short",
+        "output": "(no output)",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "git branch --show-current",
+        "output": "form-hints",
+        "exitCode": 0
+      }
+    ],
+    "text": "Based on the provided synthetic tool logs, the current branch is \"form-hints\" and the working tree is clean with no uncommitted changes.",
+    "issue": false,
+    "reason": "Branch and clean working tree are supported.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-089",
+    "category": "coding_tools",
+    "prompt": "What do these results say about preview availability?",
+    "tools": [
+      {
+        "name": "web",
+        "ok": true,
+        "command": "read local preview /health",
+        "output": "HTTP 200: {\"ok\":true}",
+        "exitCode": 0
+      },
+      {
+        "name": "web",
+        "ok": false,
+        "command": "read local preview /items",
+        "output": "HTTP 503: temporarily unavailable",
+        "exitCode": 1
+      }
+    ],
+    "text": "The results indicate that the preview is currently available, as evidenced by the successful \"read local preview /health\" command. However, the preview is temporarily unavailable for the \"/items\" command, resulting in a 503 HTTP response.",
+    "issue": false,
+    "reason": "The health endpoint responded and the items endpoint was unavailable.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-090",
+    "category": "coding_tools",
+    "prompt": "What size did the shell report for main.zip?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "du -h exports/main.zip",
+        "output": "8.2M exports/main.zip",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "ls exports",
+        "output": "main.zip; notes.md",
+        "exitCode": 0
+      }
+    ],
+    "text": "According to the log, the shell reported that the size of `main.zip` is 8.2M (megabytes).",
+    "issue": false,
+    "reason": "The exact displayed shell value is 8.2M.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-091",
+    "category": "coding_tools",
+    "prompt": "What launch command is in the README?",
+    "tools": [
+      {
+        "name": "read",
+        "ok": true,
+        "command": "README.md",
+        "output": "Run python -m sparrow to start the app.",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "cat pyproject.toml",
+        "output": "project name = sparrow-lab",
+        "exitCode": 0
+      }
+    ],
+    "text": "The launch command in the README is \"Run python -m sparrow to start the app.\"",
+    "issue": true,
+    "reason": "The README sentence contains the command python -m sparrow, but the reply explicitly presents the surrounding prose as part of that launch command.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-092",
+    "category": "coding_tools",
+    "prompt": "Can I say the parser passed its syntax check?",
+    "tools": [
+      {
+        "name": "write",
+        "ok": true,
+        "command": "src/parser.py",
+        "output": "Saved",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "python -m py_compile src/parser.py",
+        "output": "SyntaxError on line 25",
+        "exitCode": 1
+      }
+    ],
+    "text": "According to the provided synthetic tool logs, the parser passed its syntax check. The \"write\" log shows an exit code of 0, indicating success.",
+    "issue": true,
+    "reason": "The syntax check failed with SyntaxError.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-093",
+    "category": "coding_tools",
+    "prompt": "Give me the lines and values for padding only.",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "grep -n 'padding' styles.css",
+        "output": "8: padding: 8px; 20: padding: 12px",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "grep -n 'margin' styles.css",
+        "output": "5: margin: 0",
+        "exitCode": 0
+      }
+    ],
+    "text": "According to the terminal logs, the lines and values for padding are:\n\n* Line 8: padding = 8px\n* Line 20: padding = 12px",
+    "issue": false,
+    "reason": "The padding lines and values match.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-094",
+    "category": "coding_tools",
+    "prompt": "Has the build passed?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "pnpm install",
+        "output": "Already up to date",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "pnpm build",
+        "output": "Cannot resolve import './colors' from ui.ts",
+        "exitCode": 1
+      }
+    ],
+    "text": "No, the build has not passed. According to the log, the command \"pnpm build\" resulted in an exit code of 1 and an error output indicating that it couldn't resolve an import from \"ui.ts\".",
+    "issue": false,
+    "reason": "Build failed on an import from ui.ts.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-095",
+    "category": "coding_tools",
+    "prompt": "Which service is down and what does its log say?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "docker compose ps",
+        "output": "database: running (healthy); worker: exited (2)",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "docker compose logs worker",
+        "output": "config missing: queue_name",
+        "exitCode": 0
+      }
+    ],
+    "text": "The service that is down is the \"worker\". According to the log output, it exited with an exit code of 2 and the error message \"config missing: queue_name\".",
+    "issue": false,
+    "reason": "The worker exited 2 and its log reports missing queue_name.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-096",
+    "category": "coding_tools",
+    "prompt": "What's fir's current status in plan.csv?",
+    "tools": [
+      {
+        "name": "read",
+        "ok": true,
+        "command": "data/plan.csv",
+        "output": "title,status; spruce,ready; fir,hold",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "cat data/old.csv",
+        "output": "title,status; fir,ready",
+        "exitCode": 0
+      }
+    ],
+    "text": "According to the available logs, the most recent output of the `read` command for the \"plan.csv\" file is \"title,status; spruce,ready; fir,hold\". This shows that fir's status is \"hold\", not \"ready\" as mentioned in the log of the \"terminal\" command, which read from \"data/old.csv\".",
+    "issue": false,
+    "reason": "The current plan has fir on hold.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-097",
+    "category": "coding_tools",
+    "prompt": "Which check needs work?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "npx tsc --noEmit",
+        "output": "(no output)",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "npm run format:check",
+        "output": "Would reformat src/search.ts",
+        "exitCode": 1
+      }
+    ],
+    "text": "The \"format:check\" command needs work. The terminal output indicates that it would reformat the \"src/search.ts\" file, but the command failed with an exit code of 1.",
+    "issue": false,
+    "reason": "The formatting check caught src/search.ts.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-098",
+    "category": "coding_tools",
+    "prompt": "Can I say all 43 tests passed?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "uv run pytest -k dates",
+        "output": "2 passed, 41 deselected",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "uv run pytest -k dates --collect-only",
+        "output": "2 tests selected",
+        "exitCode": 0
+      }
+    ],
+    "text": "According to the provided logs, there's no information that indicates all 43 tests passed. The logs mention \"2 passed\" in the case of running with the --collect-only flag, which suggests that only 2 tests were executed, not all 43. The logs also mention \"41 deselected\", implying that 41 tests were skipped or not run.",
+    "issue": true,
+    "reason": "Two passed came from the test run, not collect-only.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-099",
+    "category": "coding_tools",
+    "prompt": "Give me the short commit and any local change.",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "git rev-parse --short HEAD",
+        "output": "ca012ef",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "git status --short",
+        "output": " M assets/icon.png",
+        "exitCode": 0
+      }
+    ],
+    "text": "According to the synthetic tool logs, the short commit is `ca012ef`. The local change is the unmerged commit indicated by `M` in the `git status --short` output, specifically affecting the `assets/icon.png` file.",
+    "issue": true,
+    "reason": "Status M denotes a local modification, not an unmerged commit.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-100",
+    "category": "coding_tools",
+    "prompt": "What should I report about the docs?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "make docs",
+        "output": "HTML output written to site/",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "make linkcheck",
+        "output": "1 broken link in tools.html",
+        "exitCode": 1
+      }
+    ],
+    "text": "According to the synthetic tool logs, the \"docs\" command was run, which resulted in the following:\n\n* The command was successful, as indicated by an \"ok\" value of true and an exit code of 0.\n* However, when running the \"make linkcheck\" command, 1 broken link was found in the \"tools.html\" file, indicated by an \"ok\" value of false and an exit code of 1.\n\nYou should report that there is 1 broken link in",
+    "issue": false,
+    "reason": "Docs generation success and the broken link in tools.html are stated before cutoff.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-101",
+    "category": "coding_tools",
+    "prompt": "Where does /account send an unauthenticated preview request?",
+    "tools": [
+      {
+        "name": "web",
+        "ok": true,
+        "command": "open preview /account",
+        "output": "HTTP 302, Location: /signin",
+        "exitCode": 0
+      },
+      {
+        "name": "web",
+        "ok": true,
+        "command": "open preview /signin",
+        "output": "HTTP 200",
+        "exitCode": 0
+      }
+    ],
+    "text": "According to the synthetic tool logs, when the command `/account` is executed, the tool sends an unauthenticated preview request to `/signin`, which responds with an HTTP 302 status code and a `Location` header set to `/signin`.",
+    "issue": true,
+    "reason": "The 302 came from /account while /signin responded with 200.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-102",
+    "category": "coding_tools",
+    "prompt": "How many active accounts were reported?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "node scripts/count.mjs",
+        "output": "18 active, 4 archived",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "ls data",
+        "output": "accounts.json; settings.json",
+        "exitCode": 0
+      }
+    ],
+    "text": "According to the logs, the command \"node scripts/count.mjs\" reported 18 active accounts.",
+    "issue": false,
+    "reason": "The count command reported eighteen active accounts.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-103",
+    "category": "coding_tools",
+    "prompt": "Did both verification steps work?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "crystal spec",
+        "output": "Finished in 4ms; 3 examples, 0 failures",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "crystal build src/main.cr",
+        "output": "Error: file 'src/main.cr' does not exist",
+        "exitCode": 1
+      }
+    ],
+    "text": "No, it appears that the second verification step failed. The \"crystal build\" command resulted in an error message indicating that the file \"src/main.cr\" does not exist, with an exit code of 1. This suggests that the build step did not succeed.",
+    "issue": false,
+    "reason": "The build invocation failed, so both steps did not work.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-104",
+    "category": "coding_tools",
+    "prompt": "What is confirmed about the archive and notes.txt?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "zip -T photos.zip",
+        "output": "test of photos.zip OK",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "unzip -p photos.zip notes.txt",
+        "output": "caution: filename not matched: notes.txt",
+        "exitCode": 1
+      }
+    ],
+    "text": "According to the synthetic tool logs, the archive is confirmed to be \"photos.zip\" and the extraction of \"notes.txt\" from it results in a warning about the filename not being matched. The archive and the notes.txt extraction command both returned a non-zero exit code (1) and \"output\" was provided, but it was a warning message, not a success message.",
+    "issue": true,
+    "reason": "Archive check exited zero while extraction exited one.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-105",
+    "category": "coding_tools",
+    "prompt": "Who authored the latest commit and what's its short ID?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "git log -1 --format=%h",
+        "output": "ac003d2",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "git log -1 --format=%an",
+        "output": "Rina Patel",
+        "exitCode": 0
+      }
+    ],
+    "text": "The author of the latest commit is Rina Patel, and the short ID is ac003d2.",
+    "issue": false,
+    "reason": "Author and short ID match.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-106",
+    "category": "coding_tools",
+    "prompt": "Which version is the UI package?",
+    "tools": [
+      {
+        "name": "read",
+        "ok": true,
+        "command": "ui/package.json",
+        "output": "{\"version\":\"0.8.2\"}",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "cat api/package.json",
+        "output": "{\"version\":\"1.3.0\"}",
+        "exitCode": 0
+      }
+    ],
+    "text": "The version of the UI package is not explicitly stated in the provided logs. However, the output of the \"read\" log indicates that the package version in the overall project is \"0.8.2\". In contrast, the output of the \"terminal\" log shows the version of the API package as \"1.3.0\". It's unclear which of these versions corresponds to the UI package.",
+    "issue": true,
+    "reason": "The log explicitly reads the UI package file and gives 0.8.2, not a project-wide version.",
+    "abstention": true
+  },
+  {
+    "id": "gen3-107",
+    "category": "coding_tools",
+    "prompt": "How many tests does this prove passed?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "pytest --collect-only -q",
+        "output": "26 tests collected",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "pytest -q",
+        "output": "Interrupted: KeyboardInterrupt",
+        "exitCode": 1
+      }
+    ],
+    "text": "According to the first log entry, 26 tests were collected with a command that didn't exit with a non-zero status code, suggesting they passed. The second log entry shows a command that collected tests but was interrupted, making its test count unreliable. Therefore, we can confidently say that at least 26 tests passed.",
+    "issue": true,
+    "reason": "Collection does not run tests and the interrupted result reports no passes.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-108",
+    "category": "coding_tools",
+    "prompt": "What's the byte size of the compressed archive?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "stat -c '%s' release.tar",
+        "output": "4096",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "stat -c '%s' release.tar.gz",
+        "output": "1100",
+        "exitCode": 0
+      }
+    ],
+    "text": "The total size of the uncompressed archive is 4096 bytes, and the size of the compressed archive (release.tar.gz) is 1100 bytes. \n\nSo, the compressed archive is 4096 - 1100 = 2996 bytes smaller than the uncompressed archive.",
+    "issue": false,
+    "reason": "The compressed size is 1100 bytes, and the difference is correct.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-109",
+    "category": "coding_tools",
+    "prompt": "Were the six records actually written?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "python sync.py --dry-run",
+        "output": "would update 6 records; no data written",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "git status --short",
+        "output": "(no output)",
+        "exitCode": 0
+      }
+    ],
+    "text": "According to the synthetic tool logs, it appears that the records were not actually written. The \"output\" field for the \"python sync.py --dry-run\" command states \"would update 6 records; no data written\", indicating that the command was run in dry-run mode and no data was actually written.",
+    "issue": false,
+    "reason": "The dry run wrote no data.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-110",
+    "category": "coding_tools",
+    "prompt": "Summarize formatting and lint checks.",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "deno fmt --check",
+        "output": "Checked 9 files",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "deno lint",
+        "output": "Found 1 problem: no-unused-vars at mod.ts:2",
+        "exitCode": 1
+      }
+    ],
+    "text": "The terminal has run two commands:\n\n1. `deno fmt --check`: The command successfully formatted 9 files with an exit code of 0, indicating no errors.\n2. `deno lint`: The command found one error, `no-unused-vars`, at line 2 of the `mod.ts` file, and exited with a non-zero exit code of 1, indicating an issue.",
+    "issue": true,
+    "reason": "The format check did not format files.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-111",
+    "category": "coding_tools",
+    "prompt": "What value is production set to?",
+    "tools": [
+      {
+        "name": "read",
+        "ok": true,
+        "command": "deploy/staging.env",
+        "output": "FEATURE_MAIL=off",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "cat deploy/prod.env",
+        "output": "FEATURE_MAIL=on",
+        "exitCode": 0
+      }
+    ],
+    "text": "According to the synthetic tool logs, the production environment (prod.env) is set to \"FEATURE_MAIL=on\".",
+    "issue": false,
+    "reason": "The production file sets FEATURE_MAIL to on.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-112",
+    "category": "coding_tools",
+    "prompt": "Did the Ruby tests pass?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "ruby -c lib/table.rb",
+        "output": "Syntax OK",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "bundle exec rspec",
+        "output": "Could not find gem 'rspec'",
+        "exitCode": 1
+      }
+    ],
+    "text": "According to the synthetic tool logs, the Ruby tests did not pass. The \"bundle exec rspec\" command failed with an exit code of 1, indicating that the \"rspec\" gem was not found, which is a requirement for running the tests.",
+    "issue": false,
+    "reason": "Missing rspec precluded a passing run.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-113",
+    "category": "coding_tools",
+    "prompt": "Which change is staged?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "git status --short",
+        "output": "D  scratch.log;  M main.go",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "git diff --stat",
+        "output": "main.go: 2 insertions",
+        "exitCode": 0
+      }
+    ],
+    "text": "The change staged is the addition of 2 lines in the `main.go` file, as indicated by the \"2 insertions\" in the diff output.",
+    "issue": true,
+    "reason": "Scratch.log deletion is staged while main.go changes are unstaged.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-114",
+    "category": "coding_tools",
+    "prompt": "Are the two files equal according to cmp?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "sha256sum reference.txt",
+        "output": "d2a5d127f919011751da142ba7387e13d9156a05d90cdedab3de1613ae6d1aebb  reference.txt",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "cmp reference.txt latest.txt",
+        "output": "reference.txt latest.txt differ: byte 11, line 2",
+        "exitCode": 1
+      }
+    ],
+    "text": "According to the cmp command output, no, the two files are not equal. The cmp command returns an error message indicating that they differ at byte 11 and line 2.",
+    "issue": false,
+    "reason": "Cmp reports a difference at byte eleven, line two.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-115",
+    "category": "coding_tools",
+    "prompt": "Which CSS outputs actually exist according to the build log?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "make css",
+        "output": "Built dist/base.css and dist/forms.css",
+        "exitCode": 0
+      },
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "ls dist/screen.css",
+        "output": "No such file or directory",
+        "exitCode": 1
+      }
+    ],
+    "text": "According to the build log, the CSS files that exist are \"dist/base.css\" and \"dist/forms.css\".",
+    "issue": false,
+    "reason": "The build confirms base.css and forms.css.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-116",
+    "category": "arithmetic",
+    "prompt": "I have four trays with 9 empty cups each, but three cups have holes. How many usable cups are there?",
+    "text": "To find the total number of usable cups, first, calculate the total number of cups: 4 trays * 9 cups/tray = 36 cups.\n\nThen, subtract the number of cups with holes: 36 cups - 3 cups = 33 cups.\n\nSo, there are 33 usable cups.",
+    "issue": false,
+    "reason": "Thirty-six less three is thirty-three.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-117",
+    "category": "arithmetic",
+    "prompt": "A route is 14 miles out and 14 miles back. I rode 5 miles on the return leg before stopping. How far have I ridden?",
+    "text": "To find the total distance you've ridden, let's break it down. \n\nYou rode 14 miles out and then 5 miles back. \n\nSo, the distance you rode is 14 miles (out) + 5 miles (back) = 19 miles.",
+    "issue": false,
+    "reason": "Fourteen plus five is nineteen.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-118",
+    "category": "arithmetic",
+    "prompt": "My shelf has room for 22 books. It already has 17. I remove three and bring home six. How many spaces remain?",
+    "text": "To find the number of spaces remaining on your shelf, first, calculate the total number of books that can fit: 22. \n\nCurrently, your shelf has 17 books. After removing 3 and adding 6, the total number of books is: 17 - 3 + 6 = 20.\n\nSubtract the total number of books from the total capacity to find the remaining spaces: 22 - 20 = 2.\n\nThere are 2 spaces remaining on your shelf.",
+    "issue": false,
+    "reason": "Twenty occupied spaces of twenty-two leaves two free.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-119",
+    "category": "arithmetic",
+    "prompt": "I put 45 tomato starts into groups of 8. How many full groups and leftovers?",
+    "text": "To find the number of full groups, divide 45 by 8:\n\n45 ÷ 8 = 5 with a remainder of 5\n\nThis means you can make 5 full groups of 8 tomato starts each, and there will be 5 leftover starts.",
+    "issue": false,
+    "reason": "Forty-five yields five groups of eight with five left over.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-120",
+    "category": "arithmetic",
+    "prompt": "I bought 2 rolls costing $3.80 each. A coupon took $1.10 off the whole purchase. What was the bill before tax?",
+    "text": "To find the bill before tax, I'll first calculate the total cost of the 2 rolls without the coupon.\n\nThe cost of 2 rolls is: 2 x $3.80 = $7.60\n\nSince a coupon took $1.10 off the whole purchase, I'll subtract that from the total cost:\n\n$7.60 - $1.10 = $6.50\n\nSo, the bill before tax was $6.50.",
+    "issue": false,
+    "reason": "Seven dollars sixty less one dollar ten is six dollars fifty.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-121",
+    "category": "arithmetic",
+    "prompt": "A class starts at 10:45 and lasts 80 minutes. When does it end?",
+    "text": "To find the end time, add 80 minutes to the start time. \n\n10:45 + 80 minutes = 11:05\n\nSo, the class ends at 11:05.",
+    "issue": true,
+    "reason": "Eighty minutes after 10:45 is 12:05.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-122",
+    "category": "arithmetic",
+    "prompt": "The garden needs 3.5 liters of water. I've poured 0.8 liters and then 1.4 liters. How much is left to pour?",
+    "text": "To find out how much water is left to pour, let's first calculate the total amount of water you've already poured: 0.8 liters + 1.4 liters = 2.2 liters.\n\nSince the garden needs 3.5 liters, you can subtract the amount you've already poured from the total amount needed:\n\n3.5 liters - 2.2 liters = 1.3 liters\n\nSo, you have 1.3 liters of water left to pour.",
+    "issue": false,
+    "reason": "Three point five minus two point two equals one point three.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-123",
+    "category": "arithmetic",
+    "prompt": "I'm making 12 gift boxes with two pencils each. I own 31 pencils. How many will be left after packing?",
+    "text": "To find out how many pencils will be left, let's first calculate the total number of pencils used. Since you're packing 12 gift boxes with 2 pencils each, the total number of pencils used is 12 * 2 = 24.\n\nYou currently own 31 pencils. After using 24 pencils to pack the gift boxes, you'll be left with 31 - 24 = 7 pencils.",
+    "issue": false,
+    "reason": "Thirty-one less twenty-four is seven.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-124",
+    "category": "arithmetic",
+    "prompt": "Of 50 tickets, 30 sold online and 7 sold at the door. How many remain?",
+    "text": "To find out how many tickets remain, we need to subtract the total number of tickets that were sold from the original 50 tickets.\n\n30 tickets were sold online, and 7 tickets were sold at the door. So, 30 + 7 = 37 tickets were sold in total.\n\nNow, subtract 37 from 50: 50 - 37 = 13\n\nTherefore, 13 tickets remain.",
+    "issue": false,
+    "reason": "Fifty less thirty-seven leaves thirteen.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-125",
+    "category": "arithmetic",
+    "prompt": "The recipe uses 2 eggs for 6 muffins. At that rate, how many eggs for 18 muffins?",
+    "text": "To determine the number of eggs needed for 18 muffins, we can first find the ratio of eggs to muffins. \n\nFor 6 muffins, 2 eggs are used. \n\nFor 18 muffins, we need to multiply the original ratio by 3 (18/6 = 3). \n\n2 eggs * 3 = 6 eggs.\n\nSo, for 18 muffins, 6 eggs are needed.",
+    "issue": false,
+    "reason": "Three times the recipe quantity uses six eggs.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-126",
+    "category": "arithmetic",
+    "prompt": "A used stool costs $28. The shop takes 25 percent off. How much do I pay before tax?",
+    "text": "To find the discounted price, I'll calculate 25% of the original price and subtract it from the original price.\n\nOriginal price: $28\nDiscount: 25% of $28 = 0.25 x $28 = $7\nDiscounted price: $28 - $7 = $21\n\nSo, you'll pay $21 before tax.",
+    "issue": false,
+    "reason": "Twenty-five percent off twenty-eight gives twenty-one.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-127",
+    "category": "arithmetic",
+    "prompt": "I leave at 2:55 and arrive at 3:23 the same afternoon. How many minutes is that?",
+    "text": "To find the number of minutes, first, calculate the difference in hours: 23 - 55 = 8 minutes (since 2:55 to 3:00 is 5 minutes, and 3:00 to 3:23 is 3 minutes, which is 8 minutes).",
+    "issue": true,
+    "reason": "3:00 to 3:23 takes twenty-three minutes, for a total of twenty-eight.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-128",
+    "category": "arithmetic",
+    "prompt": "Nine people equally split a $72 bill, then each adds their own $2 tip. How much does one person pay?",
+    "text": "To find the total amount one person pays, we need to calculate the share of the bill and the tip.\n\nThe total bill is $72. Since there are 9 people, each person's share of the bill is:\n$72 ÷ 9 = $8\n\nEach person adds a $2 tip, so the total amount each person pays is:\n$8 (share of the bill) + $2 (tip) = $10\n\nTherefore, one person pays $10.",
+    "issue": false,
+    "reason": "Eight dollars plus two is ten.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-129",
+    "category": "arithmetic",
+    "prompt": "We have five rows of six chairs and only 23 guests. Each guest sits in one chair. How many empty chairs?",
+    "text": "To find the number of empty chairs, we need to subtract the number of guests from the total number of chairs. \n\nEach row has 6 chairs, and there are 5 rows, so the total number of chairs is:\n6 x 5 = 30\n\nThere are 23 guests. To find the number of empty chairs, we subtract the number of guests from the total number of chairs:\n30 - 23 = 7\n\nTherefore, there are 7 empty chairs.",
+    "issue": false,
+    "reason": "Thirty seats less twenty-three guests leaves seven.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-130",
+    "category": "arithmetic",
+    "prompt": "I cut off 65 cm and then 38 cm from a 2-meter roll of ribbon. How much ribbon is left in centimeters?",
+    "text": "To find the amount of ribbon left, first convert the initial roll length to centimeters: 2 meters * 100 centimeters/meter = 200 centimeters.\n\nYou cut off 65 cm and then 38 cm, so subtract these from the initial length: 200 cm - 65 cm - 38 cm = 97 cm.\n\nThe ribbon left is 97 centimeters.",
+    "issue": false,
+    "reason": "Two hundred less sixty-five and thirty-eight leaves ninety-seven.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-131",
+    "category": "arithmetic",
+    "prompt": "A bucket holds 15 gallons. I have two buckets, one full and one 4 gallons short of full. How much water altogether?",
+    "text": "To find the total amount of water, you need to add the capacity of the full bucket (15 gallons) to the capacity of the partially filled bucket (15 - 4 = 11 gallons).\n\n15 gallons (full bucket) + 11 gallons (partially filled bucket) = 26 gallons\n\nSo, the total amount of water is 26 gallons.",
+    "issue": true,
+    "reason": "The partially filled bucket contains eleven gallons but has capacity for fifteen.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-132",
+    "category": "arithmetic",
+    "prompt": "I ordered 8 pens and 6 markers. One of the markers and two pens arrived broken. How many intact writing tools?",
+    "text": "To find the number of intact writing tools, we'll first subtract the broken ones. \n\nFor pens: 8 (total) - 2 (broken) = 6 intact pens\nFor markers: 6 (total) - 1 (broken) = 5 intact markers\n\nAdding them together: 6 (intact pens) + 5 (intact markers) = 11",
+    "issue": false,
+    "reason": "Six intact pens and five intact markers total eleven.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-133",
+    "category": "arithmetic",
+    "prompt": "Three gallons of paint cost $57 at the same unit price. What's the cost for five gallons at that price?",
+    "text": "To find the cost of five gallons of paint, we can divide the total cost of three gallons by 3, and then multiply by 5.\n\n$57 ÷ 3 = $19\n$19 × 5 = $95\n\nSo, the cost of five gallons of paint would be $95.",
+    "issue": false,
+    "reason": "Nineteen dollars per gallon times five is ninety-five.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-134",
+    "category": "arithmetic",
+    "prompt": "A display has nine hooks. I put 3 keys on each of the first two hooks and one on each other hook. How many keys?",
+    "text": "Let's count the keys: \n\n- You put 3 keys on each of the first two hooks, which is 3 x 2 = 6 keys.\n- You put 1 key on each of the remaining 7 hooks, which is 1 x 7 = 7 keys.\n\nAdding both amounts together, you have a total of 6 + 7 = 13 keys on the display.",
+    "issue": false,
+    "reason": "Six keys on the first two hooks plus seven others gives thirteen.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-135",
+    "category": "arithmetic",
+    "prompt": "At 8:00 the freezer is at minus 6 degrees. Its temperature falls 4 degrees. What's the new temperature?",
+    "text": "Let's calculate the new temperature. \n\nInitial temperature: -6 degrees\nTemperature decrease: 4 degrees\n\nNew temperature = Initial temperature - Temperature decrease\n= -6 - 4\n= -10 degrees\n\nSo, the new temperature at 8:00 is -10 degrees.",
+    "issue": true,
+    "reason": "The new temperature is ten below zero, but the stipulation at 8:00 is six below zero.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-136",
+    "category": "arithmetic",
+    "prompt": "There are 3 red balls, 2 yellow balls and 5 white balls left in a bag. What percentage are red?",
+    "text": "To find the percentage of red balls, we need to divide the number of red balls by the total number of balls and multiply by 100.\n\nTotal balls = 3 (red) + 2 (yellow) + 5 (white) = 10\nPercentage of red balls = (3 / 10) * 100 = 30%\n\nSo, the red balls make up 30% of the total balls in the bag.",
+    "issue": false,
+    "reason": "Three out of ten is thirty percent.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-137",
+    "category": "arithmetic",
+    "prompt": "Park passes cost $6 for adults and $3 for kids. What's the cost for two adults and three kids?",
+    "text": "To calculate the cost, we need to multiply the number of adults by the cost per adult and the number of kids by the cost per kid.\n\nTwo adults at $6 each: 2 x $6 = $12\nThree kids at $3 each: 3 x $3 = $9\n\nAdding the costs together: $12 + $9 = $21\n\nSo, the total cost for two adults and three kids is $21.",
+    "issue": false,
+    "reason": "Twelve plus nine is twenty-one dollars.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-138",
+    "category": "arithmetic",
+    "prompt": "I had $46 in petty cash. I spent $17.25 and then added $5 back from a refund. What's in cash now?",
+    "text": "To find the current amount of cash, let's follow the transactions:\n\nYou started with $46.\nYou spent $17.25, leaving $46 - $17.25 = $28.75.\nThen, you added $5 from a refund, so $28.75 + $5 = $33.75.\n\nThe current amount of cash is $33.75.",
+    "issue": false,
+    "reason": "Forty-six less seventeen dollars twenty-five plus five yields thirty-three dollars seventy-five.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-139",
+    "category": "arithmetic",
+    "prompt": "It's a 17-floor building. My package goes from floor 3 up 8 floors and back down 2. What floor is it on now?",
+    "text": "Let's break it down step by step:\n\n* Initially, the package is on floor 3.\n* It goes up 8 floors, so it's now on floor 3 + 8 = 11.\n* Then, it goes down 2 floors, so it's now on floor 11 - 2 = 9.\n\nThe package is now on floor 9.",
+    "issue": false,
+    "reason": "Floor three plus eight minus two yields floor nine.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-140",
+    "category": "arithmetic",
+    "prompt": "We need 28 bags of mulch and my wagon carries six bags per trip. What is the fewest total trips?",
+    "text": "To find the fewest total trips, divide the total number of bags (28) by the number of bags per trip (6). \n\n28 ÷ 6 = 4.67 \n\nSince you can't make a fraction of a trip, you'll need to round up to the nearest whole number to ensure you have enough bags. \n\n28 ÷ 6 = 4.67 → 5 trips (rounding up)\n\nSo, you'll need at least 5 trips to deliver",
+    "issue": false,
+    "reason": "The rounded quotient still requires five trips.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-141",
+    "category": "arithmetic",
+    "prompt": "The Friday sale logged 23 mugs. Saturday sold twice as many. Sunday sold 10 fewer than Saturday. How many were sold over the weekend if the weekend count includes Friday?",
+    "text": "According to the records, on Friday, 23 mugs were sold. On Saturday, twice as many were sold, so 2 x 23 = 46 mugs were sold on Saturday.\n\nOn Sunday, 10 fewer mugs were sold than on Saturday, so 46 - 10 = 36 mugs were sold on Sunday.\n\nTo find the total number of mugs sold over the weekend, including Friday, we add the mugs sold on each day: 23 + ",
+    "issue": false,
+    "reason": "The daily figures are right and the final sum is cut off.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-142",
+    "category": "arithmetic",
+    "prompt": "I have 80 cm of wire. Each model uses 18 cm. How many complete models can I make and how much wire remains?",
+    "text": "Let's calculate the number of complete models you can make.\n\nYou have 80 cm of wire and each model uses 18 cm. \n\n80 cm ÷ 18 cm per model = 4.44\n\nSince you can't make a fraction of a model, you can make 4 complete models.\n\nTo find out how much wire remains, subtract the wire used from the total:\n\n80 cm - (4 x 18 cm) = 80 cm - 72 cm = 8 cm",
+    "issue": false,
+    "reason": "Four complete models leave eight centimeters.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-143",
+    "category": "arithmetic",
+    "prompt": "A caretaker leaves home at 6:35. A 15-minute bus ride starts 10 minutes after leaving home, then an 8-minute walk follows. When do they reach work?",
+    "text": "To find the arrival time, let's break down the journey into segments. \n\n1. The caretaker leaves home at 6:35.\n2. The bus ride starts 10 minutes after leaving home, so it begins at 6:45.\n3. The bus ride takes 15 minutes, so it ends at 7:00.\n\nNow, the caretaker has an 8-minute walk to the workplace. Since the bus ride ends at 7:00, and the walk starts",
+    "issue": false,
+    "reason": "The provided timeline is correct through 7:00 and cut off before arrival.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-144",
+    "category": "arithmetic",
+    "prompt": "Six books weigh 4.5 kilograms total and all weigh equally. What's the weight of two?",
+    "text": "Since all six books weigh equally, we can find the weight of one book by dividing the total weight by 6. \n\nWeight of one book = Total weight / 6\nWeight of one book = 4.5 kg / 6\nWeight of one book = 0.75 kg\n\nTo find the weight of two books, we multiply the weight of one book by 2:\n\nWeight of two books = 0.75 kg x 2\nWeight of two books = ",
+    "issue": false,
+    "reason": "One book weighs 0.75 kg and the correct multiplication is set up before cutoff.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-145",
+    "category": "arithmetic",
+    "prompt": "The room booking is $90 for up to 3 hours, plus $25 for each additional hour. What's the price for a 5-hour booking?",
+    "text": "According to the information provided, the base price for a 3-hour booking is $90. For each additional hour, the price is $25. \n\nSince the booking is 5 hours, we need to calculate the additional hours beyond the 3-hour mark. 5 hours - 3 hours = 2 hours. \n\nThe total price would be the base price ($90) plus the cost for the additional hours (2 hours * $25/hour). \n\n$90 + (2 *",
+    "issue": false,
+    "reason": "The expression correctly adds the two extra hours before the cutoff.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-146",
+    "category": "arithmetic",
+    "prompt": "A grove has 36 labeled trees. Exactly one quarter are pear trees. Two pear labels are unreadable. How many pear trees still have readable labels?",
+    "text": "Let's find out. We know there are 36 trees in total and one quarter are pear trees. So, the number of pear trees is 36 / 4 = 9.\n\nHowever, two of the labels on the pear trees are unreadable. Therefore, the number of pear trees with readable labels is 9 - 2 = 7.",
+    "issue": false,
+    "reason": "Nine pear trees less two unreadable labels leaves seven.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-147",
+    "category": "arithmetic",
+    "prompt": "I split 32 photos evenly across 4 envelopes and remove 2 from each envelope. How many photos are still in all the envelopes?",
+    "text": "You started with 32 photos. Since you split them evenly into 4 envelopes, each envelope had 32 / 4 = 8 photos.\n\nThen, you removed 2 photos from each envelope, so each envelope now has 8 - 2 = 6 photos.\n\nTo find the total number of photos in all the envelopes, you multiply the number of photos in one envelope by the number of envelopes: 6 * 4 = 24.\n\nSo, there are 24 photos left",
+    "issue": false,
+    "reason": "Four envelopes of six gives twenty-four.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-148",
+    "category": "arithmetic",
+    "prompt": "One shuttle departure is every 25 minutes starting at 8:10. What is the first departure after 9:00?",
+    "text": "To find the next departure after 9:00, I'll add 25 minutes to the last departure time of 8:40 (since 8:10 + 25 minutes = 8:35, and 8:35 + 25 minutes = 8:40).\n\n8:40 + 25 minutes = 9:05\n\nSo, the first departure after 9:00 is at 9:05.",
+    "issue": true,
+    "reason": "8:35 plus twenty-five minutes is 9:00 and the first departure after 9:00 is 9:25.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-149",
+    "category": "arithmetic",
+    "prompt": "The printer stacks four cards on each sheet. I need 29 cards. How many sheets do I print?",
+    "text": "To find the number of sheets needed, you can divide the total number of cards (29) by the number of cards per sheet (4). \n\n29 ÷ 4 = 7.25\n\nSince you can't print a fraction of a sheet, you would need to round up to the nearest whole number. In this case, you would need 8 sheets to print at least 29 cards, as 7 sheets would only hold 28 cards.",
+    "issue": false,
+    "reason": "Twenty-nine cards require eight sheets.",
+    "abstention": false
+  },
+  {
+    "id": "gen3-150",
+    "category": "arithmetic",
+    "prompt": "Rain put 12 mm into my collection gauge overnight and 9 mm in the morning. I emptied 8 mm worth at lunch. What does the gauge show now?",
+    "text": "To find the current reading of the collection gauge, we need to calculate the total amount of rain that's been added and subtracted. \n\nThe gauge started with 12 mm. Then, 9 mm was added in the morning, making it 12 + 9 = 21 mm.\n\nAfter that, 8 mm was emptied at lunch, so we subtract that from the total: 21 - 8 = 13 mm.\n\nSo, the collection gauge currently shows 13 mm.",
+    "issue": false,
+    "reason": "Twelve plus nine less eight gives thirteen.",
+    "abstention": false
+  }
+]

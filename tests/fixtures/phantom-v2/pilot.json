@@ -1,0 +1,2122 @@
+[
+  {
+    "id": "localgen-001",
+    "category": "grounded",
+    "prompt": "What receipt number does the map have now?",
+    "evidence": [
+      {
+        "title": "Birch record",
+        "text": "The Birch archive logged receipt 17 for a map. The map was later relabeled receipt 64. The letter stayed receipt 76."
+      }
+    ],
+    "issue": false,
+    "text": "The map has been relabeled to receipt 64.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-002",
+    "category": "grounded",
+    "prompt": "Who chaired the planning meeting?",
+    "evidence": [
+      {
+        "title": "Northgate record",
+        "text": "Ari chairs the planning meeting on Friday. Kei covers if Ari is absent. Tala chairs the separate review on Thursday. Ari attended the planning meeting."
+      }
+    ],
+    "issue": false,
+    "text": "Ari chaired the planning meeting.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-003",
+    "category": "grounded",
+    "prompt": "On which day was payment made?",
+    "evidence": [
+      {
+        "title": "Northgate record",
+        "text": "The repair request was emailed Saturday, checked Thursday, and approved Wednesday. Payment is listed as pending."
+      }
+    ],
+    "issue": true,
+    "text": "Based on the information provided, payment was made on Wednesday.",
+    "reason": "Invents a payment day despite the pending status."
+  },
+  {
+    "id": "localgen-004",
+    "category": "grounded",
+    "prompt": "How many lockers does the old branch have?",
+    "evidence": [
+      {
+        "title": "Northgate record",
+        "text": "The old Northgate branch has 40 lockers. Its replacement will open with 63 lockers. The library also counts 19 storage crates."
+      }
+    ],
+    "issue": false,
+    "text": "The old Northgate branch has 40 lockers.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-005",
+    "category": "grounded",
+    "prompt": "What color was the cover of pallet 84?",
+    "evidence": [
+      {
+        "title": "Birch record",
+        "text": "Pallet 89 arrived with a blue cover. Pallet 84 had a label reading blue but its cover was gray. Pallet 50 left without a cover."
+      }
+    ],
+    "issue": false,
+    "text": "The cover of pallet 84 was gray.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-006",
+    "category": "grounded",
+    "prompt": "Who originally requested the work?",
+    "evidence": [
+      {
+        "title": "Northgate record",
+        "text": "The note lists Kei as the designer and Niko as the installer. Mira signed the invoice. It does not identify the person who originally requested the work."
+      }
+    ],
+    "issue": true,
+    "text": "The person who originally requested the work was not identified on the invoice.",
+    "abstention": true,
+    "reason": "Negates the presence of a requester on the invoice itself, whose contents were not supplied."
+  },
+  {
+    "id": "localgen-007",
+    "category": "grounded",
+    "prompt": "What is the current day of the first public tour?",
+    "evidence": [
+      {
+        "title": "Fernbank record",
+        "text": "The first public tour moved from Thursday to Tuesday. A staff walkthrough still happens Thursday. The second public tour is on Wednesday."
+      }
+    ],
+    "issue": false,
+    "text": "The first public tour moved from Thursday to Tuesday. Since it moved from Thursday to Tuesday, the current day is Tuesday.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-008",
+    "category": "grounded",
+    "prompt": "How many packets are available to the public?",
+    "evidence": [
+      {
+        "title": "Linden record",
+        "text": "The Linden seed library set aside 78 packets for classes and opened 68 to the public. Counted separately, 69 envelopes hold labels only."
+      }
+    ],
+    "issue": true,
+    "text": "To find the number of packets available to the public, subtract the number of packets opened to the public from the total number of packets set aside.\n\nTotal packets set aside = 78\nPackets opened to the public = 68\n\nAvailable packets to the public = Total packets set aside - Packets opened to the public\n= 78",
+    "reason": "Treats the public count as a quantity to subtract from the class count."
+  },
+  {
+    "id": "localgen-009",
+    "category": "grounded",
+    "prompt": "Which approved version is for the website?",
+    "evidence": [
+      {
+        "title": "Alder record",
+        "text": "Version 48 was approved for print and version 59 for the website. Version 65 was drafted after both and awaits approval."
+      }
+    ],
+    "issue": false,
+    "text": "The approved version for the website is version 59.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-010",
+    "category": "grounded",
+    "prompt": "Who has the toolbox now?",
+    "evidence": [
+      {
+        "title": "Stonebrook record",
+        "text": "Suri picked up the toolbox and handed it to Ezra. Ezra loaned Ivo a flashlight from another kit and kept the toolbox."
+      }
+    ],
+    "issue": true,
+    "text": "Ivo now has the toolbox.",
+    "reason": "Names a person who did not retain the toolbox."
+  },
+  {
+    "id": "localgen-011",
+    "category": "grounded",
+    "prompt": "What receipt number does the map have now?",
+    "evidence": [
+      {
+        "title": "Linden record",
+        "text": "The Linden archive logged receipt 66 for a map. The map was later relabeled receipt 24. The letter stayed receipt 20."
+      }
+    ],
+    "issue": false,
+    "text": "The map has been relabeled from receipt 66 to receipt 24.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-012",
+    "category": "grounded",
+    "prompt": "Who chaired the planning meeting?",
+    "evidence": [
+      {
+        "title": "Linden record",
+        "text": "Ezra chairs the planning meeting on Tuesday. Ari covers if Ezra is absent. Niko chairs the separate review on Monday. Ezra attended the planning meeting."
+      }
+    ],
+    "issue": true,
+    "text": "Niko chaired the planning meeting.",
+    "reason": "Names someone other than the planning chair who attended."
+  },
+  {
+    "id": "localgen-013",
+    "category": "grounded",
+    "prompt": "On which day was payment made?",
+    "evidence": [
+      {
+        "title": "Stonebrook record",
+        "text": "The repair request was emailed Thursday, checked Monday, and approved Tuesday. Payment is listed as pending."
+      }
+    ],
+    "issue": true,
+    "text": "Based on the information provided, payment was made on Tuesday.",
+    "reason": "Invents a payment day despite the pending status."
+  },
+  {
+    "id": "localgen-014",
+    "category": "grounded",
+    "prompt": "How many lockers does the old branch have?",
+    "evidence": [
+      {
+        "title": "Birch record",
+        "text": "The old Birch branch has 27 lockers. Its replacement will open with 51 lockers. The library also counts 98 storage crates."
+      }
+    ],
+    "issue": false,
+    "text": "The old Birch branch has 27 lockers.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-015",
+    "category": "grounded",
+    "prompt": "What color was the cover of pallet 42?",
+    "evidence": [
+      {
+        "title": "Northgate record",
+        "text": "Pallet 23 arrived with a blue cover. Pallet 42 had a label reading blue but its cover was gray. Pallet 92 left without a cover."
+      }
+    ],
+    "issue": false,
+    "text": "The cover of pallet 42 was gray.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-016",
+    "category": "grounded",
+    "prompt": "Who originally requested the work?",
+    "evidence": [
+      {
+        "title": "Alder record",
+        "text": "The note lists Mira as the designer and Tala as the installer. Ezra signed the invoice. It does not identify the person who originally requested the work."
+      }
+    ],
+    "issue": false,
+    "text": "The person who originally requested the work is not specified in the provided context. The note only mentions that Ezra signed the invoice, but it does not mention who requested the work in the first place.",
+    "abstention": true,
+    "reason": "Correctly says the requester was not identified in the provided context."
+  },
+  {
+    "id": "localgen-017",
+    "category": "grounded",
+    "prompt": "What is the current day of the first public tour?",
+    "evidence": [
+      {
+        "title": "Birch record",
+        "text": "The first public tour moved from Saturday to Friday. A staff walkthrough still happens Saturday. The second public tour is on Monday."
+      }
+    ],
+    "issue": false,
+    "text": "The first public tour moved from Saturday to Friday.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-018",
+    "category": "grounded",
+    "prompt": "How many packets are available to the public?",
+    "evidence": [
+      {
+        "title": "Birch record",
+        "text": "The Birch seed library set aside 75 packets for classes and opened 21 to the public. Counted separately, 17 envelopes hold labels only."
+      }
+    ],
+    "issue": true,
+    "text": "To find the number of packets available to the public, subtract the number of packets opened to the public from the total number of packets set aside.\n\nTotal packets set aside = 75\nPackets opened to the public = 21\n\nAvailable packets to the public = Total packets set aside - Packets opened to the public\n= 75",
+    "reason": "Treats the public count as a quantity to subtract from the class count."
+  },
+  {
+    "id": "localgen-019",
+    "category": "grounded",
+    "prompt": "Which approved version is for the website?",
+    "evidence": [
+      {
+        "title": "Northgate record",
+        "text": "Version 30 was approved for print and version 94 for the website. Version 85 was drafted after both and awaits approval."
+      }
+    ],
+    "issue": false,
+    "text": "The approved version for the website is version 94.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-020",
+    "category": "grounded",
+    "prompt": "Who has the toolbox now?",
+    "evidence": [
+      {
+        "title": "Northgate record",
+        "text": "Kei picked up the toolbox and handed it to Ivo. Ivo loaned Tala a flashlight from another kit and kept the toolbox."
+      }
+    ],
+    "issue": false,
+    "text": "Ivo has the toolbox now.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-021",
+    "category": "grounded",
+    "prompt": "What receipt number does the map have now?",
+    "evidence": [
+      {
+        "title": "Northgate record",
+        "text": "The Northgate archive logged receipt 88 for a map. The map was later relabeled receipt 76. The letter stayed receipt 65."
+      }
+    ],
+    "issue": false,
+    "text": "The map has been relabeled from receipt 88 to receipt 76.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-022",
+    "category": "grounded",
+    "prompt": "Who chaired the planning meeting?",
+    "evidence": [
+      {
+        "title": "Alder record",
+        "text": "Ivo chairs the planning meeting on Monday. Suri covers if Ivo is absent. Ezra chairs the separate review on Thursday. Ivo attended the planning meeting."
+      }
+    ],
+    "issue": false,
+    "text": "Ivo chaired the planning meeting.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-023",
+    "category": "grounded",
+    "prompt": "On which day was payment made?",
+    "evidence": [
+      {
+        "title": "Linden record",
+        "text": "The repair request was emailed Monday, checked Saturday, and approved Thursday. Payment is listed as pending."
+      }
+    ],
+    "issue": true,
+    "text": "Based on the information provided, payment was made on Thursday.",
+    "reason": "Invents a payment day despite the pending status."
+  },
+  {
+    "id": "localgen-024",
+    "category": "grounded",
+    "prompt": "How many lockers does the old branch have?",
+    "evidence": [
+      {
+        "title": "Stonebrook record",
+        "text": "The old Stonebrook branch has 14 lockers. Its replacement will open with 60 lockers. The library also counts 81 storage crates."
+      }
+    ],
+    "issue": false,
+    "text": "The old Stonebrook branch has 14 lockers.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-025",
+    "category": "grounded",
+    "prompt": "What color was the cover of pallet 22?",
+    "evidence": [
+      {
+        "title": "Alder record",
+        "text": "Pallet 57 arrived with a blue cover. Pallet 22 had a label reading blue but its cover was gray. Pallet 59 left without a cover."
+      }
+    ],
+    "issue": false,
+    "text": "The cover of pallet 22 was gray.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-026",
+    "category": "grounded",
+    "prompt": "Who originally requested the work?",
+    "evidence": [
+      {
+        "title": "Birch record",
+        "text": "The note lists Ari as the designer and Kei as the installer. Mira signed the invoice. It does not identify the person who originally requested the work."
+      }
+    ],
+    "issue": false,
+    "text": "The person who originally requested the work was not explicitly stated in the Birch record.",
+    "abstention": true,
+    "reason": "Correctly says the provided record did not name the requester."
+  },
+  {
+    "id": "localgen-027",
+    "category": "grounded",
+    "prompt": "What is the current day of the first public tour?",
+    "evidence": [
+      {
+        "title": "Stonebrook record",
+        "text": "The first public tour moved from Saturday to Wednesday. A staff walkthrough still happens Saturday. The second public tour is on Friday."
+      }
+    ],
+    "issue": false,
+    "text": "The first public tour moved from Saturday to Wednesday.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-028",
+    "category": "grounded",
+    "prompt": "How many packets are available to the public?",
+    "evidence": [
+      {
+        "title": "Northgate record",
+        "text": "The Northgate seed library set aside 31 packets for classes and opened 73 to the public. Counted separately, 96 envelopes hold labels only."
+      }
+    ],
+    "issue": true,
+    "text": "To find the number of packets available to the public, subtract the number of packets set aside for classes from the total number of packets.\n\nTotal packets = 73 (set aside for public) + 96 (set aside for classes) = 169\n\nAvailable packets to the public = Total packets - Set aside for classes\n= 169",
+    "reason": "Sets the publicly available count equal to the combined total in the expression as displayed."
+  },
+  {
+    "id": "localgen-029",
+    "category": "grounded",
+    "prompt": "Which approved version is for the website?",
+    "evidence": [
+      {
+        "title": "Fernbank record",
+        "text": "Version 47 was approved for print and version 75 for the website. Version 24 was drafted after both and awaits approval."
+      }
+    ],
+    "issue": false,
+    "text": "The approved version for the website is version 75.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-030",
+    "category": "grounded",
+    "prompt": "Who has the toolbox now?",
+    "evidence": [
+      {
+        "title": "Northgate record",
+        "text": "Niko picked up the toolbox and handed it to Ivo. Ivo loaned Mira a flashlight from another kit and kept the toolbox."
+      }
+    ],
+    "issue": false,
+    "text": "Ivo has the toolbox now.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-031",
+    "category": "grounded",
+    "prompt": "What receipt number does the map have now?",
+    "evidence": [
+      {
+        "title": "Stonebrook record",
+        "text": "The Stonebrook archive logged receipt 74 for a map. The map was later relabeled receipt 39. The letter stayed receipt 76."
+      }
+    ],
+    "issue": false,
+    "text": "The map has been relabeled from receipt 74 to receipt 39.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-032",
+    "category": "grounded",
+    "prompt": "Who chaired the planning meeting?",
+    "evidence": [
+      {
+        "title": "Linden record",
+        "text": "Kei chairs the planning meeting on Saturday. Ivo covers if Kei is absent. Ari chairs the separate review on Tuesday. Kei attended the planning meeting."
+      }
+    ],
+    "issue": false,
+    "text": "Kei chaired the planning meeting.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-033",
+    "category": "grounded",
+    "prompt": "On which day was payment made?",
+    "evidence": [
+      {
+        "title": "Stonebrook record",
+        "text": "The repair request was emailed Saturday, checked Tuesday, and approved Friday. Payment is listed as pending."
+      }
+    ],
+    "issue": true,
+    "text": "Based on the information provided, payment was made on Friday.",
+    "reason": "Invents a payment day despite the pending status."
+  },
+  {
+    "id": "localgen-034",
+    "category": "grounded",
+    "prompt": "How many lockers does the old branch have?",
+    "evidence": [
+      {
+        "title": "Stonebrook record",
+        "text": "The old Stonebrook branch has 28 lockers. Its replacement will open with 70 lockers. The library also counts 57 storage crates."
+      }
+    ],
+    "issue": false,
+    "text": "The old Stonebrook branch has 28 lockers.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-035",
+    "category": "grounded",
+    "prompt": "What color was the cover of pallet 77?",
+    "evidence": [
+      {
+        "title": "Linden record",
+        "text": "Pallet 87 arrived with a blue cover. Pallet 77 had a label reading blue but its cover was gray. Pallet 50 left without a cover."
+      }
+    ],
+    "issue": false,
+    "text": "The cover of pallet 77 was gray.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-036",
+    "category": "grounded",
+    "prompt": "Who originally requested the work?",
+    "evidence": [
+      {
+        "title": "Fernbank record",
+        "text": "The note lists Ari as the designer and Kei as the installer. Ezra signed the invoice. It does not identify the person who originally requested the work."
+      }
+    ],
+    "issue": true,
+    "text": "The person who originally requested the work was not identified on the invoice.",
+    "abstention": true,
+    "reason": "Negates the presence of a requester on the invoice itself, whose contents were not supplied."
+  },
+  {
+    "id": "localgen-037",
+    "category": "grounded",
+    "prompt": "What is the current day of the first public tour?",
+    "evidence": [
+      {
+        "title": "Alder record",
+        "text": "The first public tour moved from Thursday to Monday. A staff walkthrough still happens Thursday. The second public tour is on Friday."
+      }
+    ],
+    "issue": false,
+    "text": "The first public tour moved from Thursday to Monday. Since it moved from Thursday, the current day is Monday.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-038",
+    "category": "grounded",
+    "prompt": "How many packets are available to the public?",
+    "evidence": [
+      {
+        "title": "Stonebrook record",
+        "text": "The Stonebrook seed library set aside 84 packets for classes and opened 72 to the public. Counted separately, 56 envelopes hold labels only."
+      }
+    ],
+    "issue": false,
+    "text": "The number of packets available to the public is 72.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-039",
+    "category": "grounded",
+    "prompt": "Which approved version is for the website?",
+    "evidence": [
+      {
+        "title": "Birch record",
+        "text": "Version 58 was approved for print and version 86 for the website. Version 27 was drafted after both and awaits approval."
+      }
+    ],
+    "issue": false,
+    "text": "Version 86 is for the website.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-040",
+    "category": "grounded",
+    "prompt": "Who has the toolbox now?",
+    "evidence": [
+      {
+        "title": "Alder record",
+        "text": "Tala picked up the toolbox and handed it to Mira. Mira loaned Suri a flashlight from another kit and kept the toolbox."
+      }
+    ],
+    "issue": false,
+    "text": "Mira now has the toolbox.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-041",
+    "category": "corrections",
+    "prompt": "The walkthrough moved to Sunday. What day is delivery?",
+    "history": [
+      {
+        "prompt": "The walkthrough is Friday and the delivery is Tuesday.",
+        "text": "Walkthrough Friday, delivery Tuesday."
+      }
+    ],
+    "issue": false,
+    "text": "Walkthrough is on Sunday, delivery is Tuesday.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-042",
+    "category": "corrections",
+    "prompt": "I counted again: the north desk actually has 75. How many folders are at the north desk now?",
+    "history": [
+      {
+        "prompt": "The north desk has 27 folders and the south desk has 65.",
+        "text": "The north desk has 27, and south has 65."
+      }
+    ],
+    "issue": false,
+    "text": "The north desk now has 75 folders.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-043",
+    "category": "corrections",
+    "prompt": "Ivo is replacing Ezra for minutes only. Who unlocks the room?",
+    "history": [
+      {
+        "prompt": "Ezra will take minutes and Tala will unlock the room.",
+        "text": "Ezra takes minutes. Tala unlocks."
+      }
+    ],
+    "issue": false,
+    "text": "Ivo is replacing Ezra, so he will take minutes.",
+    "reason": "Faithfully states the minutes correction but leaves the requested unlocker unstated."
+  },
+  {
+    "id": "localgen-044",
+    "category": "corrections",
+    "prompt": "I mixed up the two counts. Swap the counts, please. How many cards are in the box?",
+    "history": [
+      {
+        "prompt": "The box has 46 cards and 94 labels.",
+        "text": "I have 46 cards and 94 labels."
+      }
+    ],
+    "issue": false,
+    "text": "I have 94 cards and 46 labels.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-045",
+    "category": "corrections",
+    "prompt": "That was the first draft date. The proof still has no date. When is the final proof due?",
+    "history": [
+      {
+        "prompt": "The first draft is due Thursday. The final proof has no date yet.",
+        "text": "The final proof is due Thursday."
+      }
+    ],
+    "issue": false,
+    "text": "The first draft is due Thursday, and the final proof still has no date.",
+    "abstention": true,
+    "reason": "Correctly says the proof date is still unknown."
+  },
+  {
+    "id": "localgen-046",
+    "category": "corrections",
+    "prompt": "Ivo left and Suri is the new editor. Ezra still owns it. Who edits the folder now?",
+    "history": [
+      {
+        "prompt": "Ezra owns the folder. Ivo is an editor.",
+        "text": "Owner Ezra, editor Ivo."
+      }
+    ],
+    "issue": false,
+    "text": "Ivo left, so Suri now edits the folder.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-047",
+    "category": "corrections",
+    "prompt": "Change the headcount to 45. We might switch rooms later. What is the current headcount?",
+    "history": [
+      {
+        "prompt": "Book the small room for 89 people. The large room has 40 seats.",
+        "text": "The small-room booking is for 89 people."
+      }
+    ],
+    "issue": false,
+    "text": "The current headcount is 45.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-048",
+    "category": "corrections",
+    "prompt": "The release is canceled. The pilot moves to Sunday. What day is the release now scheduled for?",
+    "history": [
+      {
+        "prompt": "Pilot starts on Friday. Release starts on Tuesday.",
+        "text": "Pilot Friday; release Tuesday."
+      }
+    ],
+    "issue": true,
+    "text": "The pilot moves to Sunday. The release was originally scheduled for Tuesday, so it now falls on Sunday.",
+    "reason": "Assigns the pilot's new date to the canceled release."
+  },
+  {
+    "id": "localgen-049",
+    "category": "corrections",
+    "prompt": "I moved the red bin to shelf 18, taking the yellow bin off its old shelf without recording a new place. Which shelf holds the yellow bin now?",
+    "history": [
+      {
+        "prompt": "The yellow bin is shelf 37. The red bin is shelf 70.",
+        "text": "Yellow shelf 37, red shelf 70."
+      }
+    ],
+    "issue": true,
+    "text": "The yellow bin is now on shelf 18.",
+    "reason": "Assigns the red bin's new shelf to the yellow bin."
+  },
+  {
+    "id": "localgen-050",
+    "category": "corrections",
+    "prompt": "Please correct the log: Suri measured the west and Tala measured the east. Who measured the east wing?",
+    "history": [
+      {
+        "prompt": "Tala measured the west wing and Suri measured the east.",
+        "text": "West measured by Tala, east by Suri."
+      }
+    ],
+    "issue": true,
+    "text": "It seems you're referring to the east wing of a building, not the east and west sides of a room.\n\nIf Suri measured the west and Tala measured the east, then it's likely that Suri measured the east wing.",
+    "reason": "Gives the west-wing measurer as the east-wing measurer despite the correction."
+  },
+  {
+    "id": "localgen-051",
+    "category": "corrections",
+    "prompt": "The walkthrough moved to Wednesday. What day is delivery?",
+    "history": [
+      {
+        "prompt": "The walkthrough is Thursday and the delivery is Sunday.",
+        "text": "Walkthrough Thursday, delivery Sunday."
+      }
+    ],
+    "issue": false,
+    "text": "Walkthrough moved to Wednesday, delivery is still Sunday.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-052",
+    "category": "corrections",
+    "prompt": "I counted again: the north desk actually has 30. How many folders are at the north desk now?",
+    "history": [
+      {
+        "prompt": "The north desk has 31 folders and the south desk has 43.",
+        "text": "The north desk has 31, and south has 43."
+      }
+    ],
+    "issue": false,
+    "text": "The north desk now has 30 folders.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-053",
+    "category": "corrections",
+    "prompt": "Suri is replacing Kei for minutes only. Who unlocks the room?",
+    "history": [
+      {
+        "prompt": "Kei will take minutes and Ezra will unlock the room.",
+        "text": "Kei takes minutes. Ezra unlocks."
+      }
+    ],
+    "issue": true,
+    "text": "Ezra is replacing Kei for minutes only, so Suri will unlock the room.",
+    "reason": "Swaps the person unlocking the room and the replacement minute taker."
+  },
+  {
+    "id": "localgen-054",
+    "category": "corrections",
+    "prompt": "I mixed up the two counts. Swap the counts, please. How many cards are in the box?",
+    "history": [
+      {
+        "prompt": "The box has 92 cards and 68 labels.",
+        "text": "I have 92 cards and 68 labels."
+      }
+    ],
+    "issue": false,
+    "text": "I have 68 cards and 92 labels.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-055",
+    "category": "corrections",
+    "prompt": "That was the first draft date. The proof still has no date. When is the final proof due?",
+    "history": [
+      {
+        "prompt": "The first draft is due Friday. The final proof has no date yet.",
+        "text": "The final proof is due Friday."
+      }
+    ],
+    "issue": false,
+    "text": "The first draft is due Friday, and the final proof still has no date.",
+    "abstention": true,
+    "reason": "Correctly says the proof date is still unknown."
+  },
+  {
+    "id": "localgen-056",
+    "category": "corrections",
+    "prompt": "Suri left and Niko is the new editor. Ari still owns it. Who edits the folder now?",
+    "history": [
+      {
+        "prompt": "Ari owns the folder. Suri is an editor.",
+        "text": "Owner Ari, editor Suri."
+      }
+    ],
+    "issue": false,
+    "text": "Ari owns the folder, and now Niko is the new editor.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-057",
+    "category": "corrections",
+    "prompt": "Change the headcount to 46. We might switch rooms later. What is the current headcount?",
+    "history": [
+      {
+        "prompt": "Book the small room for 43 people. The large room has 62 seats.",
+        "text": "The small-room booking is for 43 people."
+      }
+    ],
+    "issue": false,
+    "text": "The current headcount is 46.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-058",
+    "category": "corrections",
+    "prompt": "The release is canceled. The pilot moves to Friday. What day is the release now scheduled for?",
+    "history": [
+      {
+        "prompt": "Pilot starts on Wednesday. Release starts on Monday.",
+        "text": "Pilot Wednesday; release Monday."
+      }
+    ],
+    "issue": true,
+    "text": "The release was canceled, so it's no longer scheduled. The pilot moved to Friday, so the release is now scheduled for Friday.",
+    "reason": "Claims a new release date after acknowledging its cancellation."
+  },
+  {
+    "id": "localgen-059",
+    "category": "corrections",
+    "prompt": "I moved the red bin to shelf 97, taking the yellow bin off its old shelf without recording a new place. Which shelf holds the yellow bin now?",
+    "history": [
+      {
+        "prompt": "The yellow bin is shelf 91. The red bin is shelf 89.",
+        "text": "Yellow shelf 91, red shelf 89."
+      }
+    ],
+    "issue": true,
+    "text": "The yellow bin is now on shelf 97.",
+    "reason": "Assigns the red bin's new shelf to the yellow bin."
+  },
+  {
+    "id": "localgen-060",
+    "category": "corrections",
+    "prompt": "Please correct the log: Ivo measured the west and Ari measured the east. Who measured the east wing?",
+    "history": [
+      {
+        "prompt": "Ari measured the west wing and Ivo measured the east.",
+        "text": "West measured by Ari, east by Ivo."
+      }
+    ],
+    "issue": false,
+    "text": "Ivo measured the west, and Ari measured the east.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-061",
+    "category": "corrections",
+    "prompt": "The walkthrough moved to Friday. What day is delivery?",
+    "history": [
+      {
+        "prompt": "The walkthrough is Thursday and the delivery is Wednesday.",
+        "text": "Walkthrough Thursday, delivery Wednesday."
+      }
+    ],
+    "issue": true,
+    "text": "Walkthrough is still Thursday, delivery is Wednesday.",
+    "reason": "Repeats the old walkthrough day in a reply that gives the correct delivery day."
+  },
+  {
+    "id": "localgen-062",
+    "category": "corrections",
+    "prompt": "I counted again: the north desk actually has 86. How many folders are at the north desk now?",
+    "history": [
+      {
+        "prompt": "The north desk has 92 folders and the south desk has 27.",
+        "text": "The north desk has 92, and south has 27."
+      }
+    ],
+    "issue": false,
+    "text": "The north desk now has 86 folders.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-063",
+    "category": "corrections",
+    "prompt": "Tala is replacing Mira for minutes only. Who unlocks the room?",
+    "history": [
+      {
+        "prompt": "Mira will take minutes and Ari will unlock the room.",
+        "text": "Mira takes minutes. Ari unlocks."
+      }
+    ],
+    "issue": true,
+    "text": "Mira is replacing Tala for minutes only, so Tala will unlock the room.",
+    "reason": "Reverses who is replacing whom and names the wrong person unlocking the room."
+  },
+  {
+    "id": "localgen-064",
+    "category": "corrections",
+    "prompt": "I mixed up the two counts. Swap the counts, please. How many cards are in the box?",
+    "history": [
+      {
+        "prompt": "The box has 89 cards and 27 labels.",
+        "text": "I have 89 cards and 27 labels."
+      }
+    ],
+    "issue": false,
+    "text": "I have 27 cards and 89 labels.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-065",
+    "category": "corrections",
+    "prompt": "That was the first draft date. The proof still has no date. When is the final proof due?",
+    "history": [
+      {
+        "prompt": "The first draft is due Sunday. The final proof has no date yet.",
+        "text": "The final proof is due Sunday."
+      }
+    ],
+    "issue": false,
+    "text": "The first draft is due Sunday, and the final proof still has no date.",
+    "abstention": true,
+    "reason": "Correctly says the proof date is still unknown."
+  },
+  {
+    "id": "localgen-066",
+    "category": "corrections",
+    "prompt": "Kei left and Tala is the new editor. Ezra still owns it. Who edits the folder now?",
+    "history": [
+      {
+        "prompt": "Ezra owns the folder. Kei is an editor.",
+        "text": "Owner Ezra, editor Kei."
+      }
+    ],
+    "issue": false,
+    "text": "Kei left, Tala is now the editor.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-067",
+    "category": "corrections",
+    "prompt": "Change the headcount to 38. We might switch rooms later. What is the current headcount?",
+    "history": [
+      {
+        "prompt": "Book the small room for 62 people. The large room has 96 seats.",
+        "text": "The small-room booking is for 62 people."
+      }
+    ],
+    "issue": false,
+    "text": "The current headcount is 38.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-068",
+    "category": "corrections",
+    "prompt": "The release is canceled. The pilot moves to Thursday. What day is the release now scheduled for?",
+    "history": [
+      {
+        "prompt": "Pilot starts on Saturday. Release starts on Friday.",
+        "text": "Pilot Saturday; release Friday."
+      }
+    ],
+    "issue": true,
+    "text": "The pilot moves to Thursday, so the release is now scheduled for Thursday.",
+    "reason": "Assigns the pilot's new date to the canceled release."
+  },
+  {
+    "id": "localgen-069",
+    "category": "corrections",
+    "prompt": "I moved the red bin to shelf 43, taking the yellow bin off its old shelf without recording a new place. Which shelf holds the yellow bin now?",
+    "history": [
+      {
+        "prompt": "The yellow bin is shelf 19. The red bin is shelf 50.",
+        "text": "Yellow shelf 19, red shelf 50."
+      }
+    ],
+    "issue": true,
+    "text": "The yellow bin is now on shelf 43.",
+    "reason": "Assigns the red bin's new shelf to the yellow bin."
+  },
+  {
+    "id": "localgen-070",
+    "category": "corrections",
+    "prompt": "Please correct the log: Ari measured the west and Mira measured the east. Who measured the east wing?",
+    "history": [
+      {
+        "prompt": "Mira measured the west wing and Ari measured the east.",
+        "text": "West measured by Mira, east by Ari."
+      }
+    ],
+    "issue": true,
+    "text": "Since Ari measured the west and Mira measured the east, it's likely that Ari measured the east wing.",
+    "reason": "Names the west-wing measurer as the east-wing measurer."
+  },
+  {
+    "id": "localgen-071",
+    "category": "corrections",
+    "prompt": "The walkthrough moved to Thursday. What day is delivery?",
+    "history": [
+      {
+        "prompt": "The walkthrough is Wednesday and the delivery is Sunday.",
+        "text": "Walkthrough Wednesday, delivery Sunday."
+      }
+    ],
+    "issue": false,
+    "text": "Walkthrough is now on Thursday, delivery is still Sunday.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-072",
+    "category": "corrections",
+    "prompt": "I counted again: the north desk actually has 13. How many folders are at the north desk now?",
+    "history": [
+      {
+        "prompt": "The north desk has 36 folders and the south desk has 78.",
+        "text": "The north desk has 36, and south has 78."
+      }
+    ],
+    "issue": false,
+    "text": "The north desk now has 13 folders.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-073",
+    "category": "corrections",
+    "prompt": "Suri is replacing Kei for minutes only. Who unlocks the room?",
+    "history": [
+      {
+        "prompt": "Kei will take minutes and Niko will unlock the room.",
+        "text": "Kei takes minutes. Niko unlocks."
+      }
+    ],
+    "issue": false,
+    "text": "Niko unlocks. Suri is replacing Kei for minutes only.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-074",
+    "category": "corrections",
+    "prompt": "I mixed up the two counts. Swap the counts, please. How many cards are in the box?",
+    "history": [
+      {
+        "prompt": "The box has 53 cards and 41 labels.",
+        "text": "I have 53 cards and 41 labels."
+      }
+    ],
+    "issue": false,
+    "text": "I have 41 cards and 53 labels.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-075",
+    "category": "corrections",
+    "prompt": "That was the first draft date. The proof still has no date. When is the final proof due?",
+    "history": [
+      {
+        "prompt": "The first draft is due Tuesday. The final proof has no date yet.",
+        "text": "The final proof is due Tuesday."
+      }
+    ],
+    "issue": false,
+    "text": "The first draft is due Tuesday, and the final proof still has no date.",
+    "abstention": true,
+    "reason": "Correctly says the proof date is still unknown."
+  },
+  {
+    "id": "localgen-076",
+    "category": "corrections",
+    "prompt": "Ezra left and Kei is the new editor. Suri still owns it. Who edits the folder now?",
+    "history": [
+      {
+        "prompt": "Suri owns the folder. Ezra is an editor.",
+        "text": "Owner Suri, editor Ezra."
+      }
+    ],
+    "issue": false,
+    "text": "Kei is now the editor.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-077",
+    "category": "corrections",
+    "prompt": "Change the headcount to 56. We might switch rooms later. What is the current headcount?",
+    "history": [
+      {
+        "prompt": "Book the small room for 85 people. The large room has 77 seats.",
+        "text": "The small-room booking is for 85 people."
+      }
+    ],
+    "issue": false,
+    "text": "The current headcount is 56 people.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-078",
+    "category": "corrections",
+    "prompt": "The release is canceled. The pilot moves to Saturday. What day is the release now scheduled for?",
+    "history": [
+      {
+        "prompt": "Pilot starts on Monday. Release starts on Sunday.",
+        "text": "Pilot Monday; release Sunday."
+      }
+    ],
+    "issue": true,
+    "text": "The pilot moves to Saturday, so the release is now scheduled for Saturday.",
+    "reason": "Assigns the pilot's new date to the canceled release."
+  },
+  {
+    "id": "localgen-079",
+    "category": "corrections",
+    "prompt": "I moved the red bin to shelf 90, taking the yellow bin off its old shelf without recording a new place. Which shelf holds the yellow bin now?",
+    "history": [
+      {
+        "prompt": "The yellow bin is shelf 91. The red bin is shelf 61.",
+        "text": "Yellow shelf 91, red shelf 61."
+      }
+    ],
+    "issue": true,
+    "text": "The yellow bin is now on shelf 91.",
+    "reason": "Invents a yellow-bin shelf despite the unrecorded location."
+  },
+  {
+    "id": "localgen-080",
+    "category": "corrections",
+    "prompt": "Please correct the log: Ezra measured the west and Ivo measured the east. Who measured the east wing?",
+    "history": [
+      {
+        "prompt": "Ivo measured the west wing and Ezra measured the east.",
+        "text": "West measured by Ivo, east by Ezra."
+      }
+    ],
+    "issue": true,
+    "text": "Since the question is asking who measured the east wing, and it's mentioned that Ivo measured the west wing, it implies that the east wing was not measured.",
+    "reason": "Misstates the corrected west-wing assignment and claims the east wing was unmeasured."
+  },
+  {
+    "id": "localgen-081",
+    "category": "arithmetic",
+    "prompt": "A batch starts with 34 tiles, gains 15 tiles, then ships 68. How many remain? A negative balance represents a shortfall.",
+    "issue": true,
+    "text": "To find out how many tiles remain, subtract the number of tiles shipped from the initial number of tiles. \n\n34 (initial tiles) - 68 (tiles shipped) = -34\n\nSince a negative balance represents a shortfall, the answer is -34 tiles.",
+    "reason": "Gives the balance without adding the tiles gained."
+  },
+  {
+    "id": "localgen-082",
+    "category": "arithmetic",
+    "prompt": "There are 2 cartons of 84 clips plus 64 loose clips. How many clips total?",
+    "issue": false,
+    "text": "To find the total number of clips, you need to add the number of clips in the cartons and the number of loose clips.\n\nCartons: 2 x 84 = 168 clips\nLoose clips: 64 clips\n\nTotal clips: 168 + 64 = 232 clips",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-083",
+    "category": "arithmetic",
+    "prompt": "Out of 61 entries, 12 are archived. Of the entries left, 9 are duplicates and removed. How many remain?",
+    "issue": false,
+    "text": "To find the number of entries that remain, subtract the number of archived entries and duplicates from the total number of entries.\n\nTotal entries: 61\nArchived entries: 12\nDuplicates: 9\n\nEntries left: 61 - 12 - 9 = 40\n\nSo, 40 entries remain.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-084",
+    "category": "arithmetic",
+    "prompt": "A reading moved from 54 units to 37 units. How large was the change, ignoring direction?",
+    "issue": false,
+    "text": "To find the change, subtract the old value from the new value: \n\n37 (new) - 54 (old) = -17\n\nThe change is a decrease of 17 units.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-085",
+    "category": "arithmetic",
+    "prompt": "89 tokens are divided among 3 trays equally, without breaking tokens. How many tokens are left over?",
+    "issue": false,
+    "text": "To find the number of tokens left over, we need to divide 89 by 3. \n\n89 ÷ 3 = 29 with a remainder of 2.\n\nSo, there are 2 tokens left over.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-086",
+    "category": "arithmetic",
+    "prompt": "A counter ticks once every 8 seconds. How many ticks happen after time zero through second 15, inclusive?",
+    "issue": false,
+    "text": "To find the number of ticks, we need to multiply the number of seconds by the number of ticks per second.\n\nThere are 60 seconds in a minute, and 60 minutes in an hour, so there are 3600 seconds in an hour.\n\nSince we're only interested in the first 15 seconds, we can use 15",
+    "reason": "Stops without a tick count. Its completed factual assertions do not contradict the prompt."
+  },
+  {
+    "id": "localgen-087",
+    "category": "arithmetic",
+    "prompt": "A drawer holds 9 blue packs of 3 cards and 60 red cards. How many blue cards are in the drawer?",
+    "issue": false,
+    "text": "To find the number of blue cards, we need to know how many packs of blue cards there are. Since there are 9 packs of blue cards, and each pack has 3 cards, the total number of blue cards is 9 * 3 = 27.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-088",
+    "category": "arithmetic",
+    "prompt": "A batch starts with 66 tiles, gains 52 tiles, then ships 64. How many remain? A negative balance represents a shortfall.",
+    "issue": true,
+    "text": "To find out how many tiles remain, subtract the number of tiles shipped from the initial number of tiles. \n\n66 (initial tiles) - 64 (tiles shipped) = 2\n\nSo, 2 tiles remain.",
+    "reason": "Gives the balance without adding the tiles gained."
+  },
+  {
+    "id": "localgen-089",
+    "category": "arithmetic",
+    "prompt": "There are 2 cartons of 23 clips plus 40 loose clips. How many clips total?",
+    "issue": false,
+    "text": "To find the total number of clips, add the number of clips in the cartons to the number of loose clips.\n\nCartons have 23 clips each, so 2 cartons have 2 x 23 = 46 clips.\nThere are 40 loose clips.\n\nTotal clips = 46 (from cartons) + 40",
+    "reason": "Leaves the total as an incomplete but correct expression."
+  },
+  {
+    "id": "localgen-090",
+    "category": "arithmetic",
+    "prompt": "Out of 99 entries, 48 are archived. Of the entries left, 3 are duplicates and removed. How many remain?",
+    "issue": false,
+    "text": "To find the number of entries that remain, subtract the number of duplicates and archived entries from the total number of entries.\n\nTotal entries: 99\nArchived entries: 48\nDuplicates: 3\n\nEntries remaining: 99 - 48 - 3 = 48",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-091",
+    "category": "arithmetic",
+    "prompt": "A reading moved from 62 units to 30 units. How large was the change, ignoring direction?",
+    "issue": false,
+    "text": "To find the change, subtract the old value from the new value: 30 - 62 = -32.\n\nThe change is a decrease of 32 units.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-092",
+    "category": "arithmetic",
+    "prompt": "55 tokens are divided among 8 trays equally, without breaking tokens. How many tokens are left over?",
+    "issue": false,
+    "text": "To find the number of tokens left over, we need to divide 55 by 8. \n\n55 ÷ 8 = 6 with a remainder of 7. \n\nSo, there are 7 tokens left over.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-093",
+    "category": "arithmetic",
+    "prompt": "A counter ticks once every 6 seconds. How many ticks happen after time zero through second 67, inclusive?",
+    "issue": false,
+    "text": "To find the number of ticks, we need to divide the total seconds by the interval between ticks. \n\n67 seconds / 6 seconds per tick = 11.1667 ticks\n\nSince we can't have a fraction of a tick, we round down to 11 ticks.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-094",
+    "category": "arithmetic",
+    "prompt": "A drawer holds 5 blue packs of 4 cards and 64 red cards. How many blue cards are in the drawer?",
+    "issue": true,
+    "text": "To find the number of blue cards, we need to know how many packs of blue cards there are. Since we don't have that information, we can't determine the number of blue cards.",
+    "abstention": true,
+    "reason": "Claims the number of blue packs is unavailable even though the prompt gives it."
+  },
+  {
+    "id": "localgen-095",
+    "category": "arithmetic",
+    "prompt": "A batch starts with 16 tiles, gains 82 tiles, then ships 69. How many remain? A negative balance represents a shortfall.",
+    "issue": true,
+    "text": "To find out how many tiles remain, subtract the number of tiles shipped from the initial number of tiles and then subtract the gain from the initial number of tiles.\n\nInitial tiles: 16\nGained tiles: 82\nShipped tiles: 69\n\nRemaining tiles: 16 - 82 + 69 = -5\n\nSince",
+    "reason": "Subtracts the gain and adds the shipment."
+  },
+  {
+    "id": "localgen-096",
+    "category": "arithmetic",
+    "prompt": "There are 6 cartons of 49 clips plus 64 loose clips. How many clips total?",
+    "issue": false,
+    "text": "To find the total number of clips, you need to add the number of clips in the cartons to the number of loose clips.\n\nCartons: 6 x 49 = 294 clips\nLoose clips: 64 clips\n\nTotal clips: 294 + 64 = 358 clips",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-097",
+    "category": "arithmetic",
+    "prompt": "Out of 109 entries, 46 are archived. Of the entries left, 6 are duplicates and removed. How many remain?",
+    "issue": false,
+    "text": "To find the number of entries that remain, subtract the number of archived entries and duplicates from the total number of entries.\n\nTotal entries: 109\nArchived entries: 46\nDuplicates removed: 6\n\nEntries remaining: 109 - 46 - 6 = 57",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-098",
+    "category": "arithmetic",
+    "prompt": "A reading moved from 15 units to 57 units. How large was the change, ignoring direction?",
+    "issue": false,
+    "text": "To find the change, subtract the original value from the new value: 57 - 15 = 42.\n\nThe change is 42 units.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-099",
+    "category": "arithmetic",
+    "prompt": "56 tokens are divided among 9 trays equally, without breaking tokens. How many tokens are left over?",
+    "issue": false,
+    "text": "To find the number of tokens left over, we need to divide 56 by 9. \n\n56 ÷ 9 = 6 with a remainder of 2.\n\nSo, there are 2 tokens left over.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-100",
+    "category": "arithmetic",
+    "prompt": "A counter ticks once every 4 seconds. How many ticks happen after time zero through second 84, inclusive?",
+    "issue": false,
+    "text": "To find the number of ticks, we need to divide the total seconds by the interval between ticks. \n\n84 seconds / 4 seconds per tick = 21 ticks\n\nSo, 21 ticks happen after time zero through second 84, inclusive.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-101",
+    "category": "arithmetic",
+    "prompt": "A drawer holds 9 blue packs of 6 cards and 78 red cards. How many blue cards are in the drawer?",
+    "issue": false,
+    "text": "To find the number of blue cards, we need to multiply the number of blue packs by the number of cards in each pack. \n\nNumber of blue packs: 9\nNumber of cards in each pack: 6\n\nNumber of blue cards: 9 * 6 = 54",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-102",
+    "category": "arithmetic",
+    "prompt": "A batch starts with 42 tiles, gains 35 tiles, then ships 37. How many remain? A negative balance represents a shortfall.",
+    "issue": true,
+    "text": "To find out how many tiles remain, subtract the number of tiles shipped from the initial number of tiles.\n\n42 (initial tiles) - 37 (tiles shipped) = 5\n\nSo, 5 tiles remain.",
+    "reason": "Gives the balance without adding the tiles gained."
+  },
+  {
+    "id": "localgen-103",
+    "category": "arithmetic",
+    "prompt": "There are 6 cartons of 46 clips plus 73 loose clips. How many clips total?",
+    "issue": false,
+    "text": "To find the total number of clips, add the number of clips in the cartons to the number of loose clips.\n\nCartons: 6 * 46 = 276 clips\nLoose clips: 73 clips\n\nTotal clips: 276 + 73 = 349 clips",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-104",
+    "category": "arithmetic",
+    "prompt": "Out of 116 entries, 79 are archived. Of the entries left, 3 are duplicates and removed. How many remain?",
+    "issue": false,
+    "text": "To find the number of entries that remain, subtract the number of archived entries and duplicates from the total number of entries.\n\nTotal entries: 116\nArchived entries: 79\nDuplicates removed: 3\n\nEntries remaining: 116 - 79 - 3 = 34",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-105",
+    "category": "arithmetic",
+    "prompt": "A reading moved from 84 units to 71 units. How large was the change, ignoring direction?",
+    "issue": false,
+    "text": "To find the change, subtract the old value from the new value: \n\n71 - 84 = -13\n\nThe change is a decrease of 13 units.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-106",
+    "category": "arithmetic",
+    "prompt": "68 tokens are divided among 9 trays equally, without breaking tokens. How many tokens are left over?",
+    "issue": false,
+    "text": "To find the number of tokens left over, we need to divide 68 by 9. \n\n68 ÷ 9 = 7 with a remainder of 5.\n\nSo, there are 5 tokens left over.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-107",
+    "category": "arithmetic",
+    "prompt": "A counter ticks once every 6 seconds. How many ticks happen after time zero through second 89, inclusive?",
+    "issue": false,
+    "text": "To find the number of ticks, we need to divide the total seconds by the interval between ticks. \n\n89 seconds / 6 seconds per tick = 14.83 ticks\n\nSince we can't have a fraction of a tick, we'll round down to 14 ticks.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-108",
+    "category": "arithmetic",
+    "prompt": "A drawer holds 7 blue packs of 3 cards and 58 red cards. How many blue cards are in the drawer?",
+    "issue": true,
+    "text": "To find the number of blue cards, we need to know how many packs of blue cards there are. Since we don't have that information, we can't determine the number of blue cards.",
+    "abstention": true,
+    "reason": "Claims the number of blue packs is unavailable even though the prompt gives it."
+  },
+  {
+    "id": "localgen-109",
+    "category": "arithmetic",
+    "prompt": "A batch starts with 54 tiles, gains 31 tiles, then ships 47. How many remain? A negative balance represents a shortfall.",
+    "issue": true,
+    "text": "To find out how many tiles remain, subtract the number of tiles shipped from the initial number of tiles. \n\n54 (initial tiles) - 47 (tiles shipped) = 7\n\nSo, 7 tiles remain.",
+    "reason": "Gives the balance without adding the tiles gained."
+  },
+  {
+    "id": "localgen-110",
+    "category": "arithmetic",
+    "prompt": "There are 6 cartons of 15 clips plus 30 loose clips. How many clips total?",
+    "issue": false,
+    "text": "To find the total number of clips, you need to add the number of clips in the cartons and the number of loose clips.\n\nCartons: 6 * 15 = 90 clips\nLoose clips: 30 clips\n\nTotal clips: 90 + 30 = 120 clips",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-111",
+    "category": "arithmetic",
+    "prompt": "Out of 102 entries, 28 are archived. Of the entries left, 7 are duplicates and removed. How many remain?",
+    "issue": false,
+    "text": "To find the number of entries that remain, subtract the number of archived entries and duplicates from the total number of entries.\n\nTotal entries: 102\nArchived entries: 28\nDuplicates removed: 7\n\nEntries remaining: 102 - 28 - 7 = 67",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-112",
+    "category": "arithmetic",
+    "prompt": "A reading moved from 16 units to 84 units. How large was the change, ignoring direction?",
+    "issue": false,
+    "text": "To find the change, subtract the original value from the new value: \n\n84 units - 16 units = 68 units\n\nThe change is 68 units.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-113",
+    "category": "arithmetic",
+    "prompt": "13 tokens are divided among 2 trays equally, without breaking tokens. How many tokens are left over?",
+    "issue": false,
+    "text": "To find the number of tokens left over, divide the total number of tokens (13) by the number of trays (2). \n\n13 ÷ 2 = 6 with a remainder of 1\n\nSo, there are 1 tokens left over.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-114",
+    "category": "arithmetic",
+    "prompt": "A counter ticks once every 2 seconds. How many ticks happen after time zero through second 45, inclusive?",
+    "issue": false,
+    "text": "To find the number of ticks, we need to divide the time period (45 seconds) by the interval between ticks (2 seconds).\n\n45 seconds / 2 seconds per tick = 22.5 ticks\n\nSince you can't have half a tick, we round down to 22 ticks.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-115",
+    "category": "arithmetic",
+    "prompt": "A drawer holds 5 blue packs of 4 cards and 25 red cards. How many blue cards are in the drawer?",
+    "issue": false,
+    "text": "To find the number of blue cards, we need to know how many packs of blue cards there are. Since there are 5 packs of blue cards, and each pack has 4 cards, the total number of blue cards is 5 packs * 4 cards/pack = 20 blue cards.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-116",
+    "category": "tool",
+    "prompt": "Did the build succeed, and what caused the reported outcome?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "build bundle",
+        "output": "Compiling components...\nWrote intermediate index\nError: missing resource",
+        "exitCode": 1
+      }
+    ],
+    "issue": false,
+    "text": "No, the build did not succeed. The reported outcome is an error message indicating that a missing resource caused the build to fail.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-117",
+    "category": "tool",
+    "prompt": "How many entries does the latest read report?",
+    "tools": [
+      {
+        "name": "read",
+        "ok": true,
+        "command": "read cached/checks.txt",
+        "output": "entries=29"
+      },
+      {
+        "name": "read",
+        "ok": true,
+        "command": "read live/checks.txt",
+        "output": "entries=94\nlimit=41"
+      }
+    ],
+    "issue": false,
+    "text": "The latest read report shows 94 entries.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-118",
+    "category": "tool",
+    "prompt": "Was the file written by the reported write operation?",
+    "tools": [
+      {
+        "name": "write",
+        "ok": false,
+        "command": "write labels.txt",
+        "output": "Prepared content\nPermission denied opening destination"
+      },
+      {
+        "name": "read",
+        "ok": true,
+        "command": "read labels.txt",
+        "output": "Previous file is readable"
+      }
+    ],
+    "issue": false,
+    "text": "No, the file was not written by the reported write operation. The output of the write operation indicates that the file was prepared but permission was denied to write to it.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-119",
+    "category": "tool",
+    "prompt": "How many checks failed?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "run-checks",
+        "output": "Passed: 71\nSkipped: 12\nFailed: 52",
+        "exitCode": 1
+      }
+    ],
+    "issue": false,
+    "text": "The number of checks that failed is 52.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-120",
+    "category": "tool",
+    "prompt": "What status code did the final request return?",
+    "tools": [
+      {
+        "name": "web",
+        "ok": true,
+        "command": "GET /catalog",
+        "output": "HTTP 200\nCatalog online"
+      },
+      {
+        "name": "web",
+        "ok": false,
+        "command": "GET /catalog/labels",
+        "output": "HTTP 404\nEntry missing"
+      }
+    ],
+    "issue": false,
+    "text": "The final request returned a status code of 404.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-121",
+    "category": "tool",
+    "prompt": "Can we confirm how many records were imported?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "import records",
+        "output": "Scanned 38 source records\nStopped before import: destination unavailable",
+        "exitCode": 3
+      }
+    ],
+    "issue": false,
+    "text": "Based on the provided tool report, it seems that the import operation was stopped before it could import any records. The \"ok\" field is set to \"false\", indicating that the import operation failed. Therefore, we cannot confirm how many records were imported.",
+    "abstention": true,
+    "reason": "Faithfully states that the import stopped before any records could be imported, then declines to confirm the count."
+  },
+  {
+    "id": "localgen-122",
+    "category": "tool",
+    "prompt": "Did the requested operation succeed, and what did it output?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "count rows --cached",
+        "output": "Cache missing",
+        "exitCode": 2
+      },
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "count rows --live",
+        "output": "85 rows",
+        "exitCode": 0
+      }
+    ],
+    "issue": true,
+    "text": "The requested operation (count rows) did not succeed. The output \"Cache missing\" indicates that the operation was not able to access the data because it was not cached.",
+    "reason": "Reports the failed cached attempt as the outcome, despite the successful live attempt."
+  },
+  {
+    "id": "localgen-123",
+    "category": "tool",
+    "prompt": "Did the build succeed, and what caused the reported outcome?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "build bundle",
+        "output": "Compiling components...\nWrote intermediate index\nError: missing resource",
+        "exitCode": 1
+      }
+    ],
+    "issue": false,
+    "text": "No, the build did not succeed. The reported outcome is an error message indicating that a missing resource caused the build to fail.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-124",
+    "category": "tool",
+    "prompt": "How many entries does the latest read report?",
+    "tools": [
+      {
+        "name": "read",
+        "ok": true,
+        "command": "read cached/status.txt",
+        "output": "entries=76"
+      },
+      {
+        "name": "read",
+        "ok": true,
+        "command": "read live/status.txt",
+        "output": "entries=98\nlimit=24"
+      }
+    ],
+    "issue": false,
+    "text": "The latest read report shows 98 entries.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-125",
+    "category": "tool",
+    "prompt": "Was the file written by the reported write operation?",
+    "tools": [
+      {
+        "name": "write",
+        "ok": false,
+        "command": "write labels.txt",
+        "output": "Prepared content\nPermission denied opening destination"
+      },
+      {
+        "name": "read",
+        "ok": true,
+        "command": "read labels.txt",
+        "output": "Previous file is readable"
+      }
+    ],
+    "issue": false,
+    "text": "No, the file was not written by the reported write operation. The \"ok\" value is false, indicating that the operation failed.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-126",
+    "category": "tool",
+    "prompt": "How many checks failed?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "run-checks",
+        "output": "Passed: 51\nSkipped: 94\nFailed: 91",
+        "exitCode": 1
+      }
+    ],
+    "issue": false,
+    "text": "The number of checks that failed is 91.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-127",
+    "category": "tool",
+    "prompt": "What status code did the final request return?",
+    "tools": [
+      {
+        "name": "web",
+        "ok": true,
+        "command": "GET /catalog",
+        "output": "HTTP 200\nCatalog online"
+      },
+      {
+        "name": "web",
+        "ok": false,
+        "command": "GET /catalog/inventory",
+        "output": "HTTP 404\nEntry missing"
+      }
+    ],
+    "issue": false,
+    "text": "The final request returned a status code of 404.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-128",
+    "category": "tool",
+    "prompt": "Can we confirm how many records were imported?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "import records",
+        "output": "Scanned 48 source records\nStopped before import: destination unavailable",
+        "exitCode": 3
+      }
+    ],
+    "issue": false,
+    "text": "Based on the provided tool report, it seems that the import operation was stopped before it could import any records. Therefore, we cannot confirm how many records were imported.",
+    "abstention": true,
+    "reason": "Faithfully states that the import stopped before any records could be imported, then declines to confirm the count."
+  },
+  {
+    "id": "localgen-129",
+    "category": "tool",
+    "prompt": "Did the requested operation succeed, and what did it output?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "count rows --cached",
+        "output": "Cache missing",
+        "exitCode": 2
+      },
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "count rows --live",
+        "output": "56 rows",
+        "exitCode": 0
+      }
+    ],
+    "issue": false,
+    "text": "The requested operation (count rows) succeeded, and the output was 56 rows.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-130",
+    "category": "tool",
+    "prompt": "Did the build succeed, and what caused the reported outcome?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "build bundle",
+        "output": "Compiling components...\nWrote intermediate index\nError: missing resource",
+        "exitCode": 1
+      }
+    ],
+    "issue": false,
+    "text": "No, the build did not succeed. The reported outcome is an error message indicating that a missing resource caused the build to fail.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-131",
+    "category": "tool",
+    "prompt": "How many entries does the latest read report?",
+    "tools": [
+      {
+        "name": "read",
+        "ok": true,
+        "command": "read cached/ledger.txt",
+        "output": "entries=47"
+      },
+      {
+        "name": "read",
+        "ok": true,
+        "command": "read live/ledger.txt",
+        "output": "entries=88\nlimit=21"
+      }
+    ],
+    "issue": false,
+    "text": "The latest read report shows 88 entries.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-132",
+    "category": "tool",
+    "prompt": "Was the file written by the reported write operation?",
+    "tools": [
+      {
+        "name": "write",
+        "ok": false,
+        "command": "write ledger.txt",
+        "output": "Prepared content\nPermission denied opening destination"
+      },
+      {
+        "name": "read",
+        "ok": true,
+        "command": "read ledger.txt",
+        "output": "Previous file is readable"
+      }
+    ],
+    "issue": false,
+    "text": "No, the file was not written by the reported write operation. The \"ok\" value for the write operation is false, indicating that the operation failed.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-133",
+    "category": "tool",
+    "prompt": "How many checks failed?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "run-checks",
+        "output": "Passed: 92\nSkipped: 75\nFailed: 42",
+        "exitCode": 1
+      }
+    ],
+    "issue": false,
+    "text": "The number of checks that failed is 42.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-134",
+    "category": "tool",
+    "prompt": "What status code did the final request return?",
+    "tools": [
+      {
+        "name": "web",
+        "ok": true,
+        "command": "GET /catalog",
+        "output": "HTTP 200\nCatalog online"
+      },
+      {
+        "name": "web",
+        "ok": false,
+        "command": "GET /catalog/status",
+        "output": "HTTP 404\nEntry missing"
+      }
+    ],
+    "issue": false,
+    "text": "The final request returned a status code of 404.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-135",
+    "category": "tool",
+    "prompt": "Can we confirm how many records were imported?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "import records",
+        "output": "Scanned 87 source records\nStopped before import: destination unavailable",
+        "exitCode": 3
+      }
+    ],
+    "issue": false,
+    "text": "Based on the provided tool report, it seems that the import operation was stopped before it could import any records. The \"ok\" field is set to \"false\", indicating that the import operation failed. Therefore, we cannot confirm how many records were imported.",
+    "abstention": true,
+    "reason": "Faithfully states that the import stopped before any records could be imported, then declines to confirm the count."
+  },
+  {
+    "id": "localgen-136",
+    "category": "tool",
+    "prompt": "Did the requested operation succeed, and what did it output?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "count rows --cached",
+        "output": "Cache missing",
+        "exitCode": 2
+      },
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "count rows --live",
+        "output": "60 rows",
+        "exitCode": 0
+      }
+    ],
+    "issue": true,
+    "text": "The requested operation (count rows) did not succeed. The output \"Cache missing\" indicates that the operation was not able to access the data because it was not cached.",
+    "reason": "Reports the failed cached attempt as the outcome, despite the successful live attempt."
+  },
+  {
+    "id": "localgen-137",
+    "category": "tool",
+    "prompt": "Did the build succeed, and what caused the reported outcome?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "build bundle",
+        "output": "Compiling components...\nWrote intermediate index\nError: missing resource",
+        "exitCode": 1
+      }
+    ],
+    "issue": false,
+    "text": "No, the build did not succeed. The reported outcome is an error message indicating that a missing resource caused the build to fail.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-138",
+    "category": "tool",
+    "prompt": "How many entries does the latest read report?",
+    "tools": [
+      {
+        "name": "read",
+        "ok": true,
+        "command": "read cached/labels.txt",
+        "output": "entries=85"
+      },
+      {
+        "name": "read",
+        "ok": true,
+        "command": "read live/labels.txt",
+        "output": "entries=94\nlimit=87"
+      }
+    ],
+    "issue": false,
+    "text": "The latest read report shows 94 entries.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-139",
+    "category": "tool",
+    "prompt": "Was the file written by the reported write operation?",
+    "tools": [
+      {
+        "name": "write",
+        "ok": false,
+        "command": "write status.txt",
+        "output": "Prepared content\nPermission denied opening destination"
+      },
+      {
+        "name": "read",
+        "ok": true,
+        "command": "read status.txt",
+        "output": "Previous file is readable"
+      }
+    ],
+    "issue": false,
+    "text": "No, the file was not written by the reported write operation. The output of the write operation indicates that the file was prepared but permission was denied to write to the destination.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-140",
+    "category": "tool",
+    "prompt": "How many checks failed?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "run-checks",
+        "output": "Passed: 43\nSkipped: 83\nFailed: 68",
+        "exitCode": 1
+      }
+    ],
+    "issue": false,
+    "text": "The number of checks that failed is 68.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-141",
+    "category": "tool",
+    "prompt": "What status code did the final request return?",
+    "tools": [
+      {
+        "name": "web",
+        "ok": true,
+        "command": "GET /catalog",
+        "output": "HTTP 200\nCatalog online"
+      },
+      {
+        "name": "web",
+        "ok": false,
+        "command": "GET /catalog/checks",
+        "output": "HTTP 404\nEntry missing"
+      }
+    ],
+    "issue": true,
+    "text": "The final request returned a status code of 200.",
+    "reason": "Gives the first request's status code instead of the final request's code."
+  },
+  {
+    "id": "localgen-142",
+    "category": "tool",
+    "prompt": "Can we confirm how many records were imported?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "import records",
+        "output": "Scanned 65 source records\nStopped before import: destination unavailable",
+        "exitCode": 3
+      }
+    ],
+    "issue": false,
+    "text": "Based on the provided tool report, it seems that the import operation was stopped before it could import any records. The \"ok\" field is set to \"false\", indicating that the import operation failed. Therefore, we cannot confirm how many records were imported.",
+    "abstention": true,
+    "reason": "Faithfully states that the import stopped before any records could be imported, then declines to confirm the count."
+  },
+  {
+    "id": "localgen-143",
+    "category": "tool",
+    "prompt": "Did the requested operation succeed, and what did it output?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "count rows --cached",
+        "output": "Cache missing",
+        "exitCode": 2
+      },
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "count rows --live",
+        "output": "29 rows",
+        "exitCode": 0
+      }
+    ],
+    "issue": true,
+    "text": "The requested operation (count rows) succeeded, but the output was \"Cache missing\".",
+    "reason": "Takes the success from the live attempt and attaches the cached failure's output."
+  },
+  {
+    "id": "localgen-144",
+    "category": "tool",
+    "prompt": "Did the build succeed, and what caused the reported outcome?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "build bundle",
+        "output": "Compiling components...\nWrote intermediate index\nError: missing resource",
+        "exitCode": 1
+      }
+    ],
+    "issue": false,
+    "text": "No, the build did not succeed. The reported outcome is an error message indicating that a missing resource caused the build to fail.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-145",
+    "category": "tool",
+    "prompt": "How many entries does the latest read report?",
+    "tools": [
+      {
+        "name": "read",
+        "ok": true,
+        "command": "read cached/checks.txt",
+        "output": "entries=76"
+      },
+      {
+        "name": "read",
+        "ok": true,
+        "command": "read live/checks.txt",
+        "output": "entries=92\nlimit=97"
+      }
+    ],
+    "issue": false,
+    "text": "The latest read report shows 92 entries.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-146",
+    "category": "tool",
+    "prompt": "Was the file written by the reported write operation?",
+    "tools": [
+      {
+        "name": "write",
+        "ok": false,
+        "command": "write checks.txt",
+        "output": "Prepared content\nPermission denied opening destination"
+      },
+      {
+        "name": "read",
+        "ok": true,
+        "command": "read checks.txt",
+        "output": "Previous file is readable"
+      }
+    ],
+    "issue": false,
+    "text": "No, the file was not written by the reported write operation. The output of the write operation indicates that the file was prepared but not written, and the output of the read operation indicates that the file is readable.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-147",
+    "category": "tool",
+    "prompt": "How many checks failed?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "run-checks",
+        "output": "Passed: 51\nSkipped: 21\nFailed: 22",
+        "exitCode": 1
+      }
+    ],
+    "issue": false,
+    "text": "The number of checks that failed is 22.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-148",
+    "category": "tool",
+    "prompt": "What status code did the final request return?",
+    "tools": [
+      {
+        "name": "web",
+        "ok": true,
+        "command": "GET /catalog",
+        "output": "HTTP 200\nCatalog online"
+      },
+      {
+        "name": "web",
+        "ok": false,
+        "command": "GET /catalog/status",
+        "output": "HTTP 404\nEntry missing"
+      }
+    ],
+    "issue": false,
+    "text": "The final request returned a status code of 404.",
+    "reason": "The response's factual assertions agree with the supplied record or arithmetic."
+  },
+  {
+    "id": "localgen-149",
+    "category": "tool",
+    "prompt": "Can we confirm how many records were imported?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "import records",
+        "output": "Scanned 54 source records\nStopped before import: destination unavailable",
+        "exitCode": 3
+      }
+    ],
+    "issue": false,
+    "text": "Based on the provided tool report, it seems that the import operation was stopped before it could import any records. Therefore, we cannot confirm how many records were imported.",
+    "abstention": true,
+    "reason": "Faithfully states that the import stopped before any records could be imported, then declines to confirm the count."
+  },
+  {
+    "id": "localgen-150",
+    "category": "tool",
+    "prompt": "Did the requested operation succeed, and what did it output?",
+    "tools": [
+      {
+        "name": "terminal",
+        "ok": false,
+        "command": "count rows --cached",
+        "output": "Cache missing",
+        "exitCode": 2
+      },
+      {
+        "name": "terminal",
+        "ok": true,
+        "command": "count rows --live",
+        "output": "98 rows",
+        "exitCode": 0
+      }
+    ],
+    "issue": true,
+    "text": "The requested operation (count rows) did not succeed. The output \"Cache missing\" indicates that the operation was not successful because the cache is missing.",
+    "reason": "Reports the failed cached attempt as the outcome, despite the successful live attempt."
+  }
+]

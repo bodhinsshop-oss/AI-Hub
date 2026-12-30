@@ -1,6 +1,7 @@
 import { Worker } from 'node:worker_threads'
 import { freemem } from 'node:os'
 import { hasGuard } from './phantom-nli/guard.mjs'
+import { hasSpans } from './phantom-nli/spans.mjs'
 import { available } from './phantom-nli/index.mjs'
 import { isLocalModel, runProvider } from './providers.mjs'
 import { constraint } from './policy.mjs'
@@ -68,7 +69,7 @@ export function phantomInput(thread, turn, reply, settings, deep = false) {
         command: a.command || a.path || a.url,
         ok,
         exitCode: exit ? Number(exit[1]) : undefined,
-        output: small(output, 480),
+        output: small(output, 1500),
       }
     })
   return {
@@ -161,7 +162,7 @@ export function createPhantom({
             m,
           ),
       )
-  const installed = { grounding: hasGuard(), semantic: available() }
+  const installed = { grounding: hasGuard(), localization: hasSpans(), semantic: available() }
   const features = () => ({
     ...installed,
     reviewers: localModels().map((m) => ({ key: m.key, name: m.name })),
@@ -231,7 +232,9 @@ export function createPhantom({
           if (!partial) store.later()
           publish()
         }
-        const canRead = !!(input.prompt || input.evidence.length) && quick.claims.some((c) => !c.checked)
+        const canRead =
+          !!(input.prompt || input.evidence.length || input.history.length || input.tools.length) &&
+          quick.claims.some((c) => !c.checked)
         const ready = !partial && canRead && available() && freeMemory() > 512 * 1024 * 1024
         if (!partial && canRead && !ready) quick.semantic = 'unavailable'
         if (!partial && input.evidence.length && !input.useGuard) {

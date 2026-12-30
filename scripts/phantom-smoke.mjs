@@ -110,10 +110,25 @@ try {
   await wait((d) => last(d)?.phantom?.score === 8)
   await send('The local bank remained open on Friday. Summarize this fact.')
   const checked = await wait(
-    (d) => d.threads[0].turns.length === 2 && last(d)?.phantom && !last(d).phantom.checking,
+    (d) =>
+      d.threads[0].turns.length === 2 &&
+      last(d)?.status === 'done' &&
+      last(d).phantom &&
+      !last(d).phantom.partial &&
+      !last(d).phantom.checking,
   )
   if (checked.phantom.semantic)
-    assert.equal(last(checked).phantom.semantic, 'ready', JSON.stringify(last(checked).phantom))
+    assert.ok(
+      last(checked).phantom.semantic === 'ready' || last(checked).phantom.localization === 'ready',
+      JSON.stringify(last(checked).phantom),
+    )
+  // The main process returns its final score before React paints the corresponding warning.
+  if (last(checked).phantom.level === 'high') {
+    await w.locator('.phWarning').waitFor()
+    assert.equal(await w.locator('.phWarning').count(), 1)
+    await btn('Dismiss Phantom warning').click()
+    await w.locator('.phWarning').waitFor({ state: 'hidden' })
+  }
   await send('The budget is $500. What is the budget?')
   await w.locator('.phLive[data-level=high]').waitFor()
   await snap('live')
@@ -125,7 +140,7 @@ try {
       !last(d).phantom.partial &&
       !last(d).phantom.checking,
   )
-  await w.locator('.replyFoot .phMeter[data-level=high]').waitFor()
+  await w.locator('.replyFoot .phMeter[data-level=high]').last().waitFor()
   assert.equal(await w.locator('.phWarning').count(), 1)
   assert.equal(calls.length, 3)
   await snap('answer')
@@ -200,7 +215,7 @@ try {
   delete old.phantom
   await writeFile(db, JSON.stringify(saved))
   await launch()
-  await w.locator('.replyFoot .phMeter[data-level=high]').waitFor()
+  await w.locator('.replyFoot .phMeter[data-level=high]').last().waitFor()
   assert.equal(await w.locator('.phWarning').count(), 0)
   assert.equal(last(await call()).phantomFeedback.length, 1)
   const request = { id: state.current, turn: saved.threads[0].turns[0].id, reply: old.id, action: 'recheck' }
@@ -232,6 +247,8 @@ try {
   if (exe) {
     assert.equal(checked.phantom.semantic, true, 'The packaged NLI resources are missing')
     assert.equal(reviewed.phantom.grounding, true, 'The packaged evidence model is missing')
+    assert.equal(reviewed.phantom.localization, true, 'The packaged word model is missing')
+    assert.equal(sourceReport?.localization, 'ready', 'The offline word model did not complete')
   }
   if (reviewed.phantom.grounding) {
     assert.equal(sourceReport?.grounding, 'ready', 'The packaged source comparison did not complete')

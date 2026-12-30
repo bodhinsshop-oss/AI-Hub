@@ -9,6 +9,7 @@ import { launchWorkspace } from './workspace-launch.mjs'
 import { freshState } from '../desktop/store.mjs'
 
 const previous = resolve(process.env.AI_HUB_PREVIOUS_EXE || 'release/Beta/win-unpacked/AI Hub.exe')
+const previousVersion = process.env.AI_HUB_PREVIOUS_VERSION || '0.4.0-beta.1'
 const current = resolve(process.env.AI_HUB_WORKSPACE_EXE || 'release/Windows/win-unpacked/AI Hub.exe')
 const version = JSON.parse(await readFile('package.json', 'utf8')).version
 const profile = await mkdtemp(join(tmpdir(), 'aihub-upgrade-'))
@@ -54,7 +55,7 @@ try {
     for (const key of Object.keys(seed.settings)) if (key.startsWith('phantom')) delete seed.settings[key]
     await mkdir(join(profile, 'private'), { recursive: true })
     await writeFile(data, JSON.stringify(seed))
-    await visit(previous, '0.4.0-beta.1', async (_page, call) => {
+    await visit(previous, previousVersion, async (_page, call) => {
       const old = await call('view')
       await call('settings', {
         memory: 'Synthetic upgrade check',
@@ -94,9 +95,9 @@ try {
   assert.equal(upgraded.threads.find((t) => t.id === saved.id).archived, true)
   assert.equal(upgraded.ledger.length, before.ledger.length)
   console.log(
-    'PASS beta to release, history, model, star, Local only, budget, permissions, temporary chat exclusion',
+    'PASS ' + previousVersion + ' to ' + version + ', history, model, star, Local only, budget, permissions, temporary chat exclusion',
   )
-  await visit(previous, '0.4.0-beta.1', async (_page, call) => {
+  await visit(previous, previousVersion, async (_page, call) => {
     const view = await call('view')
     assert.equal(view.settings.memory, 'Synthetic upgrade check')
     assert.ok(view.threads.find((t) => t.id === saved.id))

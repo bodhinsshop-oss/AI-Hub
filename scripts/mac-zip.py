@@ -61,7 +61,7 @@ for arch in ('arm64','x64'):
         entry(z,prefix+'MacOS/AI Hub',launcher,0o755)
         entry(z,assets+'app.icns',icns)
         entry(z,assets+'app/package.json',json.dumps({k:meta[k] for k in ('name','version','main','type','productName','description','author')}))
-        for d in ['desktop','dist','assets']:
+        for d in ['desktop','dist','assets','phantom']:
             for f in (root/d).rglob('*'):
                 if f.is_file(): entry(z,assets+'app/'+f.relative_to(root).as_posix(),f.read_bytes())
         for name in source.namelist():

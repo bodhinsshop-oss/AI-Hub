@@ -5,5 +5,7 @@ desktop/encoder/*.json -text
 desktop/encoder/*.bin binary
 tests/locks/*.json -text
 tests/fixtures/*.json -text
+# Preserve the sealed fixture bytes, including original Windows line endings.
+tests/fixtures/phantom-v2/*.json -text whitespace=cr-at-eol
 docs/benchmarks/*.csv -text
 docs/benchmarks/*.json -text

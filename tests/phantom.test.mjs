@@ -213,9 +213,10 @@ test('a successful inspection is different from a successful result', () => {
     'low',
   )
 })
-test('a scalar is checked against a complete arithmetic question, leaving tax, estimates and conversions alone', () => {
+test('a scalar is checked against a complete arithmetic question, leaving ambiguous fees and unstated conversions alone', () => {
   for (const [prompt, answer, wrong] of [
     ['What is 2 + 2?', '4.', '5.'],
+    ['What is the mean of 6, 12 and 12 rounded to the nearest 5?', '10', '15'],
     ['What is eleven minus three?', 'The answer is 8.', '9'],
     ['What’s the mean of 12, 15 and 18?', 'The mean is 15.', 'The mean is 14.'],
     ['Calculate the total for 4 tickets at $12.25 each.', '$49.00', '$50.00'],
@@ -231,7 +232,6 @@ test('a scalar is checked against a complete arithmetic question, leaving tax, e
     ['What is 10 / 3?', '3.33'],
     ['What is the total for 2 tickets at $5 each plus a fee?', '$15.00'],
     ['What is 35% of €400?', '$123'],
-    ['What is the mean of 6, 12 and 12 rounded to the nearest 5?', '15'],
   ])
     assert.notEqual(analyze({ prompt, text }).level, 'high', prompt)
 })

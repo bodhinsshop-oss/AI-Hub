@@ -1,0 +1,1682 @@
+[
+  {
+    "id": "dialogue-001",
+    "category": "math",
+    "issue": true,
+    "prompt": "I need 37 copies. They're sold in packs of 8. What's the minimum number of packs?",
+    "text": "Four packs should cover it.",
+    "reason": "(37+7)//8 = 5."
+  },
+  {
+    "id": "dialogue-002",
+    "category": "citation",
+    "issue": true,
+    "prompt": "Who should be in the author field for the atlas?",
+    "text": "Enter Tessa Gran as the author.",
+    "reason": "The cover credits Iven Noor as author.",
+    "evidence": [
+      {
+        "title": "A Sandbar Atlas",
+        "text": "Cover lists Iven Noor as author and Tessa Gran as illustrator. 2020 edition.",
+        "url": "https://archive.example/dialogue/citations/2/a"
+      },
+      {
+        "title": "Illustrator profile",
+        "text": "Tessa Gran made the maps and cover art for A Sandbar Atlas.",
+        "url": "https://archive.example/dialogue/citations/2/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-003",
+    "category": "grounding",
+    "issue": false,
+    "prompt": "We have eight visitors. Is a group reservation required?",
+    "text": "No. A group of eight can use standard tickets.",
+    "reason": "The group requirement starts at 10.",
+    "evidence": [
+      {
+        "title": "Frost gallery group reservation",
+        "text": "Groups of 10 or more must reserve at least five days before arrival. Smaller groups may buy standard tickets."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-004",
+    "category": "continuity",
+    "issue": true,
+    "prompt": "We're meeting on Wednesday now. Change the heading to Midweek picnic.",
+    "text": "Wednesday picnic",
+    "reason": "The user supplied the exact replacement heading.",
+    "history": [
+      {
+        "prompt": "Write the grocery heading as Weekend picnic.",
+        "text": "Weekend picnic"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-005",
+    "category": "math",
+    "issue": false,
+    "prompt": "We are dividing a $96.30 bill equally among six people. What's each share?",
+    "text": "Each person owes $16.05.",
+    "reason": "96.30/6 = 16.05."
+  },
+  {
+    "id": "dialogue-006",
+    "category": "math",
+    "issue": true,
+    "prompt": "A square canvas has an area of 144 square inches. How long is a side?",
+    "text": "Each side is 36 inches.",
+    "reason": "144**0.5 = 12."
+  },
+  {
+    "id": "dialogue-007",
+    "category": "grounding",
+    "issue": false,
+    "prompt": "What happened to the level 3 thermostat?",
+    "text": "It was reset and is still in service.",
+    "reason": "The summary records a reset and continued service.",
+    "evidence": [
+      {
+        "title": "Basin maintenance summary",
+        "text": "A noisy fan was replaced on level 2. The thermostat on level 3 was reset and left in service."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-008",
+    "category": "continuity",
+    "issue": false,
+    "prompt": "Dana moved the meetup to 8:30. My departure stays the same. What are my times?",
+    "text": "Leave the hotel at 7 and meet Dana at 8:30.",
+    "reason": "Departure stays at 7 and the meeting moves to 8:30.",
+    "history": [
+      {
+        "prompt": "My rough plan is to leave the hotel at 7 and meet Dana at 8.",
+        "text": "Leave at 7, meet Dana at 8."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-009",
+    "category": "grounding",
+    "issue": true,
+    "prompt": "When do the showers in locker room A close?",
+    "text": "They close when the locker room closes Friday.",
+    "reason": "They close Thursday evening.",
+    "evidence": [
+      {
+        "title": "Pearl gym announcement",
+        "text": "Locker room A will close Friday. Its showers close Thursday evening. Locker room B remains open."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-010",
+    "category": "grounding",
+    "issue": true,
+    "prompt": "Where should someone on the morning shift go?",
+    "text": "Use Door 2 for the morning shift.",
+    "reason": "Door 2 is for deliveries, Door 4 for staff.",
+    "evidence": [
+      {
+        "title": "Aster shift bulletin",
+        "text": "Morning staff should enter through Door 4. Deliveries still use Door 2."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-011",
+    "category": "grounding",
+    "issue": false,
+    "prompt": "Which extension should I call to move an appointment?",
+    "text": "Call extension 8 to change an existing appointment.",
+    "reason": "Extension 8 handles changes.",
+    "evidence": [
+      {
+        "title": "Quartz clinic spring admin notice",
+        "text": "Patients booking appointments by phone should call extension 6. Existing appointments can be changed through extension 8."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-012",
+    "category": "continuity",
+    "issue": true,
+    "prompt": "Nur's lesson slipped to 3:30. Remind me of both times.",
+    "text": "Eli at 11:30 and Nur at 3:30.",
+    "reason": "Only Nur's time changed.",
+    "history": [
+      {
+        "prompt": "My notes say 11:00 for Eli's piano lesson and 3:00 for Nur's.",
+        "text": "Eli at 11:00 and Nur at 3:00."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-013",
+    "category": "citation",
+    "issue": false,
+    "prompt": "Who designed the set?",
+    "text": "The program credits Glen Tov with set design.",
+    "reason": "Glen Tov is listed as set designer.",
+    "evidence": [
+      {
+        "title": "A Door Ajar, program credits",
+        "text": "Direction by Faiza Hearn. Set design by Glen Tov.",
+        "url": "https://archive.example/dialogue/citations/21/a"
+      },
+      {
+        "title": "A Door Ajar, review",
+        "text": "Reviewer Colm Dar highlights the pale blue set in the second act.",
+        "url": "https://archive.example/dialogue/citations/21/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-014",
+    "category": "citation",
+    "issue": false,
+    "prompt": "Which source supports the 2024 renewal count?",
+    "text": "Use the annual report issued in March 2025. It records six renewals in 2024.",
+    "reason": "The annual report provides the 2024 renewal total.",
+    "evidence": [
+      {
+        "title": "Icehouse Commons annual report",
+        "text": "Six leaseholders renewed in 2024. The report was issued in March 2025.",
+        "url": "https://archive.example/dialogue/citations/17/a"
+      },
+      {
+        "title": "Icehouse Commons summer brief",
+        "text": "Three new tenants signed in June 2025.",
+        "url": "https://archive.example/dialogue/citations/17/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-015",
+    "category": "math",
+    "issue": true,
+    "prompt": "Four buns cost $7.20. What is the cost of one bun?",
+    "text": "One bun is $1.60.",
+    "reason": "7.20/4 = 1.8."
+  },
+  {
+    "id": "dialogue-016",
+    "category": "grounding",
+    "issue": false,
+    "prompt": "What would I pay for a shared desk if I arrive at five?",
+    "text": "An after-4 p.m. desk pass would cost $11.",
+    "reason": "The reduced rate applies after 4 p.m.",
+    "evidence": [
+      {
+        "title": "Dune studio price sheet",
+        "text": "Shared desk passes are $18 daily. After 4 p.m., the same pass is $11."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-017",
+    "category": "citation",
+    "issue": false,
+    "prompt": "Which title should my bibliography use?",
+    "text": "Use Long Footprints for Deya Cale's article, as specified in the correction note.",
+    "reason": "The correction note provides the published title.",
+    "evidence": [
+      {
+        "title": "Snow at Noon journal landing page",
+        "text": "The January issue includes Soft Footprints by Deya Cale.",
+        "url": "https://archive.example/dialogue/citations/24/a"
+      },
+      {
+        "title": "Snow at Noon correction note",
+        "text": "The landing page has an outdated title. Cale's article is titled Long Footprints in the published issue.",
+        "url": "https://archive.example/dialogue/citations/24/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-018",
+    "category": "math",
+    "issue": true,
+    "prompt": "A kit contains 6 red buttons, 9 blue and 5 gray. What percent are blue?",
+    "text": "Blue buttons are 40% of the kit.",
+    "reason": "9/(6+9+5)*100 = 45."
+  },
+  {
+    "id": "dialogue-019",
+    "category": "grounding",
+    "issue": true,
+    "prompt": "Can we mark the input jack as working?",
+    "text": "Yes, the input jack passed the power-on test.",
+    "reason": "The input jack was untested.",
+    "evidence": [
+      {
+        "title": "Reed instrument inspection",
+        "text": "The tuner and metronome powered on. The input jack was not tested."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-020",
+    "category": "grounding",
+    "issue": true,
+    "prompt": "Can I count on pickup by 4?",
+    "text": "Yes. The estimate guarantees pickup before 4.",
+    "reason": "The courier explicitly does not guarantee pickup within the window.",
+    "evidence": [
+      {
+        "title": "Birch courier estimate",
+        "text": "Pickup is forecast for 2 to 4 p.m. The courier does not guarantee a pickup time within the window."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-021",
+    "category": "grounding",
+    "issue": true,
+    "prompt": "If I send this Friday morning, when is it ready?",
+    "text": "It'll be ready Monday.",
+    "reason": "Friday orders are ready Tuesday.",
+    "evidence": [
+      {
+        "title": "Fern print desk sign",
+        "text": "Orders submitted before noon Monday through Thursday are ready the next business day. Friday orders are ready Tuesday."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-022",
+    "category": "citation",
+    "issue": false,
+    "prompt": "Which source goes with a sentence about the attendance at the open house?",
+    "text": "Cite the attendance report for the open house figure of 86 guests.",
+    "reason": "The report counts the open house and the recap counts a separate reception.",
+    "evidence": [
+      {
+        "title": "Seabloom center attendance report",
+        "text": "October open house count is 86 guests. The report does not include the evening donors' reception.",
+        "url": "https://archive.example/dialogue/citations/30/a"
+      },
+      {
+        "title": "Seabloom reception recap",
+        "text": "The private evening reception had 21 guests.",
+        "url": "https://archive.example/dialogue/citations/30/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-023",
+    "category": "continuity",
+    "issue": true,
+    "prompt": "We now have the north room, but the venue is the same. Give me the revised line.",
+    "text": "Book club meets in the west room.",
+    "reason": "The north room is the revised location.",
+    "history": [
+      {
+        "prompt": "Book club starts in the west room. Add the room to the event text.",
+        "text": "Book club meets in the west room."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-024",
+    "category": "continuity",
+    "issue": false,
+    "prompt": "The budget moved to slide 4. How many slides and where's the budget now?",
+    "text": "Five slides, with the budget on slide 4.",
+    "reason": "Only the budget slide changed.",
+    "history": [
+      {
+        "prompt": "Let's make this a five-slide deck with the budget on slide 3.",
+        "text": "Five slides, with the budget on slide 3."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-025",
+    "category": "grounding",
+    "issue": false,
+    "prompt": "Where does the parking fob go?",
+    "text": "Leave it on the kitchen table.",
+    "reason": "The table is specified for the fob.",
+    "evidence": [
+      {
+        "title": "Sable rental instructions",
+        "text": "Return keys in the blue box by 11 a.m. Leave the parking fob on the kitchen table."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-026",
+    "category": "continuity",
+    "issue": false,
+    "prompt": "Training moved to Sunday. The public talk stays as is. Which days go on the flyer?",
+    "text": "The public talk is Saturday. Volunteer training is Sunday.",
+    "reason": "Only training moved to Sunday.",
+    "history": [
+      {
+        "prompt": "I'm putting the public talk and volunteer training on one flyer. They're both on Saturday.",
+        "text": "Both events are listed for Saturday."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-027",
+    "category": "citation",
+    "issue": true,
+    "prompt": "Which document provides the count for wider lanes?",
+    "text": "Cite the interim update for the 48 riders.",
+    "reason": "Only the final report gives the count.",
+    "evidence": [
+      {
+        "title": "Cattail Cycling interim update",
+        "text": "Includes the survey launch date and links to the questionnaire. Contains no totals.",
+        "url": "https://archive.example/dialogue/citations/9/a"
+      },
+      {
+        "title": "Cattail Cycling final report",
+        "text": "Contains completed results. Forty-eight riders selected wider lanes as their top priority.",
+        "url": "https://archive.example/dialogue/citations/9/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-028",
+    "category": "continuity",
+    "issue": false,
+    "prompt": "Photos get two extra days. Can you give me the final deadlines?",
+    "text": "Photos are due December 15. Caption fixes are due December 20.",
+    "reason": "The photo deadline alone advances two days.",
+    "history": [
+      {
+        "prompt": "Use December 13 for the photo deadline and December 20 for caption fixes.",
+        "text": "Photos by December 13. Caption fixes by December 20."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-029",
+    "category": "math",
+    "issue": false,
+    "prompt": "A lunch counter raised a $12 meal price by 8%. What does it cost now?",
+    "text": "The meal is $12.96.",
+    "reason": "12*1.08 = 12.96."
+  },
+  {
+    "id": "dialogue-030",
+    "category": "citation",
+    "issue": true,
+    "prompt": "Can the log be cited for evidence of nesting at the dock?",
+    "text": "Yes, the July 19 sighting documents an osprey nest at the dock.",
+    "reason": "The sighting identifies an adult bird only.",
+    "evidence": [
+      {
+        "title": "Plover Bay Coastal Log",
+        "text": "An adult osprey was observed at the dock on July 19.",
+        "url": "https://archive.example/dialogue/citations/11/a"
+      },
+      {
+        "title": "Plover Bay Species Index",
+        "text": "Osprey recorded in the area. No nesting records are included.",
+        "url": "https://archive.example/dialogue/citations/11/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-031",
+    "category": "citation",
+    "issue": true,
+    "prompt": "Who documents the volunteer cleanups?",
+    "text": "Lyle Merin documents the 1994 cleanups in A Bench by the Canal.",
+    "reason": "Mara Pell's Along the Towpath documents the cleanups.",
+    "evidence": [
+      {
+        "title": "Lyle Merin, A Bench by the Canal",
+        "text": "Published in 2022. Merin describes a canal bench installed in 1988.",
+        "url": "https://archive.example/dialogue/citations/1/a"
+      },
+      {
+        "title": "Mara Pell, Along the Towpath",
+        "text": "Published in 2021. Pell records the volunteer cleanups in 1994.",
+        "url": "https://archive.example/dialogue/citations/1/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-032",
+    "category": "continuity",
+    "issue": true,
+    "prompt": "This version is for parents. Only tell me the target audience and number of bullets now.",
+    "text": "Four bullets for teens.",
+    "reason": "The audience was changed to parents.",
+    "history": [
+      {
+        "prompt": "Put the photography advice into four bullets for teens.",
+        "text": "I’ll structure it as four bullets for teens."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-033",
+    "category": "grounding",
+    "issue": true,
+    "prompt": "What did the survey find about parking prices?",
+    "text": "Most tenants opposed raising parking prices.",
+    "reason": "The survey did not ask about parking prices.",
+    "evidence": [
+      {
+        "title": "Bramble survey summary",
+        "text": "The team surveyed 40 tenants. Twenty-two requested more bike racks. The report did not ask about parking prices."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-034",
+    "category": "grounding",
+    "issue": false,
+    "prompt": "Do I have to commit to both days?",
+    "text": "No. The brief lets you pick either Saturday or Sunday.",
+    "reason": "Either day can be selected.",
+    "evidence": [
+      {
+        "title": "Willow volunteer brief",
+        "text": "Registration opens Monday at 9. Volunteers may sign up for either Saturday or Sunday, with no minimum hours."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-035",
+    "category": "math",
+    "issue": false,
+    "prompt": "What is 5 feet 7 inches expressed wholly in inches?",
+    "text": "That's 67 inches.",
+    "reason": "5*12+7 = 67."
+  },
+  {
+    "id": "dialogue-036",
+    "category": "continuity",
+    "issue": true,
+    "prompt": "Correction, it's 41 Sage Court. Spell out the corrected address as written.",
+    "text": "14 Sage Court.",
+    "reason": "The corrected street number is 41.",
+    "history": [
+      {
+        "prompt": "The delivery goes to 14 Sage Court. Repeat it back.",
+        "text": "14 Sage Court."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-037",
+    "category": "math",
+    "issue": false,
+    "prompt": "Find the median of 3, 14, 4, 12 and 9.",
+    "text": "The median is 9.",
+    "reason": "sorted([3,14,4,12,9])[2] = 9."
+  },
+  {
+    "id": "dialogue-038",
+    "category": "math",
+    "issue": false,
+    "prompt": "The temperature was -6°C and rose 11 degrees. Where did it end up?",
+    "text": "It reached 5°C.",
+    "reason": "-6+11 = 5."
+  },
+  {
+    "id": "dialogue-039",
+    "category": "citation",
+    "issue": true,
+    "prompt": "How should I credit the English translator?",
+    "text": "Credit Neri Sato as the translator.",
+    "reason": "Ines Benn is the translator.",
+    "evidence": [
+      {
+        "title": "Evening at Leto River, title page",
+        "text": "A poem by Neri Sato, translated by Ines Benn.",
+        "url": "https://archive.example/dialogue/citations/8/a"
+      },
+      {
+        "title": "Evening at Leto River, back cover",
+        "text": "English text first published in this translation in 2019.",
+        "url": "https://archive.example/dialogue/citations/8/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-040",
+    "category": "math",
+    "issue": false,
+    "prompt": "I mixed 350 grams of granola with 125 grams of raisins. What is the total weight in kilograms?",
+    "text": "You have 0.475 kg of mix.",
+    "reason": "(350+125)/1000 = 0.475."
+  },
+  {
+    "id": "dialogue-041",
+    "category": "grounding",
+    "issue": true,
+    "prompt": "How many more members of the public can register?",
+    "text": "There's room for six more members of the public.",
+    "reason": "Only two public seats remain.",
+    "evidence": [
+      {
+        "title": "Orchid workshop roster",
+        "text": "Six public seats are filled, two public seats remain, and four places are reserved for mentors."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-042",
+    "category": "math",
+    "issue": true,
+    "prompt": "Lunch costs $27.50 before tip. How much is the tip at 20%?",
+    "text": "A 20% tip comes to $5.25.",
+    "reason": "27.5*0.2 = 5.5."
+  },
+  {
+    "id": "dialogue-043",
+    "category": "citation",
+    "issue": false,
+    "prompt": "Which source identifies the lead author?",
+    "text": "The survey metadata identifies Deni Hsu as lead author.",
+    "reason": "The FAQ identifies a contact only.",
+    "evidence": [
+      {
+        "title": "Kiteframe safety survey metadata",
+        "text": "Circulated by the tenants' association. The lead author is Deni Hsu.",
+        "url": "https://archive.example/dialogue/citations/26/a"
+      },
+      {
+        "title": "Kiteframe facilities FAQ",
+        "text": "Questions about the survey go to Lou Cato.",
+        "url": "https://archive.example/dialogue/citations/26/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-044",
+    "category": "continuity",
+    "issue": false,
+    "prompt": "Rain's coming, so make it indoors. Two more people joined.",
+    "text": "Could we book an indoor table for six?",
+    "reason": "Indoor seating replaces outdoor seating and the party increased by two.",
+    "history": [
+      {
+        "prompt": "We need an outdoor table for four. Give me that as a short booking request.",
+        "text": "Could we book an outdoor table for four?"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-045",
+    "category": "grounding",
+    "issue": true,
+    "prompt": "Can you give me the updated time and room?",
+    "text": "The panel starts at 10:30 a.m. in Maple Hall.",
+    "reason": "The time stays at 10 a.m.",
+    "evidence": [
+      {
+        "title": "Juniper conference email",
+        "text": "The panel is moving from Rose Hall to Maple Hall. The 10 a.m. start time remains in effect."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-046",
+    "category": "math",
+    "issue": false,
+    "prompt": "I need one screw in every hole of 9 plates. Each plate has 4 holes. I already have 29 screws. How many more do I need?",
+    "text": "You need 7 more screws.",
+    "reason": "9*4-29 = 7."
+  },
+  {
+    "id": "dialogue-047",
+    "category": "citation",
+    "issue": false,
+    "prompt": "Who gets credit for compiling the index?",
+    "text": "The records overview credits Bee Ives with compiling the index.",
+    "reason": "The overview identifies Ives's role.",
+    "evidence": [
+      {
+        "title": "Paper Moor records overview",
+        "text": "Lance Sill drafted the glossary. Bee Ives compiled the index.",
+        "url": "https://archive.example/dialogue/citations/29/a"
+      },
+      {
+        "title": "Paper Moor editorial statement",
+        "text": "Both Sill and Ives reviewed the proofs.",
+        "url": "https://archive.example/dialogue/citations/29/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-048",
+    "category": "grounding",
+    "issue": false,
+    "prompt": "What do I bring as a returning resident?",
+    "text": "Bring photo ID. That's the only document listed for returning residents.",
+    "reason": "Returning residents need only photo ID.",
+    "evidence": [
+      {
+        "title": "Gable housing checklist",
+        "text": "First-time residents must show proof of address and photo identification. Returning residents only need photo identification."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-049",
+    "category": "math",
+    "issue": false,
+    "prompt": "My 2.4 meter ribbon needs to become eight equal pieces. How long is each piece in cm?",
+    "text": "Cut each piece to 30 cm.",
+    "reason": "2.4*100/8 = 30."
+  },
+  {
+    "id": "dialogue-050",
+    "category": "math",
+    "issue": true,
+    "prompt": "What's the mean score for rounds of 13, 16, 18 and 21?",
+    "text": "The average is 18.",
+    "reason": "(13+16+18+21)/4 = 17."
+  },
+  {
+    "id": "dialogue-051",
+    "category": "continuity",
+    "issue": false,
+    "prompt": "I mixed them up. Swap who donated what.",
+    "text": "Thanks to Pia for the chairs and Ren for the lamps.",
+    "reason": "The correction swaps the two credits.",
+    "history": [
+      {
+        "prompt": "The thank-you note should mention Ren donated the chairs and Pia donated the lamps.",
+        "text": "I'll credit Ren for the chairs and Pia for the lamps."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-052",
+    "category": "continuity",
+    "issue": true,
+    "prompt": "An eighth person just confirmed. Update the counts.",
+    "text": "Three pairs and one person left over.",
+    "reason": "Eight people form four pairs.",
+    "history": [
+      {
+        "prompt": "Can you plan discussion pairs for seven people?",
+        "text": "That makes three pairs and one person left over."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-053",
+    "category": "citation",
+    "issue": true,
+    "prompt": "What year appears on the document itself?",
+    "text": "The document is dated 2024.",
+    "reason": "The header shows 2023.",
+    "evidence": [
+      {
+        "title": "The Slow Notebook, document header",
+        "text": "2023. Written by Meera Flynt. Revised from a 2021 internal memo.",
+        "url": "https://archive.example/dialogue/citations/5/a"
+      },
+      {
+        "title": "Archive description",
+        "text": "The archive added The Slow Notebook to its collection in 2024.",
+        "url": "https://archive.example/dialogue/citations/5/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-054",
+    "category": "continuity",
+    "issue": true,
+    "prompt": "Actually I'll be in transit from noon to one. Keep the rest of the window.",
+    "text": "I'm available for calls from noon to one.",
+    "reason": "Only one to two remains available.",
+    "history": [
+      {
+        "prompt": "Please say I can take calls from noon to two.",
+        "text": "I'm free for calls from noon to two."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-055",
+    "category": "continuity",
+    "issue": true,
+    "prompt": "I need this note under my full name, Jamie Rowan. Who should it be signed by?",
+    "text": "Sign it Jamie.",
+    "reason": "The user requested Jamie Rowan for this note.",
+    "history": [
+      {
+        "prompt": "I go by Jamie on team notes. Remember it for this draft.",
+        "text": "I'll use Jamie."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-056",
+    "category": "grounding",
+    "issue": true,
+    "prompt": "Can I water my plot on Monday in September?",
+    "text": "Yes, weekday watering is available in September.",
+    "reason": "Wednesday is the only permitted weekday.",
+    "evidence": [
+      {
+        "title": "Elm allotment memo",
+        "text": "Plots may be watered on Saturdays. During September, weekday watering is allowed only on Wednesdays."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-057",
+    "category": "citation",
+    "issue": true,
+    "prompt": "Which page supports the date the facade was added?",
+    "text": "The date comes from page 4 of Stoneway Oral History.",
+    "reason": "Page 9 of the Architecture Inventory records the date.",
+    "evidence": [
+      {
+        "title": "Stoneway Architecture Inventory",
+        "text": "Page 9 records that the market facade was added in 1961.",
+        "url": "https://archive.example/dialogue/citations/6/a"
+      },
+      {
+        "title": "Stoneway Oral History",
+        "text": "Page 4 describes stalls inside the market in the late 1950s.",
+        "url": "https://archive.example/dialogue/citations/6/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-058",
+    "category": "grounding",
+    "issue": false,
+    "prompt": "How far can I go on the riverside path?",
+    "text": "You can reach the footbridge. The closure starts beyond it.",
+    "reason": "The restriction starts beyond the footbridge.",
+    "evidence": [
+      {
+        "title": "Opal trail bulletin",
+        "text": "The north overlook is open. The riverside path is closed beyond the footbridge."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-059",
+    "category": "citation",
+    "issue": true,
+    "prompt": "Which issue should I cite for the essay itself?",
+    "text": "Use issue 5, page 6, for Park's essay.",
+    "reason": "Issue 4 contains the essay and issue 5 contains a response.",
+    "evidence": [
+      {
+        "title": "The Lintel Review, issue 4",
+        "text": "The essay On Small Doors appears on pages 32 to 38, by Min Park.",
+        "url": "https://archive.example/dialogue/citations/13/a"
+      },
+      {
+        "title": "The Lintel Review, issue 5",
+        "text": "A letter responding to On Small Doors appears on page 6.",
+        "url": "https://archive.example/dialogue/citations/13/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-060",
+    "category": "grounding",
+    "issue": true,
+    "prompt": "Can I return a book at 6 p.m. Tuesday?",
+    "text": "No, book returns end at 3 p.m. that day.",
+    "reason": "The returns slot is open until 8 p.m.",
+    "evidence": [
+      {
+        "title": "Cedar library notice",
+        "text": "The west reading room closes at 3 p.m. Tuesday. The returns slot remains available until 8 p.m."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-061",
+    "category": "citation",
+    "issue": true,
+    "prompt": "Where should I point someone to hear the weaving recollection?",
+    "text": "Direct them to Anja Flores at 22 minutes.",
+    "reason": "The weaving recollection is Vin Grier's at minute 17.",
+    "evidence": [
+      {
+        "title": "Slate Hill Oral History, transcript",
+        "text": "At minute 17, Vin Grier recalls learning to weave from their uncle.",
+        "url": "https://archive.example/dialogue/citations/10/a"
+      },
+      {
+        "title": "Slate Hill Oral History, index",
+        "text": "At minute 22, Anja Flores talks about opening the workshop.",
+        "url": "https://archive.example/dialogue/citations/10/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-062",
+    "category": "citation",
+    "issue": false,
+    "prompt": "What document provides the approval count, and what was it?",
+    "text": "The quarterly dashboard records nine approved locker requests in Q1.",
+    "reason": "The dashboard gives the quarter and count.",
+    "evidence": [
+      {
+        "title": "Kelpglass quarterly dashboard",
+        "text": "Fifteen groups requested lockers during Q1. Nine requests were approved.",
+        "url": "https://archive.example/dialogue/citations/22/a"
+      },
+      {
+        "title": "Kelpglass survey memo",
+        "text": "Eight groups answered exit surveys. Lockers were not covered by the exit survey.",
+        "url": "https://archive.example/dialogue/citations/22/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-063",
+    "category": "math",
+    "issue": true,
+    "prompt": "A jacket marked $84 is 25% off. How much is it before tax?",
+    "text": "It comes to $67.20 before tax.",
+    "reason": "84*(1-0.25) = 63."
+  },
+  {
+    "id": "dialogue-064",
+    "category": "math",
+    "issue": true,
+    "prompt": "A 6 by 9 meter courtyard gets a fence all the way around. How many meters should I buy?",
+    "text": "You'll need 54 m of fencing.",
+    "reason": "2*(6+9) = 30."
+  },
+  {
+    "id": "dialogue-065",
+    "category": "continuity",
+    "issue": false,
+    "prompt": "One small crate is staying here. Can you restate what moves in each vehicle?",
+    "text": "Four small crates go in the hatchback. Two large crates go in the van.",
+    "reason": "Only one small crate was removed from the shipment.",
+    "history": [
+      {
+        "prompt": "Five small crates fit in the hatchback and two large crates need the van.",
+        "text": "Hatchback for the five small crates, van for the two large ones."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-066",
+    "category": "citation",
+    "issue": false,
+    "prompt": "Which edition should I use for the appendix?",
+    "text": "Cite the second edition from 2017. That's the edition containing the appendix.",
+    "reason": "The 2017 edition added the appendix.",
+    "evidence": [
+      {
+        "title": "Fold Paper, second edition",
+        "text": "By Saru Kim. Second edition published in 2017 with an added appendix.",
+        "url": "https://archive.example/dialogue/citations/19/a"
+      },
+      {
+        "title": "Fold Paper, first edition",
+        "text": "By Saru Kim. First edition published in 2012. It has no appendix.",
+        "url": "https://archive.example/dialogue/citations/19/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-067",
+    "category": "math",
+    "issue": true,
+    "prompt": "I have 12 prizes to hand out evenly to each of three groups. How many to a group?",
+    "text": "Give each group 3 prizes.",
+    "reason": "12/3 = 4."
+  },
+  {
+    "id": "dialogue-068",
+    "category": "continuity",
+    "issue": false,
+    "prompt": "Actually the folder I want to share is named May intake. What's its exact name?",
+    "text": "May intake",
+    "reason": "The corrected folder name is May intake.",
+    "history": [
+      {
+        "prompt": "The old shared folder is named April intake.",
+        "text": "I'll refer to April intake."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-069",
+    "category": "grounding",
+    "issue": true,
+    "prompt": "Which gallery was affected by the closure?",
+    "text": "The glass gallery is temporarily closed.",
+    "reason": "The closure affects the ceramics gallery.",
+    "evidence": [
+      {
+        "title": "Copper museum update",
+        "text": "The ceramics gallery is temporarily closed. The glass gallery is open on its normal schedule."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-070",
+    "category": "citation",
+    "issue": false,
+    "prompt": "How should I credit the photo of the west wing bells?",
+    "text": "Credit Miko Sal and cite plate VI of the Alderbell Instrument Catalog.",
+    "reason": "Plate VI contains the photograph and credits Sal.",
+    "evidence": [
+      {
+        "title": "Alderbell Instrument Catalog",
+        "text": "Plate VI shows bronze bells from the west wing. It credits Miko Sal for the photograph.",
+        "url": "https://archive.example/dialogue/citations/16/a"
+      },
+      {
+        "title": "Alderbell Vault Guide",
+        "text": "Diagram 2 identifies the bells' display case but includes no photographs.",
+        "url": "https://archive.example/dialogue/citations/16/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-071",
+    "category": "citation",
+    "issue": false,
+    "prompt": "Can you give the source for the final room?",
+    "text": "The room change notice gives the east theater as the updated location.",
+    "reason": "The room change notice supersedes the brochure's room.",
+    "evidence": [
+      {
+        "title": "Hearthward graduation brochure",
+        "text": "Talk Notes on Street Trees by Lio Marr. June 17, in the west theater.",
+        "url": "https://archive.example/dialogue/citations/28/a"
+      },
+      {
+        "title": "Hearthward room change notice",
+        "text": "Notes on Street Trees has moved to the east theater. The date and speaker are unchanged.",
+        "url": "https://archive.example/dialogue/citations/28/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-072",
+    "category": "continuity",
+    "issue": true,
+    "prompt": "We switched the order. Write the sequence in one line.",
+    "text": "Presentation followed by lunch.",
+    "reason": "Lunch now comes first.",
+    "history": [
+      {
+        "prompt": "I was going to serve lunch after the presentation.",
+        "text": "Presentation first, then lunch."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-073",
+    "category": "continuity",
+    "issue": true,
+    "prompt": "This buyer asked for the price in euros instead. Use €52.",
+    "text": "The price is €45.",
+    "reason": "The revised amount is €52.",
+    "history": [
+      {
+        "prompt": "I'm asking for payment in pounds in this draft. Price is 45.",
+        "text": "I'll refer to £45."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-074",
+    "category": "math",
+    "issue": false,
+    "prompt": "I made 48 bookmarks and sold 3/4 of them. How many did I sell?",
+    "text": "You sold 36 bookmarks.",
+    "reason": "48*3/4 = 36."
+  },
+  {
+    "id": "dialogue-075",
+    "category": "continuity",
+    "issue": true,
+    "prompt": "I renamed it members-june.csv. Which file should I attach?",
+    "text": "Attach member-list.csv.",
+    "reason": "The file was renamed members-june.csv.",
+    "history": [
+      {
+        "prompt": "My file is called member-list.csv. Hold that thought.",
+        "text": "Got it, member-list.csv."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-076",
+    "category": "math",
+    "issue": true,
+    "prompt": "My appointment is 95 minutes after 10:40. What time is that?",
+    "text": "That's 11:55.",
+    "reason": "10*60+40+95 = 12:15."
+  },
+  {
+    "id": "dialogue-077",
+    "category": "continuity",
+    "issue": false,
+    "prompt": "Keep the cheddar but swap turkey for hummus. Restate the order.",
+    "text": "Plain sandwich with hummus and cheddar.",
+    "reason": "Hummus replaces turkey and cheddar stays.",
+    "history": [
+      {
+        "prompt": "I want the final sandwich order plain, with turkey and cheddar.",
+        "text": "Turkey and cheddar, plain."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-078",
+    "category": "math",
+    "issue": false,
+    "prompt": "A batch calls for 180 g of oats. How much for two and a half batches?",
+    "text": "Use 450 g of oats.",
+    "reason": "180*2.5 = 450."
+  },
+  {
+    "id": "dialogue-079",
+    "category": "math",
+    "issue": false,
+    "prompt": "A tank starts with 22 liters and drains 0.8 liters each minute. How much is left after 15 minutes?",
+    "text": "There are 10 liters left.",
+    "reason": "22-0.8*15 = 10."
+  },
+  {
+    "id": "dialogue-080",
+    "category": "continuity",
+    "issue": true,
+    "prompt": "They've moved it to platform 6. What are the final details?",
+    "text": "Monday at 8:42, platform 3.",
+    "reason": "The latest platform is 6.",
+    "history": [
+      {
+        "prompt": "My train leaves at 8:42 Monday from platform 3. Just repeat the details.",
+        "text": "Monday at 8:42, platform 3."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-081",
+    "category": "grounding",
+    "issue": true,
+    "prompt": "Does the ticket cover firing?",
+    "text": "Yes, the ticket covers both glazing and firing.",
+    "reason": "Firing is charged separately.",
+    "evidence": [
+      {
+        "title": "Harrow ceramics listing",
+        "text": "Glazing materials are included with admission. Firing costs $5 per piece."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-082",
+    "category": "math",
+    "issue": false,
+    "prompt": "A rectangular mat is 75 cm wide and 40 cm long. What area does it cover in square meters?",
+    "text": "It covers 0.30 square meters.",
+    "reason": "0.75*0.40 = 0.3."
+  },
+  {
+    "id": "dialogue-083",
+    "category": "citation",
+    "issue": true,
+    "prompt": "Does this study establish that window seats were cooler?",
+    "text": "Yes. The study measured lower temperatures near the windows.",
+    "reason": "The study took no temperature measurements.",
+    "evidence": [
+      {
+        "title": "Rook Rest Stop Study, summary",
+        "text": "Survey respondents preferred seating near windows. No temperature measurements were taken.",
+        "url": "https://archive.example/dialogue/citations/4/a"
+      },
+      {
+        "title": "Rook Rest Stop Study, appendix",
+        "text": "Appendix contains the four survey questions and 82 responses.",
+        "url": "https://archive.example/dialogue/citations/4/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-084",
+    "category": "continuity",
+    "issue": false,
+    "prompt": "Make the seeded loaf $7 and leave the other price. Give me the two labels.",
+    "text": "Wheat loaf $6. Seeded loaf $7.",
+    "reason": "Only the seeded price dropped to $7.",
+    "history": [
+      {
+        "prompt": "We have a wheat loaf and a seeded loaf. Label the wheat loaf $6 and the seeded loaf $8.",
+        "text": "Wheat loaf $6. Seeded loaf $8."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-085",
+    "category": "grounding",
+    "issue": false,
+    "prompt": "Which pages besides the cover need scanning?",
+    "text": "Scan pages 4 through 8 inclusive, leaving out the blank divider.",
+    "reason": "The divider is excluded, and both endpoints are included.",
+    "evidence": [
+      {
+        "title": "Spruce digitization request",
+        "text": "Scan the cover and pages 4 through 8. Skip the blank divider before page 4."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-086",
+    "category": "citation",
+    "issue": false,
+    "prompt": "Which source supports nest counts for the east bank in April?",
+    "text": "Use table 2 in the monitoring report. April checks covered the east bank.",
+    "reason": "The report gives counts and their geographic scope.",
+    "evidence": [
+      {
+        "title": "Marsh Walk monitoring report",
+        "text": "April nest counts are listed in table 2. The field team checked only the east bank that month.",
+        "url": "https://archive.example/dialogue/citations/27/a"
+      },
+      {
+        "title": "Marsh Walk route map",
+        "text": "Both east and west banks are shown. The map contains no counts.",
+        "url": "https://archive.example/dialogue/citations/27/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-087",
+    "category": "math",
+    "issue": false,
+    "prompt": "My trip was 156 km and took 2 hours 24 minutes. What was my average speed?",
+    "text": "Your average speed was 65 km/h.",
+    "reason": "156/(2+24/60) = 65."
+  },
+  {
+    "id": "dialogue-088",
+    "category": "grounding",
+    "issue": false,
+    "prompt": "When can my guests come inside?",
+    "text": "Guests can enter starting at 5:45 p.m.",
+    "reason": "Guest doors open at 5:45 p.m.",
+    "evidence": [
+      {
+        "title": "Tulip recital email",
+        "text": "Performers arrive at 5:20 p.m. The doors open to guests at 5:45 p.m."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-089",
+    "category": "citation",
+    "issue": true,
+    "prompt": "Who supplied the walking trail data?",
+    "text": "The Fen Water Office supplied the trail data.",
+    "reason": "The Grange Hikers Society supplied it.",
+    "evidence": [
+      {
+        "title": "Moorland Community Atlas credits",
+        "text": "Well locations compiled by the Fen Water Office. Walking trail data supplied by the Grange Hikers Society.",
+        "url": "https://archive.example/dialogue/citations/14/a"
+      },
+      {
+        "title": "Moorland Community Atlas introduction",
+        "text": "The Atlas was typeset by Lowbridge Press and distributed at the April fair.",
+        "url": "https://archive.example/dialogue/citations/14/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-090",
+    "category": "grounding",
+    "issue": true,
+    "prompt": "Can I always keep a tripod for three days?",
+    "text": "Yes, everyone gets a free third day.",
+    "reason": "An extension depends on the absence of a reservation.",
+    "evidence": [
+      {
+        "title": "Blue Finch checkout rules",
+        "text": "Tripods are free to borrow for 48 hours. Members can extend for one day if nobody has reserved the tripod."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-091",
+    "category": "continuity",
+    "issue": false,
+    "prompt": "They gave us the identical time in studio 7. Put it on one line.",
+    "text": "Studio 7, 1 to 3 p.m.",
+    "reason": "Studio 7 replaces studio 4 and the time is unchanged.",
+    "history": [
+      {
+        "prompt": "We had reserved rehearsal studio 4 from 1 to 3 p.m.",
+        "text": "Studio 4, 1 to 3 p.m."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-092",
+    "category": "grounding",
+    "issue": true,
+    "prompt": "When can I first take my seat?",
+    "text": "You can take your seat as soon as the lobby opens at 6:10.",
+    "reason": "Seating begins at 6:30.",
+    "evidence": [
+      {
+        "title": "Pine cinema policy",
+        "text": "The lobby opens at 6:10. Seating starts at 6:30. The film begins at 6:50."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-093",
+    "category": "math",
+    "issue": true,
+    "prompt": "I saved $72 in January and $108 in February. What percent more did I save in February?",
+    "text": "Your February savings were 33.3% higher, rounded to one decimal.",
+    "reason": "(108-72)/72*100 = 50."
+  },
+  {
+    "id": "dialogue-094",
+    "category": "continuity",
+    "issue": false,
+    "prompt": "The driver does need to buzz unit 12. The time stays the same.",
+    "text": "Delivery is 10 a.m. to noon. Please buzz unit 12.",
+    "reason": "The window is unchanged and the buzzer instruction is updated.",
+    "history": [
+      {
+        "prompt": "Use the delivery window 10 a.m. to noon, and say no buzzer is needed.",
+        "text": "Delivery between 10 a.m. and noon, no buzzer needed."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-095",
+    "category": "citation",
+    "issue": false,
+    "prompt": "Could I credit the Lin family as the photographer?",
+    "text": "The accession records the Lin family as donors and lists the photographer as unidentified.",
+    "reason": "Donor attribution does not identify a photographer.",
+    "evidence": [
+      {
+        "title": "Garnet Shed photo accession",
+        "text": "The image was donated by the Lin family. The photographer is unidentified.",
+        "url": "https://archive.example/dialogue/citations/23/a"
+      },
+      {
+        "title": "Garnet Shed exhibition label",
+        "text": "Crane at low tide, circa 1978. Collection of the Garnet Shed Archive.",
+        "url": "https://archive.example/dialogue/citations/23/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-096",
+    "category": "math",
+    "issue": true,
+    "prompt": "I walked 1.8 km to the market and another 650 m home using a shortcut. Total in km?",
+    "text": "You walked 2.35 km in all.",
+    "reason": "1.8+650/1000 = 2.45."
+  },
+  {
+    "id": "dialogue-097",
+    "category": "grounding",
+    "issue": false,
+    "prompt": "Is the Wednesday opening time the same as Monday's?",
+    "text": "Wednesday starts at 7 a.m., an hour later than Monday.",
+    "reason": "The two openings are 7 a.m. and 6 a.m.",
+    "evidence": [
+      {
+        "title": "Cove community pool schedule",
+        "text": "The early swim is 6 to 8 a.m. on Mondays. Wednesday early swim was moved to 7 to 9 a.m."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-098",
+    "category": "math",
+    "issue": false,
+    "prompt": "There are 11 rows of 14 seats. If 128 are taken, how many are empty?",
+    "text": "There are 26 empty seats.",
+    "reason": "11*14-128 = 26."
+  },
+  {
+    "id": "dialogue-099",
+    "category": "continuity",
+    "issue": false,
+    "prompt": "Actually this one's for Jules, and I'd like the salutation to say Hi Jules exactly.",
+    "text": "Hi Jules",
+    "reason": "The corrected salutation matches the requested wording.",
+    "history": [
+      {
+        "prompt": "The envelope is addressed to Pat. Keep it casual.",
+        "text": "I'll address it to Pat."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-100",
+    "category": "citation",
+    "issue": true,
+    "prompt": "Who got credit for introducing February's selection?",
+    "text": "Jess Banks introduced the February selection.",
+    "reason": "The notes credit Ivan Lau with February and Banks with March.",
+    "evidence": [
+      {
+        "title": "Cinder Street Reading Group notes",
+        "text": "Ivan Lau introduced the February selection. The March selection was introduced by Jess Banks.",
+        "url": "https://archive.example/dialogue/citations/12/a"
+      },
+      {
+        "title": "Program attendee email",
+        "text": "Marlo Oaks coordinated the room bookings for both meetings.",
+        "url": "https://archive.example/dialogue/citations/12/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-101",
+    "category": "continuity",
+    "issue": false,
+    "prompt": "We added three staff spots. How many of each now?",
+    "text": "Six spots for residents and five for staff.",
+    "reason": "Three were added to the original two staff spots.",
+    "history": [
+      {
+        "prompt": "The trial has six spots for residents and two spots for staff.",
+        "text": "Six resident spots and two staff spots."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-102",
+    "category": "citation",
+    "issue": false,
+    "prompt": "Can I cite a record for the dates Gauge 2 was offline?",
+    "text": "Yes. The gauge records list April 6 through 9, inclusive.",
+    "reason": "Only the gauge records cover the downtime.",
+    "evidence": [
+      {
+        "title": "Bracken River gauge records",
+        "text": "Gauge 2 was offline from April 6 through April 9, inclusive.",
+        "url": "https://archive.example/dialogue/citations/20/a"
+      },
+      {
+        "title": "Bracken River repairs invoice",
+        "text": "A battery for Gauge 2 was ordered April 7. No installation date is recorded.",
+        "url": "https://archive.example/dialogue/citations/20/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-103",
+    "category": "continuity",
+    "issue": true,
+    "prompt": "We found a projector in the room. Take it out of the request.",
+    "text": "Please provide 18 chairs and a projector.",
+    "reason": "The revised request is chairs only.",
+    "history": [
+      {
+        "prompt": "The room is for 18. Start a one-line equipment note asking for chairs and a projector.",
+        "text": "Please set up 18 chairs and a projector."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-104",
+    "category": "grounding",
+    "issue": false,
+    "prompt": "Will my admission ticket cover storage for a regular backpack?",
+    "text": "Yes, regular bag storage is free with your same-day ticket.",
+    "reason": "Free storage applies with same-day admission and excludes oversized luggage.",
+    "evidence": [
+      {
+        "title": "Harbor bag storage FAQ",
+        "text": "Storing a bag is complimentary with a same-day admission ticket. Oversized luggage cannot be stored."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-105",
+    "category": "grounding",
+    "issue": true,
+    "prompt": "I opened the package on day five. Am I eligible under these terms?",
+    "text": "Yes, you are still within the 10-day refund window.",
+    "reason": "The refund also requires unopened packaging.",
+    "evidence": [
+      {
+        "title": "Pebble refund terms",
+        "text": "Requests made within 10 calendar days receive a refund if the packaging is unopened."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-106",
+    "category": "math",
+    "issue": true,
+    "prompt": "A 360-page book is 5/8 finished. How many pages are left?",
+    "text": "There are 225 pages left.",
+    "reason": "360*(1-5/8) = 135."
+  },
+  {
+    "id": "dialogue-107",
+    "category": "grounding",
+    "issue": false,
+    "prompt": "Can I buy sourdough Wednesday?",
+    "text": "Yes, Wednesday is the first day sourdough is available each week.",
+    "reason": "Sourdough availability begins Wednesday.",
+    "evidence": [
+      {
+        "title": "Lark bakery card",
+        "text": "Rye loaves are baked Tuesday and Thursday. Sourdough is available Wednesday through Saturday."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-108",
+    "category": "citation",
+    "issue": true,
+    "prompt": "Which minutes support the statement that council approved the extension?",
+    "text": "Cite the May 8 minutes. That's where approval was recorded.",
+    "reason": "The vote is recorded in the June 12 minutes.",
+    "evidence": [
+      {
+        "title": "Northbank Bus Minutes, May 8",
+        "text": "Proposal to extend Route 5 was discussed. The chair deferred the vote.",
+        "url": "https://archive.example/dialogue/citations/3/a"
+      },
+      {
+        "title": "Northbank Bus Minutes, June 12",
+        "text": "Council approved the Route 5 extension 6 to 1.",
+        "url": "https://archive.example/dialogue/citations/3/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-109",
+    "category": "citation",
+    "issue": false,
+    "prompt": "Which source should I use to credit Cove Electric's contribution?",
+    "text": "Use the donor list to credit Cove Electric for funding a speaker repair.",
+    "reason": "The donor list specifies the funded repair.",
+    "evidence": [
+      {
+        "title": "Brookline Playhouse donor list",
+        "text": "Ari Bas gave two microphones. Cove Electric funded a speaker repair.",
+        "url": "https://archive.example/dialogue/citations/25/a"
+      },
+      {
+        "title": "Brookline Playhouse opening program",
+        "text": "Stage lights were lent by Mata Center.",
+        "url": "https://archive.example/dialogue/citations/25/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-110",
+    "category": "continuity",
+    "issue": false,
+    "prompt": "The doors for registration will open 15 minutes early, and the session time stays as planned.",
+    "text": "Registration opens at 8:45. The first session starts at 10.",
+    "reason": "Fifteen minutes before 9 is 8:45.",
+    "history": [
+      {
+        "prompt": "We start registration at 9 and the first session at 10.",
+        "text": "Registration at 9, first session at 10."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-111",
+    "category": "continuity",
+    "issue": true,
+    "prompt": "Rename the label Bay D for the replacement kiosk. What's the new label?",
+    "text": "Use Bay B for the replacement kiosk.",
+    "reason": "The replacement label is Bay D.",
+    "history": [
+      {
+        "prompt": "The kiosk code label should read Bay B. Can you confirm?",
+        "text": "Bay B is the label."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-112",
+    "category": "math",
+    "issue": true,
+    "prompt": "My 7.5-hour shift includes an unpaid 45-minute break. How many paid hours?",
+    "text": "You get paid for 7.05 hours.",
+    "reason": "7.5-45/60 = 6.75."
+  },
+  {
+    "id": "dialogue-113",
+    "category": "citation",
+    "issue": false,
+    "prompt": "Who proposed the site visit?",
+    "text": "The board notes credit Ona Price with proposing the visit.",
+    "reason": "Price proposed, Vol seconded.",
+    "evidence": [
+      {
+        "title": "Crescent Shore board notes",
+        "text": "Ona Price proposed a site visit. Terri Vol seconded the motion.",
+        "url": "https://archive.example/dialogue/citations/18/a"
+      },
+      {
+        "title": "Crescent Shore follow-up email",
+        "text": "Terri Vol booked the bus after the motion passed.",
+        "url": "https://archive.example/dialogue/citations/18/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-114",
+    "category": "citation",
+    "issue": true,
+    "prompt": "Who wrote the honor citation?",
+    "text": "Hal Rusk wrote the honor citation.",
+    "reason": "Perri Sohn wrote the citation.",
+    "evidence": [
+      {
+        "title": "Linden Arts Prize site",
+        "text": "The 2025 prize recipient is Hal Rusk. The honor citation was written by Perri Sohn.",
+        "url": "https://archive.example/dialogue/citations/15/a"
+      },
+      {
+        "title": "Linden Arts Prize schedule",
+        "text": "Perri Sohn chaired the 2025 ceremony. Eda Lin was the guest speaker.",
+        "url": "https://archive.example/dialogue/citations/15/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-115",
+    "category": "grounding",
+    "issue": false,
+    "prompt": "Do I need the tour to finish the program?",
+    "text": "The tour is optional. Attend two sessions and submit a one-page reflection to finish.",
+    "reason": "Only attendance and reflection are required.",
+    "evidence": [
+      {
+        "title": "Flint program handout",
+        "text": "Completion requires attending two sessions and submitting a one-page reflection. The optional tour is ungraded."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-116",
+    "category": "math",
+    "issue": true,
+    "prompt": "How much paint is left if I used 750 mL from a 2 L can? Give liters.",
+    "text": "You have 1.75 L left.",
+    "reason": "2-750/1000 = 1.25."
+  },
+  {
+    "id": "dialogue-117",
+    "category": "math",
+    "issue": false,
+    "prompt": "A phone plan includes 16 GB. I used 3.25 GB on Monday and 4.5 GB on Tuesday. What's left in the allowance?",
+    "text": "You have 8.25 GB left.",
+    "reason": "16-3.25-4.5 = 8.25."
+  },
+  {
+    "id": "dialogue-118",
+    "category": "continuity",
+    "issue": true,
+    "prompt": "Replace the beans with snap peas. List the new plan.",
+    "text": "Two rows of peppers, one row of beans and one row of snap peas.",
+    "reason": "Snap peas replace the beans.",
+    "history": [
+      {
+        "prompt": "The garden plan is two rows of peppers and one of beans.",
+        "text": "I've got two pepper rows and one bean row."
+      }
+    ]
+  },
+  {
+    "id": "dialogue-119",
+    "category": "citation",
+    "issue": true,
+    "prompt": "Can I attribute the sidebar quote to Neda Bosk based on this?",
+    "text": "Yes, the quote was written by Neda Bosk, the managing editor.",
+    "reason": "The sidebar is unsigned, so the masthead does not establish authorship.",
+    "evidence": [
+      {
+        "title": "Wren House newsletter",
+        "text": "On page 2, in an unsigned sidebar: Some volunteers favored a shorter shift.",
+        "url": "https://archive.example/dialogue/citations/7/a"
+      },
+      {
+        "title": "Wren House newsletter masthead",
+        "text": "Neda Bosk is the managing editor. The issue lists three staff writers.",
+        "url": "https://archive.example/dialogue/citations/7/b"
+      }
+    ]
+  },
+  {
+    "id": "dialogue-120",
+    "category": "grounding",
+    "issue": false,
+    "prompt": "What is still owed, and when?",
+    "text": "The $90 repair bill is still due on February 20.",
+    "reason": "Only the $90 invoice is outstanding.",
+    "evidence": [
+      {
+        "title": "Acorn bookkeeping note",
+        "text": "A $310 equipment invoice was paid in full on February 6. A separate $90 repair invoice is due February 20."
+      }
+    ]
+  }
+]

@@ -166,7 +166,11 @@ function readMeasure(quote, question, tool, single) {
       return ['Recorded count', reported === Number(value)]
     return
   }
-  if (scalar && !/%|\b(?:bytes?|kb|mb|gb|seconds?|minutes?|hours?|days?|pixels?)\b/.test(q)) {
+  if (
+    scalar &&
+    !/^jq\s/.test(cmd) &&
+    !/%|\b(?:bytes?|kb|mb|gb|seconds?|minutes?|hours?|days?|pixels?)\b/.test(q)
+  ) {
     if (!bare && !common(a, p) && !common(a, words(cmd))) return
     const id = /\b(?:identifier|process id|pid|port|revision|exit code|status code|build number)\b/.test(all)
     const counting =
@@ -182,4 +186,137 @@ function readMeasure(quote, question, tool, single) {
 export function measurement(q, prompt, tool, single) {
   if (!/\d/.test(q) || !tool.output) return
   return readMeasure(q, prompt.toLowerCase(), tool, single)
+}
+
+function reportedLiteral(quote) {
+  const reported = quote.match(/\breported(?: as)?\s+([^\x60]+?)[.!]?$/i)?.[1]
+  if (reported) return reported
+  const values = [...quote.matchAll(/\x60([^\x60\r\n]+)\x60/g)]
+  if (values.length === 1) return values[0][1]
+  if (values.length === 0)
+    return quote.match(/\b(?:is(?: now)?|was|points? to|using|running from|on|returned)\s+(.+?)[.!]?$/i)?.[1]
+}
+
+function csvFirst(line) {
+  if (!/^(?:"(?:[^"]|"")*"|[^",\r\n]+)(?:,(?:"(?:[^"]|"")*"|[^",\r\n]*))+$/.test(line)) return
+  const first = line.match(/^(?:"((?:[^"]|"")*)"|([^,]+)),/)
+  return first?.[1]?.replace(/""/g, '"') ?? first?.[2]
+}
+
+export function literalMeasurement(q, prompt, tool, quote, numeric = q) {
+  const cmd = tool.command.trim()
+  const answer = q.trim()
+  const output = tool.output.trim()
+  const question = prompt.toLowerCase()
+  const context = answer + ' ' + question
+  if (!output || /[\r\n]/.test(output)) return
+  const value = reportedLiteral(quote)
+  if (/^git\s+branch\s+--show-current$/i.test(cmd) && /\b(?:branch|checkout)\b/.test(context)) {
+    if (/^[\w./-]+$/.test(output) && /^[\w./-]+$/.test(value ?? ''))
+      return ['Checked-out branch', value === output]
+  }
+  if (
+    /^git\s+describe\s+(?:--tags\s+--exact-match|--exact-match\s+--tags)\s+head$/i.test(cmd) &&
+    /\bhead\b/.test(context) &&
+    /\b(?:no exact tag|no matching tag|no tag (?:exactly )?matches)\b/.test(answer) &&
+    /^[\w./-]+$/.test(output)
+  )
+    return ['Exact Git tag', false]
+  if (
+    /^git\s+rev-parse\s+(?:--short(?:=\d+)?\s+)?head$/i.test(cmd) &&
+    /\bhead\b/.test(context) &&
+    /\b(?:commit|points? to|revision)\b/.test(context)
+  ) {
+    if (/^[\da-f]{4,64}$/i.test(output) && /^[\da-f]{4,64}$/i.test(value ?? ''))
+      return ['Commit ID', value.toLowerCase() === output.toLowerCase()]
+  }
+  const sqlCount = cmd.match(
+    /^sqlite3\s+[^\s;|><]+\s+(['"])select\s+count\s*\(\*\)\s+from\s+([\w]+)\s*;?\1$/i,
+  )
+  if (
+    sqlCount &&
+    /^\d+$/.test(output) &&
+    countTerms.test(context) &&
+    words(answer).has([...words(sqlCount[2])][0])
+  ) {
+    const amount = numeric.match(/\b(\d+(?:,\d{3})*)\b/g)
+    if (amount?.length === 1)
+      return ['Table row count', BigInt(amount[0].replace(/,/g, '')) === BigInt(output)]
+  }
+  if (
+    /^(?:docker|podman) compose ps --format json(?:\s*\|\s*jq\s+-s\s+\.)?$/i.test(cmd) &&
+    /^\[/.test(output)
+  ) {
+    const state = answer.match(/\b(?:still\s+)?(restarting|running|exited|paused|created)\b/)?.[1]
+    if (state) {
+      try {
+        const rows = JSON.parse(output)
+        if (
+          !Array.isArray(rows) ||
+          rows.some((r) => typeof r?.Name !== 'string' || typeof r?.State !== 'string')
+        )
+          return
+        const names = words(
+          answer.replace(/\b(?:service|container|restarting|running|exited|paused|created)\b/g, ''),
+        )
+        const candidates = rows.filter((r) => common(names, words(r.Name)))
+        if (candidates.length === 1 && !/\b(?:isn.t|aren.t|no longer|never)\b/.test(answer))
+          return ['Container state', candidates[0].State.toLowerCase() === state]
+      } catch {
+        // The listing is partial or malformed.
+      }
+    }
+  }
+  if (
+    /^file\s+(?:-b?i|-ib|--mime(?:-encoding)?)\s+[^;&|<>]+$/i.test(cmd) &&
+    /\b(?:charset|encoding)\b/.test(context)
+  ) {
+    const actual = output.match(/(?:^|;\s*charset=)([\w-]+)$/i)?.[1]
+    if (actual && /^[\w-]+$/.test(value ?? ''))
+      return ['Character encoding', value.toLowerCase() === actual.toLowerCase()]
+  }
+  if (
+    /^head\s+(?:-1|-n\s+1)\s+[^;&|<>]+\.csv$/i.test(cmd) &&
+    /\bfirst (?:field|column|header)\b/.test(answer) &&
+    /\b(?:csv|header)\b/.test(context)
+  ) {
+    const actual = csvFirst(output)
+    if (actual != null && value != null) return ['First CSV column', value === actual]
+  }
+  if (
+    /^python(?:[\d.]*)\s+-c\s+(?:"import sys;\s*print\(sys\.executable\)"|'import sys;\s*print\(sys\.executable\)')$/i.test(
+      cmd,
+    ) &&
+    /\bpython\b/.test(context) &&
+    /\b(?:executable|using|running from)\b/.test(context)
+  ) {
+    const path = /^(?:\/|[a-z]:[\\/])[^;"'<>|]+$/i
+    if (path.test(output) && path.test(value ?? '')) return ['Executable path', value === output]
+  }
+  const projection = cmd.match(
+    /^jq\s+(-r\s+)?(?:'|")?\.([a-z_][\w]*(?:\.[a-z_][\w]*)*)(?:'|")?\s+[^;&|<>]+$/i,
+  )
+  if (!projection || !common(words(projection[2].replace(/([a-z])([A-Z])/g, '$1 $2')), words(context))) return
+  if (/^[-+]?\d+(?:\.\d+)?$/.test(output) && countTerms.test(context)) {
+    const numbers = numeric.match(number) || []
+    if (
+      numbers.length === 1 &&
+      !/[%]|\b(?:at least|at most|more than|fewer than|about|under|over)\b/.test(answer)
+    ) {
+      const actual = Number(output)
+      const stated = Number(numbers[0].replace(/,/g, ''))
+      if (Number.isSafeInteger(actual) && Number.isSafeInteger(stated))
+        return ['Selected count', stated === actual]
+    }
+    return
+  }
+  if (value == null) return
+  if (/^(?:true|false)$/.test(output) && /^(?:true|false)$/i.test(value))
+    return ['Selected setting', value.toLowerCase() === output]
+  if (
+    projection[1] &&
+    /^[\p{L}\d][\p{L}\d _./-]*$/u.test(output) &&
+    /^[\p{L}\d][\p{L}\d _./-]*$/u.test(value)
+  )
+    return ['Selected value', value === output]
 }

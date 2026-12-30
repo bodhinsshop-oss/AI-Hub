@@ -1,14 +1,22 @@
-# AI Hub 0.5.0 for Windows
+# AI Hub 0.5.1 for Windows
 
 Open **AI Hub**, then press **Ctrl + .** to see the Workspace tools. Type a tool name and press Enter to open the first match. Expand the panel when you want more room.
 
 ## Start here
 
-1. Close AI Hub, then run **AI-Hub-Setup.exe** on Windows x64. The installer is unsigned. This release uses your existing AI Hub beta profile. Any chats in the separate Workspace preview stay there. If you want a backup before upgrading, copy `%APPDATA%\AI Hub` to a private folder while the app is closed.
+1. Close AI Hub, then run **AI-Hub-Setup.exe** on Windows x64. The installer is unsigned. Upgrading keeps your existing AI Hub profile. Any chats in the separate Workspace preview stay there. If you want a backup before upgrading, copy `%APPDATA%\AI Hub` to a private folder while the app is closed.
 2. Open **Connections** in the lower left to choose models. Ollama and LM Studio can provide local models. ChatGPT and Claude subscription connections require their respective signed-in clients. Cloud APIs use your own keys and can incur charges.
 3. For a first test, paste a screenshot into a draft. Click the attachment to inspect the image, run English OCR or edit the extracted text. Pick **Send text only** to try a text model. Press **Ctrl + .** and open **Canvas** to continue editing a reply.
 
 **Connections** chooses who answers. **Workspace → Connectors** chooses which apps and tools you can bring into a conversation.
+
+## Phantom
+
+Click the ghost and risk bar beside a streaming answer or below a finished one. A gray bar means the answer is unchecked or the check is still running. Open the details to see the passages and records Phantom compared. The score is a review signal, not the probability of a mistake.
+
+At 75 or higher, the default settings show one warning for that reply. Select **Show issues** to find the flagged passage. **Recheck** compares more information locally. **Verify** lets you edit and preview a web request before you approve it. Use **Settings → Phantom** to adjust alerts and highlights.
+
+In a test of 540 fresh replies, AI Hub caught 79 of 247 replies with errors and warned on 25 of 293 controls. Check important claims yourself, even when the score is low. The browser extension and command-line tools have fewer checks than the Windows app.
 
 ## Chat and history
 
