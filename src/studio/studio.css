@@ -1,0 +1,430 @@
+.studio {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  background: var(--panel);
+  color: var(--ink);
+  container-type: inline-size;
+}
+
+.studioTool,
+.studioCanvas,
+.studioAnalysis {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  flex: 1;
+}
+
+.studioTool[hidden] {
+  display: none;
+}
+
+.studioToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  min-width: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.studioTabs {
+  padding: 9px 10px;
+  background: var(--panel2);
+}
+
+.studioToolbar button,
+.studioToolbar select,
+.studioToolbar input,
+.studioTableActions button,
+.studioTableActions select,
+.studioEmpty button {
+  box-sizing: border-box;
+  min-height: 32px;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  background: var(--panel);
+  color: var(--ink);
+  padding: 5px 9px;
+  font: inherit;
+  font-size: 12px;
+}
+
+.studioToolbar button,
+.studioEmpty button,
+.studioTableActions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.studioToolbar button:hover:enabled,
+.studioEmpty button:hover:enabled,
+.studioTableActions button:hover:enabled {
+  background: var(--hover);
+}
+
+.studioToolbar button:disabled,
+.studioEmpty button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+
+.studioToolbar button[aria-pressed='true'],
+.studioTableActions button[aria-pressed='true'] {
+  border-color: var(--signalLine);
+  background: var(--tint);
+  color: var(--accentText);
+}
+
+.studioToolbar input {
+  flex: 1 1 130px;
+  width: 130px;
+  font-weight: 600;
+}
+
+.studioToolbar select {
+  text-overflow: ellipsis;
+  max-width: min(100%, 220px);
+}
+
+.studioCanvasPicker select {
+  flex: 1 1 140px;
+}
+
+.studioViewBar {
+  justify-content: space-between;
+}
+
+.studioSegments {
+  display: flex;
+  gap: 4px;
+}
+
+.studioWorkspace {
+  display: grid;
+  min-height: 0;
+  min-width: 0;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.studioWorkspace-split,
+.studioAnalysisGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.studioEditor {
+  display: block;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 14px;
+  resize: none;
+  border: 0;
+  border-radius: 0;
+  background: var(--panel2);
+  color: var(--ink);
+  font:
+    13px / 1.6 ui-monospace,
+    Consolas,
+    monospace;
+  tab-size: 4;
+}
+
+.studioEditor:focus-visible {
+  outline-offset: -2px;
+}
+.studioWriting {
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.studioOutput {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  padding: 12px;
+}
+
+.studioWorkspace-split .studioOutput,
+.studioAnalysisGrid .studioOutput {
+  border-left: 1px solid var(--line);
+}
+
+.studioOutput > .studioRich {
+  margin: 0;
+}
+
+.studioPlain {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.studioWebViewport {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  background: var(--panel2);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.studioEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  min-height: 80px;
+  height: 100%;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.studioEmpty p {
+  margin: 0;
+}
+.studioToolbar .studioPrimary {
+  background: var(--action);
+  color: white;
+  border-color: var(--action);
+}
+.studioToolbar .studioPrimary:hover:enabled {
+  background: var(--actionHover);
+}
+
+.studioFooter {
+  border-bottom: 0;
+  border-top: 1px solid var(--line);
+  background: var(--panel2);
+}
+
+.studioStatus,
+.studioHint {
+  font-size: 12px;
+  color: var(--muted);
+}
+.studioStatus {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.studioError {
+  margin: 5px 10px 9px;
+  color: var(--red);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.studioCsv {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  max-height: 33%;
+  overflow: auto;
+  font-size: 12px;
+}
+.studioCsv summary {
+  cursor: pointer;
+}
+.studioCsv .studioToolbar {
+  padding-inline: 0;
+}
+
+.studioAnalysisResult pre {
+  max-width: 100%;
+  margin: 0 0 12px;
+  padding: 9px;
+  background: var(--panel2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    12px / 1.5 ui-monospace,
+    Consolas,
+    monospace;
+}
+
+.studioCsv td,
+.studioCsv th {
+  border: 1px solid var(--line);
+  padding: 5px 8px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.studioCode header button {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 6px;
+  border-radius: 4px;
+  gap: 5px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.studioCode header button:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.studioCodeActions {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.studioRich .katex-display {
+  overflow: auto hidden;
+  padding: 0.2rem 0;
+}
+.studioDiagram {
+  overflow: auto;
+  padding: 12px;
+  text-align: center;
+  background: #fff;
+}
+.studioDiagram svg {
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.studioTableActions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  margin-bottom: 6px;
+}
+.studioTable th button {
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+.studioTable th button span {
+  color: var(--muted);
+  margin-left: 3px;
+}
+
+.studioChart {
+  min-width: 0;
+  margin: 6px 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel2);
+  color: var(--ink);
+}
+.studioChart figcaption {
+  font-size: 12px;
+  font-weight: 650;
+  margin-bottom: 6px;
+}
+.studioChartRows {
+  max-height: 340px;
+  overflow: auto;
+}
+.studioChartRow {
+  display: grid;
+  grid-template-columns: minmax(34px, 30%) minmax(30px, 1fr) max-content;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 28px;
+  padding: 3px 2px;
+  color: inherit;
+  text-align: left;
+  font-size: 11px;
+  cursor: pointer;
+}
+.studioChartRow:hover {
+  background: var(--hover);
+}
+.studioChartRow[aria-pressed='true'] {
+  background: var(--tint);
+}
+.studioChartRow > span:first-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.studioChartTrack {
+  position: relative;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.studioChartTrack i {
+  position: absolute;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+}
+.studioChart output {
+  display: block;
+  padding-top: 5px;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+@container (max-width: 550px) {
+  .studioWorkspace-split,
+  .studioAnalysisGrid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+  .studioWorkspace-split .studioOutput,
+  .studioAnalysisGrid .studioOutput {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+}
+
+.studioDiagram svg .node rect,
+.studioDiagram svg .node circle,
+.studioDiagram svg .node polygon,
+.studioDiagram svg .node path,
+.studioDiagram svg .actor,
+.studioDiagram svg .labelBox {
+  fill: #f0edff;
+  stroke: #6657b8;
+  stroke-width: 1.2;
+}
+.studioDiagram svg .cluster rect,
+.studioDiagram svg .note {
+  fill: #f7f6fd;
+  stroke: #b6afd7;
+}
+.studioDiagram svg .flowchart-link,
+.studioDiagram svg .messageLine0,
+.studioDiagram svg .messageLine1,
+.studioDiagram svg .actor-line,
+.studioDiagram svg .relation {
+  fill: none;
+  stroke: #555167;
+  stroke-width: 1.25;
+}
+.studioDiagram svg marker path {
+  fill: #555167;
+  stroke: #555167;
+}
+.studioDiagram svg text {
+  fill: #26233a;
+}

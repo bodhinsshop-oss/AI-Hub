@@ -1,3 +1,4 @@
+import { withVision } from './workspace/vision.mjs'
 const cloudRoots = {
   openai: 'https://api.openai.com/v1',
   anthropic: 'https://api.anthropic.com/v1',
@@ -121,7 +122,7 @@ export async function discover(provider, options = {}) {
         return null
       }),
     ])
-    return (list.models || [])
+    const entries = (list.models || [])
       .filter((model) => model.name || model.model)
       .map((model) => {
         const id = model.name || model.model
@@ -131,6 +132,7 @@ export async function discover(provider, options = {}) {
           id,
           name: id,
           loaded: Boolean(instance),
+          ...(Array.isArray(model.capabilities) ? { vision: model.capabilities.includes('vision') } : {}),
           ...(instance?.context_length ? { context: instance.context_length } : {}),
           ...(Number.isFinite(parameters) && /B$/i.test(model.details.parameter_size)
             ? { parameterB: parameters }
@@ -139,6 +141,34 @@ export async function discover(provider, options = {}) {
           local: local && !ollamaCloud(model) && model.size > 0 && Boolean(model.digest),
         }
       })
+    // Capability checks are limited to explicit local discovery, never a
+    // remote server or a hot-path recheck before an individual chat turn.
+    if (options.inspectVision && local) {
+      const queue = entries.filter((m) => m.local && m.vision === undefined).slice(0, 32)
+      const deadline = AbortSignal.timeout(2500)
+      const signal = options.signal ? AbortSignal.any([deadline, options.signal]) : deadline
+      async function lookup() {
+        while (queue.length && !signal.aborted) {
+          const item = queue.shift()
+          try {
+            const details = await json(provider, '/api/show', {
+              ...options,
+              body: { model: item.id, verbose: false },
+              signal,
+            })
+            if (ollamaCloud(details)) {
+              item.local = false
+              continue
+            }
+            if (Array.isArray(details?.capabilities)) item.vision = details.capabilities.includes('vision')
+          } catch {
+            options.signal?.throwIfAborted()
+          }
+        }
+      }
+      await Promise.all([lookup(), lookup(), lookup()])
+    }
+    return entries
   }
   if (type === 'lmstudio') {
     const list = await json(provider, '/api/v1/models', options)
@@ -146,6 +176,7 @@ export async function discover(provider, options = {}) {
       .filter((model) => model.type === 'llm' && model.key)
       .map((model) => ({
         id: model.key,
+        ...(typeof model.capabilities?.vision === 'boolean' ? { vision: model.capabilities.vision } : {}),
         name: model.display_name || model.key,
         loaded: Boolean(model.loaded_instances?.length),
         ...(model.size_bytes ? { sizeBytes: model.size_bytes } : {}),
@@ -174,6 +205,11 @@ export async function discover(provider, options = {}) {
       models.push(
         ...(payload.data || []).map((model) => ({
           id: model.id,
+          ...(Array.isArray(model.input_modalities)
+            ? { vision: model.input_modalities.includes('image') }
+            : typeof model.capabilities?.vision === 'boolean'
+              ? { vision: model.capabilities.vision }
+              : {}),
           name: model.display_name || model.id,
           ...(model.context_length || model.context_window
             ? { context: model.context_length || model.context_window }
@@ -187,11 +223,12 @@ export async function discover(provider, options = {}) {
   return [...new Map(models.filter((model) => model.id).map((model) => [model.id, model])).values()]
 }
 
-function query(type, model, messages, maxTokens) {
+export function query(type, model, messages, maxTokens) {
   const system = messages
     .filter((item) => item.role === 'system')
     .map((item) => item.content)
     .join('\n\n')
+  if (type !== 'gemini') messages = messages.map((m) => withVision(type, m))
   const turns = messages.filter((item) => item.role !== 'system')
   if (type === 'openai')
     return [
@@ -210,7 +247,10 @@ function query(type, model, messages, maxTokens) {
         systemInstruction: system ? { parts: [{ text: system }] } : undefined,
         contents: turns.map((item) => ({
           role: item.role === 'assistant' ? 'model' : 'user',
-          parts: [{ text: item.content }],
+          parts: [
+            { text: item.content },
+            ...(item.images || []).map((img) => ({ inlineData: { mimeType: img.mime, data: img.data } })),
+          ],
         })),
         generationConfig: { maxOutputTokens: maxTokens },
       },

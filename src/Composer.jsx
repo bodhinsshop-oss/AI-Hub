@@ -1,5 +1,9 @@
 import React, { useEffect, useRef, useState, useLayoutEffect } from 'react'
 import {
+  AudioLines,
+  Camera,
+  Globe,
+  LayoutGrid,
   ArrowUp,
   Paperclip,
   Plus,
@@ -34,6 +38,17 @@ import { constraint } from '../desktop/policy.mjs'
 import { CanopyButton, CanopyPanel } from './Canopy.jsx'
 
 const drafts = new Map()
+
+// Keep unsent text and file details in this window only. The main process
+// needs just the chat IDs to avoid pruning a draft as an empty conversation.
+export function pendingDrafts() {
+  const labels = new Map()
+  for (const [id, draft] of drafts) {
+    const label = draft.text.trim().slice(0, 72).replace(/\s+/g, ' ') || draft.files[0]?.name
+    if (label || draft.files.length) labels.set(id, 'Draft · ' + (label || 'Attachment'))
+  }
+  return labels
+}
 
 export function ChatMode({ chat, close }) {
   const { models, data, invoke, open } = useHub()
@@ -203,11 +218,18 @@ export function ChatMode({ chat, close }) {
 }
 
 export function Composer() {
+  const { composer, openPanel, notify, panel } = useHub()
+  const [importing, setImporting] = useState(false),
+    [over, setOver] = useState(false)
   const { data, t, project, local, models, running, invoke, open, terminal, modal, canopy, setCanopy } =
     useHub()
   const [text, setText] = useState(drafts.get(t.id)?.text || ''),
     [files, setFiles] = useState(drafts.get(t.id)?.files || [])
-  const [tools, setTools] = useState(drafts.get(t.id)?.tools ?? !!project)
+  const assistant = data.assistants?.find((x) => x.id === t.assistantId)
+  const [tools, setTools] = useState(drafts.get(t.id)?.tools ?? assistant?.tools ?? !!project)
+  useEffect(() => {
+    if (assistant) setTools(!!assistant.tools)
+  }, [t.assistantId])
   const canUseCanopy = data.platform === 'win32'
   function insertCanopy(value, origin) {
     const label = origin === 'local' ? 'Screen text from Canopy' : 'Gemini Live reply from Canopy'
@@ -229,6 +251,37 @@ export function Composer() {
   useLayoutEffect(() => {
     latestInvoke.current = invoke
   }, [invoke])
+  useLayoutEffect(() => {
+    const active = {
+      id: t.id,
+      insert(value) {
+        setText((prev) => (prev ? prev + '\n\n' : '') + String(value))
+        setCanopy(false)
+        requestAnimationFrame(() => input.current?.focus())
+      },
+      updateAttachment(item) {
+        setFiles((prev) => prev.map((f) => (f.id === item.id ? item : f)))
+      },
+      attach(items) {
+        if (!Array.isArray(items) || !items.length) return
+        setFiles((prev) => [...prev, ...items])
+        setCanopy(false)
+        requestAnimationFrame(() => input.current?.focus())
+      },
+    }
+    composer.current = active
+    return () => {
+      if (composer.current === active) composer.current = null
+    }
+  }, [t.id])
+  useEffect(() => {
+    const live = new Set(data.threads.map((x) => x.id))
+    for (const [id, draft] of drafts)
+      if (!live.has(id)) {
+        for (const f of draft.files || []) invoke('detach', { id: f.id })
+        drafts.delete(id)
+      }
+  }, [data.threads.length, t.id])
   const empty = !t.turns.length
   const main = t.turns.findLast(
     (x) => x.kind === 'main' && ['running', 'paused', 'clarify'].includes(x.status),
@@ -249,7 +302,7 @@ export function Composer() {
     memory: data.settings.memory,
     instructions: project?.instructions,
     preflight,
-    attachments: files.map((f) => f.id),
+    attachments: files.map((f) => [f.id, f.textOnly, f.size]),
     tools,
     local,
     mode: t.mode,
@@ -285,11 +338,11 @@ export function Composer() {
   useEffect(() => {
     if (!terminal && !modal) input.current?.focus()
   }, [t.id, terminal, canopy])
-  useEffect(() => {
+  useLayoutEffect(() => {
     drafts.set(t.id, { text, files, tools })
   }, [text, files, tools, t.id])
   async function send() {
-    if (!text.trim() || sending) return
+    if (!text.trim() || sending || importing) return
     if (!running && (disabled || allOff || (t.mode === 'manual' && !selected.length))) {
       if (allOff && !disabled) open('settings', 'Connections')
       else open('mode', t.id)
@@ -299,15 +352,40 @@ export function Composer() {
     const result = await invoke('send', { id: t.id, text, files: files.map((f) => f.id), tools })
     setSending(false)
     if (result !== false) {
-      setText('')
-      setFiles([])
+      const saved = drafts.get(t.id)
+      if (saved?.text === text && saved.files === files) drafts.set(t.id, { text: '', files: [], tools })
+      setText((value) => (value === text ? '' : value))
+      setFiles((current) => current.filter((file) => !files.some((sent) => sent.id === file.id)))
       input.current?.focus()
     }
   }
-  async function attach() {
-    const items = await invoke('attach')
-    if (items?.length) {
-      setFiles([...files, ...items])
+  async function attach(raw = null) {
+    if (importing) return
+    const target = composer.current
+    setImporting(true)
+    try {
+      const files = raw ? Array.from(raw) : null
+      if (files && (files.length > 8 || files.reduce((s, f) => s + f.size, 0) > 128 * 1024 * 1024))
+        throw new Error('Drop up to 8 files totalling 128 MB at a time.')
+      const payload = { temporary: !!t.temporary, id: t.id }
+      if (files)
+        payload.files = await Promise.all(
+          files.map(async (f) => ({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) })),
+        )
+      const items = await invoke(files ? 'media:drop' : 'media:pick', payload)
+      if (!items?.length) return
+      if (target === composer.current) target.attach(items)
+      else {
+        for (const f of items) invoke('detach', { id: f.id })
+        notify('Chat changed. Attach the files again in the intended chat.')
+      }
+      const warnings = items.flatMap((f) => f.warnings || [])
+      if (warnings.length) notify(warnings.join(' ').slice(0, 380))
+    } catch (error) {
+      notify(error.message)
+    } finally {
+      setImporting(false)
+      setOver(false)
     }
   }
   const followup = t.followups?.find((x) => !main || x.parent === main.id)
@@ -325,7 +403,38 @@ export function Composer() {
   const showSetup = empty && !data.settings.setup && !terminal && !canopy
   const [ModeIcon, modeName] = modeInfo[t.mode]
   return (
-    <div className="composerZone">
+    <div
+      className={cx('composerZone', over && 'wsOver')}
+      onDragOver={(e) => {
+        if (e.dataTransfer.types.includes('Files')) {
+          e.preventDefault()
+          setOver(true)
+        }
+      }}
+      onDragLeave={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOver(false)
+      }}
+      onDrop={(e) => {
+        e.preventDefault()
+        setOver(false)
+        if (e.dataTransfer.files.length) attach(e.dataTransfer.files)
+      }}
+      onPaste={(e) => {
+        if (e.clipboardData.files.length) {
+          e.preventDefault()
+          attach(e.clipboardData.files)
+        }
+      }}
+    >
+      {(importing || over) && (
+        <div className="wsImport" role="status">
+          {over
+            ? 'Drop files to attach'
+            : t.temporary
+              ? 'Reading locally for this chat…'
+              : 'Reading files into your library…'}
+        </div>
+      )}
       {followup && (
         <div className="runBar attention" role="status">
           <span title={[followup.text, ...(followup.files || []).map((f) => f.name)].join('\n')}>
@@ -386,18 +495,30 @@ export function Composer() {
           {files.length > 0 && (
             <div className="files">
               {files.map((f) => (
-                <button
-                  title="Remove attachment"
-                  key={f.id}
-                  onClick={() => {
-                    invoke('detach', { id: f.id })
-                    setFiles(files.filter((x) => x.id !== f.id))
-                  }}
-                >
-                  <FileText />
-                  {f.name}
-                  <X />
-                </button>
+                <div className="wsDraftFile" key={f.id}>
+                  <button
+                    title="Review attachment"
+                    onClick={() => open('attachment', { id: t.id, file: f.id })}
+                  >
+                    <FileText />
+                    {f.name}
+                    {f.images > 0 && (
+                      <small>
+                        {f.textOnly ? 'Text only' : f.images === 1 ? 'Image' : f.images + ' frames'}
+                      </small>
+                    )}
+                  </button>
+                  <button
+                    title="Remove attachment"
+                    aria-label={'Remove ' + f.name}
+                    onClick={() => {
+                      invoke('detach', { id: f.id })
+                      setFiles(files.filter((x) => x.id !== f.id))
+                    }}
+                  >
+                    <X />
+                  </button>
+                </div>
               ))}
             </div>
           )}
@@ -427,7 +548,16 @@ export function Composer() {
             onChange={(e) => setText(e.target.value)}
           />
           <div className="composeActions">
-            <IconButton label="Attach text or code" onClick={attach}>
+            <IconButton
+              label="Attach files"
+              disabled={importing}
+              title={
+                t.temporary
+                  ? 'Attach for this temporary chat'
+                  : 'Attach files and save a copy in File library'
+              }
+              onClick={() => attach()}
+            >
               <Paperclip />
             </IconButton>
             <button
@@ -455,6 +585,23 @@ export function Composer() {
               <WandSparkles aria-hidden="true" />
               <span>PreFlight</span>
             </button>
+            <IconButton
+              className="wsQuick"
+              label="Search the web"
+              onClick={() => openPanel('research', { tab: 'search', query: text })}
+            >
+              <Globe />
+            </IconButton>
+            <IconButton
+              className="wsQuick"
+              label="Capture a screenshot"
+              onClick={() => openPanel('media', { tab: 'capture' })}
+            >
+              <Camera />
+            </IconButton>
+            <IconButton label="Open voice" onClick={() => openPanel('native', { tab: 'voice' })}>
+              <AudioLines />
+            </IconButton>
             <div className="grow" />
             {!routes.length && (nextAction || preview?.error) && (
               <div

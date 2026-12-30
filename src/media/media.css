@@ -1,0 +1,309 @@
+.hub-media {
+  display: flex;
+  flex: 0 1 48%;
+  flex-direction: column;
+  min-width: min(340px, 100%);
+  max-width: 660px;
+  align-self: stretch;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  container-type: inline-size;
+}
+.wsDockBody > .hub-media {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: none;
+  width: 100%;
+  border-left: 0;
+}
+.wsDockBody > .hub-media > .hub-media-header {
+  display: none;
+}
+.wsDockBody > .hub-media > .hub-media-tabs {
+  padding-top: 8px;
+}
+.hub-media-header,
+.hub-media-tabs,
+.hub-media-tools {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.hub-media-header {
+  justify-content: space-between;
+  padding: 14px 17px 8px;
+}
+.hub-media-header h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+}
+.hub-media-icon {
+  display: inline-grid;
+  place-items: center;
+}
+.hub-media-tabs {
+  padding: 0 12px 9px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.hub-media button,
+.hub-media input:not([type='checkbox']):not([type='file']),
+.hub-media select,
+.hub-media textarea {
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  padding: 7px 9px;
+  background: var(--panel2);
+  color: var(--ink);
+  font: inherit;
+}
+.hub-media button {
+  cursor: pointer;
+  font-size: 12px;
+}
+.hub-media button:disabled {
+  cursor: default;
+  opacity: 0.52;
+}
+.hub-media button:hover:not(:disabled) {
+  background: var(--hover);
+}
+.hub-media :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.hub-media-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-color: transparent;
+  background: transparent;
+}
+.hub-media button[aria-current],
+.hub-media button[aria-pressed='true'] {
+  border-color: var(--signalLine);
+  background: var(--tint);
+  color: var(--accentText);
+}
+.hub-media button.hub-media-primary {
+  color: white;
+  background: var(--action);
+  border-color: var(--action);
+}
+.hub-media button.hub-media-primary:hover:not(:disabled) {
+  background: var(--actionHover);
+}
+.hub-media button.hub-media-inline {
+  padding: 2px 0;
+  background: transparent;
+  border: 0;
+  color: var(--accentText);
+  text-decoration: underline;
+}
+.hub-media-body {
+  overflow: auto;
+  padding: 13px 16px 28px;
+}
+.hub-media h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.hub-media form h3:not(:first-child) {
+  margin-top: 20px;
+}
+.hub-media-note {
+  margin: 0 0 11px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.hub-media-drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 9px;
+  border: 1px dashed var(--edge);
+  border-radius: 10px;
+  background: var(--panel2);
+  color: var(--soft);
+}
+.hub-media-drop.is-over {
+  border-color: var(--accent);
+  background: var(--tint);
+  color: var(--accentText);
+}
+.hub-media-field {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+  font-size: 12px;
+  font-weight: 550;
+}
+.hub-media-field textarea {
+  resize: vertical;
+  min-height: 75px;
+}
+.hub-media-field input,
+.hub-media-field textarea,
+.hub-media-field select {
+  width: 100%;
+}
+.hub-media-check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 14px 0;
+}
+.hub-media-tools {
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.hub-media-records {
+  list-style: none;
+  display: grid;
+  gap: 5px;
+  padding: 0;
+  margin: 0;
+  max-height: 245px;
+  overflow: auto;
+}
+.hub-media-records button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+}
+.hub-media-records svg {
+  flex-shrink: 0;
+}
+.hub-media-records strong,
+.hub-media-records small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.hub-media-records small {
+  color: var(--soft);
+  margin-top: 2px;
+}
+.hub-media-result {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.hub-media-result details pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 280px;
+  overflow: auto;
+  line-height: 1.5;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--panel2);
+}
+.hub-media-frames,
+.hub-media-sources {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 8px 0;
+}
+.hub-media-frames figure {
+  margin: 0;
+  background: var(--panel2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.hub-media-frames figure:only-child {
+  grid-column: 1/-1;
+}
+.hub-media-frames img,
+.hub-media-sources img,
+.hub-media-full {
+  display: block;
+  max-width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.hub-media-frames img {
+  margin: auto;
+}
+.hub-media-frames figcaption {
+  text-align: center;
+  padding: 4px;
+  color: var(--muted);
+}
+.hub-media-sources button {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+  text-align: left;
+}
+.hub-media-sources span {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.hub-media-sources small {
+  color: var(--soft);
+}
+.hub-media-editor canvas {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 65vh;
+  touch-action: none;
+  cursor: crosshair;
+  border: 1px solid var(--line);
+}
+.hub-media-editor canvas[hidden] {
+  display: none;
+}
+.hub-media-toolbar :is(input, select) {
+  max-width: 100%;
+}
+.hub-media-status {
+  color: var(--accentText);
+  background: var(--tint);
+  padding: 7px 16px;
+}
+.hub-media-confirm {
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  padding: 8px;
+}
+.hub-media-confirm p {
+  margin: 0 0 6px;
+}
+@container (max-width: 365px) {
+  .hub-media-tabs button {
+    padding-inline: 6px;
+  }
+  .hub-media-body {
+    padding-inline: 10px;
+  }
+}
+.hub-media-coordinates {
+  margin-top: 9px;
+}
+.hub-media-coordinates summary {
+  cursor: pointer;
+  font-size: 12px;
+}
+.hub-media-coordinates label {
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+}
+.hub-media-coordinates input {
+  width: 70px;
+}

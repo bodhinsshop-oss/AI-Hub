@@ -1,16 +1,22 @@
-# AI Hub · Windows beta
+# AI Hub 0.5.0 for Windows
 
 Chat with local and connected models in one workspace. **Auto** previews a model while you type. Click the information icon under an answer to see which model actually responded. Auto works without the separate Auto AI Picker app.
 
-[Download AI Hub for Windows x64](https://github.com/bodhinsshop-oss/AI-Hub/releases/download/v0.4.0-beta.1/AI-Hub-Setup.exe) · [Install both apps](https://github.com/bodhinsshop-oss/AI-Hub/releases/download/v0.4.0-beta.1/AI-Bundle-Setup.exe) · [Try the picker](https://ai.bodhin.org/#demo)
+[Download AI Hub for Windows x64](https://github.com/bodhinsshop-oss/AI-Hub/releases/download/v0.5.0/AI-Hub-Setup.exe) · [Install both apps](https://github.com/bodhinsshop-oss/AI-Hub/releases/download/v0.5.0/AI-Bundle-Setup.exe) · [Try the picker](https://ai.bodhin.org/#demo)
 
 ![AI Hub workspace](site/assets/hub-app.webp)
 
+## What’s new
+
+Press **Ctrl + .** to open Workspace. Edit a reply in Canvas, ask questions about a document, compare sources, run Python locally or work through a plan. In chat, you can edit an earlier prompt, try another response, or branch without losing the original.
+
+[Guide to all 38 features](docs/workspace.md) · [Release notes and checks](docs/release-0.5.0.md)
+
 ## Install
 
-Close any open copies of the apps first. Choose the standalone setup or the bundle, which installs both apps for your Windows account. Each has its own Start menu entry and can be removed independently. The bundle leaves a successful AI Hub install in place if the second setup fails. Canopy is a separate optional download.
+Close any open copies of the apps first. Choose the standalone setup or the bundle, which installs both apps for your Windows account. Each has its own Start menu entry and can be removed independently. The bundle includes Auto AI Picker 0.4.0 beta 1. It leaves AI Hub installed if the second setup fails. AI Hub upgrades the original beta profile. The standalone Workspace preview uses its own profile. Canopy is a separate optional download.
 
-The Windows x64 beta installers are unsigned. Compare the result of `Get-FileHash .\AI-Hub-Setup.exe -Algorithm SHA256` with the matching entry in the release's `SHA256SUMS.txt`. Mac and Linux are coming later.
+The Windows x64 installers are unsigned. Compare the result of `Get-FileHash .\AI-Hub-Setup.exe -Algorithm SHA256` with the matching entry in the release's `SHA256SUMS.txt`. Mac and Linux are coming later.
 
 ## Getting started
 
@@ -36,6 +42,12 @@ Type normally and press Send. **PreFlight** uses a separate AI call to clean up 
 When a rewrite might change your meaning, you can keep the original, edit the suggestion, accept it or cancel. If the editor fails or takes more than 10 seconds, AI Hub sends your original request. Review waits for your decision.
 
 Set optional **Project instructions** by clicking the project name at the top of the chat. The editor can use these instructions, relevant conversation history and excerpts of attached files. See [PreFlight behavior and tests](docs/preflight.md) for privacy, costs and measured results.
+
+## Phantom
+
+Phantom checks replies locally as they arrive. Click the ghost and bar under an answer to see which statements were checked, compare the evidence and follow the conversation trend. A gray bar means there is too little evidence. The default alert threshold is 75 out of 100.
+
+Use **Recheck** for a closer look on this computer. **Verify** previews the exact web request and waits for your approval. Open **Settings → Phantom** to change the alerts or turn off the feature. See [how the local evidence models work](docs/phantom-nli.md).
 
 ## How Auto works
 
@@ -76,7 +88,7 @@ Use **Pause** to interrupt the current model call and **Resume** to send the lat
 
 ## Data and permissions
 
-Windows stores the workspace in `%APPDATA%\AI Hub\private\workspace.json`. Chats, attachments, preferences and action results are local JSON, readable by the signed-in computer user. API keys use operating-system encryption. There is no built-in cloud sync.
+Windows stores the workspace in `%APPDATA%\AI Hub\private\workspace.json`. Chats, attachments, preferences and action results are local JSON, readable by the signed-in computer user. API keys use operating-system encryption. Devices can share selected chats while this PC is online on a trusted private network. There is no cloud sync.
 
 Sharing decisions are remembered per provider. When a provider is used, it can receive selected conversation history, attachments, memory, tool results or team notes. A later request can include earlier turns. Read [desktop actions](docs/actions.md) before granting broad access. Terminal commands run with the current computer user's privileges.
 
@@ -91,7 +103,8 @@ Use Node.js 24 and npm. Run `npm ci`, then `npm start`. If Electron is missing, 
 
 - `npm test` checks the desktop logic. `npm run test:ui` exercises the app in isolated profiles.
 - `npm run build:picker` builds the static website worker from the desktop analyzer and router. Run `npm run test:picker` with Playwright Chromium or set `PICKER_TEST_CHANNEL=chrome` for an installed Chrome. Serve `site/` as the web root.
-- `npm run dist:win` builds the Windows installer under `release/Beta`.
+- On Windows x64, prepare the two offline evidence models with `npm run build:phantom-nli` and `npm run build:phantom-guard`. These steps download pinned model resources. Run `npm run dist:win` to build the installer and guide in `release/Windows`.
+- `node scripts/workspace-release-test.mjs --official` tests the extracted release in disposable profiles. `npm run test:release` also tests an empty profile and an upgrade. Point `AI_HUB_PREVIOUS_EXE` at the unpacked 0.4.0 beta 1 executable for that check.
 - Build [Auto AI Picker](https://github.com/bodhinsshop-oss/Auto-AI-Picker) separately. To combine the two Windows installers, run `pwsh -File scripts/bundle/build.ps1 -PickerInstaller "path/to/Auto-AI-Picker-Setup.exe"` after building AI Hub. The script uses the electron-builder NSIS cache or accepts a path to makensis.exe with `-Makensis`.
 - `pwsh -File scripts/bundle/test.ps1` tests the install sequence with stand-in executables.
 

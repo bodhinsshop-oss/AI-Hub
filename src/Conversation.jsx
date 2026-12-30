@@ -1,14 +1,9 @@
 import React, { useRef, useState, useLayoutEffect, memo } from 'react'
-import ReactMarkdown from 'react-markdown'
-import gfm from 'remark-gfm'
-import hljs from 'highlight.js/lib/core'
-import javascript from 'highlight.js/lib/languages/javascript'
-import python from 'highlight.js/lib/languages/python'
-import json from 'highlight.js/lib/languages/json'
-import css from 'highlight.js/lib/languages/css'
-import bash from 'highlight.js/lib/languages/bash'
-import typescript from 'highlight.js/lib/languages/typescript'
-import xml from 'highlight.js/lib/languages/xml'
+import { Meter, PhantomAlert, markFindings } from './Phantom.jsx'
+import { versionGroups } from '../desktop/workspace/chats.mjs'
+import { TurnTools, SelectionReply } from './workspace/ChatTools.jsx'
+import { RichMessage } from './studio/RichMessage.jsx'
+import { PanelsTopLeft } from 'lucide-react'
 import {
   Copy,
   Check,
@@ -29,8 +24,6 @@ import {
 } from 'lucide-react'
 import { cx, useHub, IconButton, Brand, ProviderMark, Loader, priceType, visibleTime } from './ui.jsx'
 import { costText } from '../desktop/policy.mjs'
-for (const [name, lang] of Object.entries({ javascript, python, json, css, bash, typescript, xml }))
-  hljs.registerLanguage(name, lang)
 function CopyButton({ text, label = 'Copy' }) {
   const [ok, set] = useState(false)
   const { notify } = useHub()
@@ -51,66 +44,41 @@ function CopyButton({ text, label = 'Copy' }) {
     </IconButton>
   )
 }
-const codeComponents = {
-  pre({ children }) {
-    const text = String(children?.props?.children || '').replace(/\n$/, '')
-    const lang = children?.props?.className?.split('language-')[1] || 'text'
-    const markup =
-      text.length < 50000 && hljs.getLanguage(lang)
-        ? hljs.highlight(text, { language: lang, ignoreIllegals: true }).value
-        : null
-    return (
-      <div className="codeBlock">
-        <header>
-          {lang}
-          <CopyButton text={text} />
-        </header>
-        <pre>{markup ? <code dangerouslySetInnerHTML={{ __html: markup }} /> : <code>{text}</code>}</pre>
-      </div>
-    )
-  },
-  img({ alt }) {
-    return <i>{alt || 'Remote image hidden'}</i>
-  },
-  a({ href, children }) {
-    return href?.startsWith('https://') ? (
-      <a
-        href={href}
-        onClick={(e) => {
-          e.preventDefault()
-          window.hub.invoke('link', { url: href })
-        }}
-      >
-        {children}
-        <ArrowUpRight size={13} />
-      </a>
-    ) : (
-      <span>{children}</span>
-    )
-  },
-  table({ children }) {
-    return (
-      <div className="tableWrap">
-        <table>{children}</table>
-      </div>
-    )
-  },
-}
-const Markdown = memo(({ text }) => (
-  <div className="markdown">
-    <ReactMarkdown skipHtml remarkPlugins={[gfm]} components={codeComponents}>
-      {text}
-    </ReactMarkdown>
-  </div>
-))
+const Markdown = memo(({ text, findings, replyId }) => {
+  const { open } = useHub()
+  const options = findings?.length
+    ? {
+        rehypePlugins: [[markFindings, { findings: [...findings].sort((a, b) => a.start - b.start) }]],
+        components: {
+          mark: ({ children, title, id, className }) => (
+            <button
+              title={title}
+              data-level={className}
+              className="phMark"
+              onClick={() => open('phantom', replyId + '|' + id)}
+            >
+              {children}
+            </button>
+          ),
+        },
+      }
+    : {}
+  return <RichMessage text={text} {...options} />
+})
 function Response({ reply: r, turnId, small = false, retry = false }) {
-  const { models, invoke, t } = useHub()
+  const { models, invoke, t, data, openPanel } = useHub()
+  const tracked =
+    data.settings.phantom &&
+    !small &&
+    (r.status === 'done' || r.status === 'streaming') &&
+    ['answer', 'synthesis', 'comparison', 'helper'].includes(r.purpose) &&
+    !(r.status === 'streaming' && /^\s*(?:```(?:json)?\s*)?\{/.test(r.text))
   const model = models.find((m) => m.key === r.key)
   const canRate = r.status === 'done' && ['answer', 'comparison', 'helper', 'synthesis'].includes(r.purpose)
   const rate = (value) =>
     invoke('feedback', { id: t.id, turn: turnId, reply: r.id, value: r.rating === value ? 0 : value })
   return (
-    <div className={cx('answer', small && 'smallAnswer')}>
+    <div id={'reply-' + r.id} className={cx('answer', small && 'smallAnswer')}>
       <div className="byline">
         <ProviderMark type={model?.type || r.key.split('::')[0]} size={24} />
         <b title={r.provider}>{r.model}</b>
@@ -130,8 +98,16 @@ function Response({ reply: r, turnId, small = false, retry = false }) {
             <i />
           </span>
         )}
+        {tracked && r.status === 'streaming' && <Meter reply={r} live />}
       </div>
-      {r.text && <Markdown text={r.text} />}
+      {r.text && (
+        <Markdown
+          text={r.text}
+          replyId={r.id}
+          findings={tracked && data.settings.phantomHighlights ? r.phantom?.findings : undefined}
+        />
+      )}
+      {tracked && <PhantomAlert reply={r} turnId={turnId} />}
       {(r.status === 'stopped' || r.status === 'interrupted') && <small>Response interrupted</small>}
       {r.error && (
         <p className="subtle">
@@ -142,6 +118,14 @@ function Response({ reply: r, turnId, small = false, retry = false }) {
       {r.finished && r.text && (
         <div className="replyFoot">
           <CopyButton text={r.text} />
+          {canRate && (
+            <IconButton
+              label="Open in Canvas"
+              onClick={() => openPanel('studio', { text: r.text, title: t.title, language: 'markdown' })}
+            >
+              <PanelsTopLeft />
+            </IconButton>
+          )}
           {canRate && (
             <>
               <IconButton label="Good model choice" aria-pressed={r.rating === 1} onClick={() => rate(1)}>
@@ -170,6 +154,7 @@ function Response({ reply: r, turnId, small = false, retry = false }) {
               <p>{r.reason}</p>
             </details>
           )}
+          {tracked && <Meter reply={r} />}
         </div>
       )}
     </div>
@@ -227,25 +212,36 @@ function PreflightDetails({ review, status }) {
   )
 }
 
-function Turn({ turn }) {
-  const { invoke, t, running } = useHub()
+function Turn({ group }) {
+  const turn = group.current
+  const { invoke, t, running, jumpTo, data, openPanel, open } = useHub()
   const hidden = turn.replies.filter((r) => ['contributor', 'action'].includes(r.purpose))
   const main = turn.replies.filter((r) => !hidden.includes(r))
   const preflightPending = ['checking', 'review'].includes(turn.preflight?.status)
   return (
-    <article className={cx('turn', turn.kind === 'helper' && 'sideQuestion')}>
+    <article id={'turn-' + turn.id} className={cx('turn', turn.kind === 'helper' && 'sideQuestion')}>
       <div className="question">
         {turn.files?.length > 0 && (
           <div className="files">
             {turn.files.map((f, i) => (
-              <span key={i}>
+              <button
+                key={i}
+                title="Inspect or attach again"
+                onClick={() => open('attachment', { id: t.id, turn: turn.id, index: i })}
+              >
                 <FileText />
                 {f.name}
-              </span>
+              </button>
             ))}
           </div>
         )}
+        {turn.workStep && (
+          <button type="button" className="wsStepLink" onClick={() => openPanel('tasks', { tab: 'work' })}>
+            Work plan · Step {turn.workStep.index} of {turn.workStep.count}
+          </button>
+        )}
         <div className="bubble">{turn.text}</div>
+        <TurnTools group={group} />
         {turn.preflight && <PreflightDetails review={turn.preflight} status={turn.status} />}
         {turn.changes.map((c, i) => (
           <div key={i} className="change">
@@ -283,7 +279,9 @@ function Turn({ turn }) {
             turnId={turn.id}
             retry={
               !running &&
-              turn === t.turns.at(-1) &&
+              group.items.at(-1) === t.turns.at(-1) &&
+              !turn.scheduled &&
+              !turn.work &&
               turn.kind === 'main' &&
               turn.status === 'done' &&
               r.status === 'done' &&
@@ -293,6 +291,40 @@ function Turn({ turn }) {
           />
         ))}
       </div>
+      {turn.sources?.length > 0 && (
+        <div className="wsSources">
+          <div className="wsLabel">Sources</div>
+          {turn.sources.map((s, i) => (
+            <button key={i} title={s.url} onClick={() => invoke('link', { url: s.url })}>
+              <b>[{i + 1}]</b>
+              <span>{s.title || s.url}</span>
+              <ArrowUpRight />
+            </button>
+          ))}
+        </div>
+      )}
+      {turn.references?.length > 0 && (
+        <details className="wsRefs">
+          <summary>Used {turn.references.length} local references</summary>
+          {turn.references.map((x, i) => {
+            const available = data.threads.some((c) => c.id === x.threadId)
+            return (
+              <button
+                key={i}
+                className="wsLink"
+                disabled={!available}
+                onClick={async () => {
+                  await invoke('select', { id: x.threadId })
+                  jumpTo(x.threadId, x.turnId)
+                }}
+              >
+                {x.kind} · {x.title}
+                {x.passage ? ' · section ' + x.passage : ''}
+              </button>
+            )
+          })}
+        </details>
+      )}
       {turn.receipt && (
         <p className="launchReceipt">
           <Check />
@@ -315,26 +347,46 @@ function Turn({ turn }) {
         </div>
       )}
       {turn.status === 'stopped' && <p className="subtle">Stopped</p>}
-      {!running && ['error', 'interrupted', 'stopped'].includes(turn.status) && (
-        <button className="btn" onClick={() => invoke('retry', { id: t.id, turn: turn.id })}>
-          <RotateCcw />
-          Retry with current settings
-        </button>
-      )}
+      {!running &&
+        !turn.scheduled &&
+        !turn.work &&
+        !turn.actions.length &&
+        ['error', 'interrupted', 'stopped'].includes(turn.status) && (
+          <button className="btn" onClick={() => invoke('retry', { id: t.id, turn: turn.id })}>
+            <RotateCcw />
+            Retry with current settings
+          </button>
+        )}
     </article>
   )
 }
 export function Conversation() {
-  const { t } = useHub(),
+  const { t, jump, invoke } = useHub(),
     scroll = useRef(null),
     pinned = useRef(true)
+  const groups = versionGroups(t)
   const [down, setDown] = useState(false)
   useLayoutEffect(() => {
     const el = scroll.current
     if (pinned.current) el.scrollTop = el.scrollHeight
   })
+  useLayoutEffect(() => {
+    if (jump?.id !== t.id) return
+    const group = groups.find((g) => g.items.some((x) => x.id === jump.turn))
+    if (!group) return
+    pinned.current = false
+    if (group.current.id !== jump.turn) invoke('version', { id: t.id, turn: jump.turn })
+    const timer = setTimeout(() => {
+      const target = document.getElementById('turn-' + jump.turn)
+      target?.scrollIntoView({ block: 'center' })
+      target?.classList.add('wsTarget')
+      setTimeout(() => target?.classList.remove('wsTarget'), 1800)
+    }, 100)
+    return () => clearTimeout(timer)
+  }, [jump])
   return (
     <div className="conversation">
+      <SelectionReply />
       <div
         className="transcript"
         ref={scroll}
@@ -345,8 +397,8 @@ export function Conversation() {
         }}
       >
         <div className="transcriptBody">
-          {t.turns.map((turn) => (
-            <Turn key={turn.id} turn={turn} />
+          {groups.map((group) => (
+            <Turn key={group.id} group={group} />
           ))}
         </div>
       </div>
@@ -366,10 +418,13 @@ export function Conversation() {
   )
 }
 export function TerminalPanel() {
-  const { t, project, data, invoke, setTerminal } = useHub()
+  const { t, project, data, invoke, setTerminal, terminalDraft } = useHub()
   const [lines, setLines] = useState([]),
     [cmd, setCmd] = useState(''),
     [running, setRunning] = useState(false)
+  React.useEffect(() => {
+    if (terminalDraft?.id === t.id) setCmd(terminalDraft.text)
+  }, [terminalDraft])
   const log = useRef()
   useLayoutEffect(() => {
     if (log.current) log.current.scrollTop = log.current.scrollHeight

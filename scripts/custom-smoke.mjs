@@ -127,7 +127,7 @@ try {
     await w.locator('.previewRoute').filter({ hasText: label }).waitFor()
     assert.equal(requests.length, count)
   }
-  assert.ok(await w.getByRole('button', { name: 'Attach text or code' }).isEnabled())
+  assert.ok(await w.getByRole('button', { name: 'Attach files' }).isEnabled())
   await click('Tools')
   await click('Tools on')
   await peek('Stop', 'Stop all work')

@@ -1,0 +1,222 @@
+.codePanel {
+  display: flex;
+  flex-flow: column;
+  min-height: 0;
+  flex: 1;
+}
+.codeToolbar,
+.codeNav,
+.codeActions,
+.codeFiles > div {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  min-width: 0;
+  padding: 8px 12px;
+}
+.codeToolbar,
+.codeNav,
+.codeActions,
+.codeFiles > div {
+  border-bottom: 1px solid var(--line);
+}
+.codeToolbar {
+  flex-wrap: wrap;
+}
+.codeToolbar .btn,
+.codeActions .btn,
+.codeTest .btn {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  flex: none;
+  white-space: nowrap;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+.codeScope {
+  color: var(--muted);
+  font-size: 11px;
+  flex: 1;
+  min-width: 90px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.codeNav {
+  padding-block: 5px;
+}
+.codeNav button {
+  color: var(--muted);
+  border-radius: 7px;
+  padding: 5px 9px;
+  font-size: 12px;
+}
+.codeNav button:hover,
+.codeNav button[aria-pressed='true'],
+.codeItemActive {
+  background: var(--tint);
+  color: var(--accentText);
+}
+.codeContent {
+  display: grid;
+  grid-template-columns: clamp(130px, 28%, 230px) minmax(0, 1fr);
+  min-height: 0;
+  flex: 1;
+}
+.codeFiles {
+  min-width: 0;
+  display: flex;
+  flex-flow: column;
+  border-right: 1px solid var(--line);
+  min-height: 0;
+  overflow: hidden;
+}
+.codeFiles > div {
+  justify-content: space-between;
+  font-size: 12px;
+  padding-block: 5px;
+}
+.codeTree,
+.codeGit {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.codeFiles > .codeTree {
+  overflow: auto;
+  padding-block: 4px;
+}
+.codeTree button,
+.codeGit button {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 5px 8px;
+  text-align: start;
+  font-size: 12px;
+}
+.codeTree button:hover,
+.codeGit button:hover {
+  background: var(--hover);
+}
+.codeTree button > span,
+.codeGit button > span,
+.codeActions strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.codeTree button svg {
+  flex: none;
+}
+.codeMain {
+  display: flex;
+  flex-flow: column;
+  min-height: 0;
+  min-width: 0;
+}
+.codeActions {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.codeActions strong {
+  flex: 1 1 80px;
+}
+.codeActions strong,
+.codeTest h2 {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.codeMonaco {
+  flex: 1;
+  min-height: 180px;
+  min-width: 0;
+}
+.codeScroll {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+  padding: 9px 12px;
+  font-size: 13px;
+}
+.codeDiff {
+  height: clamp(170px, 40vh, 390px);
+  margin: 8px 0;
+  border: 1px solid var(--line);
+}
+.codeNote {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 8px 0;
+}
+.codeTree .codeNote {
+  padding-inline: 8px;
+}
+.codePadded {
+  padding: 0 12px;
+}
+.codeStatus {
+  margin: 0;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+.codeScroll h2 {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.codeScroll h3 {
+  font-size: 12px;
+  font-weight: 600;
+}
+.codeScroll pre {
+  margin: 0 0 10px;
+  padding: 8px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  font-size: 11px;
+}
+.codeScroll input {
+  min-width: 0;
+  flex: 1;
+}
+.codeHistory > .codeActions {
+  padding-inline: 0;
+}
+.codeGit code {
+  flex: 0 0 25px;
+  white-space: pre;
+}
+.codeGit small {
+  margin-inline-start: auto;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.codeAdd {
+  color: var(--good, #23854e);
+}
+.codeDelete {
+  color: var(--danger, #b64645);
+}
+.codeTest {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: start;
+}
+.codeTest input {
+  flex: none;
+  width: 100%;
+}
+@container dock (max-width: 420px) {
+  .codeContent {
+    grid-template-columns: minmax(88px, 31%) minmax(0, 1fr);
+  }
+}

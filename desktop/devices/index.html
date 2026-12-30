@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Hub</title>
+    <link rel="stylesheet" href="/phone.css" />
+    <script src="/phone.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>AI Hub</h1>
+        <span id="device"></span>
+      </header>
+      <p id="notice" role="status">Connecting to the desktop…</p>
+      <form id="pair" hidden>
+        <h2>Pair this browser</h2>
+        <label
+          >Device name <input name="name" maxlength="48" required placeholder="My phone" autocomplete="off"
+        /></label>
+        <p>Confirm this code in AI Hub on the desktop.</p>
+        <output id="code"></output>
+        <button>Request pairing</button>
+      </form>
+      <section id="chats" aria-label="Shared chats" hidden>
+        <label
+          >Shared chat
+          <select id="chat"></select
+        ></label>
+        <button type="button" id="refresh">Refresh</button>
+      </section>
+      <section id="conversation" hidden aria-label="Conversation">
+        <h2 id="title"></h2>
+        <ol id="messages"></ol>
+        <button type="button" id="stop" hidden>Request task stop</button>
+        <form id="follow-up">
+          <label>Follow-up <textarea name="text" maxlength="4000" required rows="3"></textarea></label>
+          <button>Request send</button>
+        </form>
+        <p class="footnote">AI Hub on the desktop asks before sending follow-ups or stopping tasks.</p>
+      </section>
+    </main>
+  </body>
+</html>

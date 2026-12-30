@@ -14,6 +14,13 @@ export const initialSettings = () => ({
   maxOutput: 2048,
   autoTeam: true,
   preflight: true,
+  phantom: true,
+  phantomSources: true,
+  phantomLive: true,
+  phantomHistory: true,
+  phantomAlerts: true,
+  phantomHighlights: true,
+  phantomThreshold: 75,
   setup: false,
 })
 export const clamp = (v, min, max) => Math.min(max, Math.max(min, v))
@@ -130,7 +137,13 @@ export function constraint(m, settings, localOnly) {
   return ''
 }
 export function promptBound(messages) {
-  return 512 + messages.reduce((s, m) => s + 64 + new TextEncoder().encode(m.content).length, 0)
+  return (
+    512 +
+    messages.reduce(
+      (s, m) => s + 64 + (m.images?.length || 0) * 8192 + new TextEncoder().encode(m.content).length,
+      0,
+    )
+  )
 }
 export function budgetQuote(model, messages, maxTokens) {
   const input = promptBound(messages),

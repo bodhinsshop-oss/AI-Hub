@@ -28,11 +28,13 @@ const instructions = [
 
 const clip = (s, limit) => (s.length <= limit ? s : s.slice(0, limit / 2) + '\n[…]\n' + s.slice(-limit / 2))
 
-export function rewriteMessages(turn, options, project) {
+export function rewriteMessages(turn, options, project, localOnly = false) {
   const { messages, snapshot } = options
   // The existing context builder has already applied topic, retry and side-question boundaries.
   const history = messages
-    .filter((m) => m.history)
+    // Only a locally restricted editing and answering pipeline can reuse
+    // earlier local turns. Mixed routes never receive that material here.
+    .filter((m) => m.history && (!m.privateRecall || (localOnly && m.localRecall)))
     .slice(-6)
     .map(({ role, content }) => ({ role, content: clip(content, 1200) }))
   const files = turn.files.map(({ name, text }) => ({

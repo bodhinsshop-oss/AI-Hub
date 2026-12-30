@@ -9,9 +9,9 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
-if (-not $HubInstaller) { $HubInstaller = Join-Path $repo 'release/Beta/AI-Hub-Setup.exe' }
+if (-not $HubInstaller) { $HubInstaller = Join-Path $repo 'release/Windows/AI-Hub-Setup.exe' }
 if (-not $PickerInstaller) { $PickerInstaller = Join-Path $repo '../Auto AI Picker/release/Auto-AI-Picker-Setup.exe' }
-if (-not $Output) { $Output = Join-Path $repo 'release/Beta/AI-Bundle-Setup.exe' }
+if (-not $Output) { $Output = Join-Path $repo 'release/Windows/AI-Bundle-Setup.exe' }
 
 $hub = (Resolve-Path -LiteralPath $HubInstaller).Path
 $picker = (Resolve-Path -LiteralPath $PickerInstaller).Path

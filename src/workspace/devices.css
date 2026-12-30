@@ -1,0 +1,113 @@
+.devicesPanel {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  align-content: start;
+}
+.deviceCard {
+  display: grid;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  min-width: 0;
+}
+.deviceHeading,
+.deviceConnected {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.deviceConnected {
+  justify-content: space-between;
+}
+.deviceHeading h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+.deviceHeading svg,
+.deviceConnected svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.deviceConnected strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.deviceCard p {
+  margin: 0;
+  color: var(--muted);
+}
+.deviceCard label {
+  display: grid;
+  gap: 4px;
+}
+.deviceCard label input:not([type='checkbox']),
+.deviceCard select {
+  font: inherit;
+  padding: 7px;
+  color: inherit;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 7px;
+  width: 100%;
+}
+.devicePrimary {
+  justify-self: start;
+}
+.deviceCard .btn {
+  white-space: normal;
+}
+.deviceValue {
+  font-size: 0.82rem;
+  border: 1px solid var(--line);
+  padding: 7px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.devicePair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: start;
+}
+.devicePair img {
+  border-radius: 8px;
+}
+.devicePair div {
+  min-width: min(200px, 100%);
+  flex: 1;
+  display: grid;
+  gap: 7px;
+  justify-items: start;
+}
+.deviceSession,
+.deviceSession fieldset {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 8px;
+  min-width: 0;
+}
+.deviceSession fieldset {
+  margin: 7px 0 0;
+  max-height: 13rem;
+  overflow: auto;
+}
+.deviceCard .deviceCheck {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 4px;
+  overflow-wrap: anywhere;
+}
+.deviceCheck input {
+  flex: none;
+}
+.deviceEmpty {
+  padding: 8px 0;
+}

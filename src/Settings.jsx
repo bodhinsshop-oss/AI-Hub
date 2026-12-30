@@ -1,3 +1,4 @@
+import { supportsVision } from '../desktop/workspace/vision.mjs'
 import React, { useState } from 'react'
 import {
   Settings,
@@ -32,12 +33,14 @@ import {
   priceType,
 } from './ui.jsx'
 import { capabilities, cliTypes, costText } from '../desktop/policy.mjs'
+import { Ghost, PhantomSettings } from './Phantom.jsx'
 import canopyCloud from './canopy-cloud.svg'
 
 const sections = {
   General: Settings,
   Connections: Plug,
   Models: Cpu,
+  Phantom: Ghost,
   Usage: Wallet,
   Permissions: ShieldCheck,
 }
@@ -368,6 +371,18 @@ function EditModel({ model: m, back }) {
       <Row title="Available to AI Hub">
         <Toggle label="Allow this model" checked={!rule.off} onChange={(v) => set({ ...rule, off: !v })} />
       </Row>
+      {m.billing !== 'plan' && m.type !== 'deepseek' && (
+        <Row
+          title="Image input"
+          hint="Enable only for models that can read pictures. Auto uses this setting for image attachments."
+        >
+          <Toggle
+            label="Accept images"
+            checked={rule.vision ?? supportsVision(m)}
+            onChange={(v) => set({ ...rule, vision: v })}
+          />
+        </Row>
+      )}
       {m.billing === 'api' && (
         <>
           <h3>Maximum prices in USD per million tokens</h3>
@@ -682,7 +697,7 @@ export function ProjectSettings() {
 export function SettingsPanel({ initial }) {
   const { data, close } = useHub()
   const [section, set] = useState(Object.hasOwn(sections, initial) ? initial : 'General')
-  const Content = { General, Connections, Models, Usage, Permissions }[section]
+  const Content = { General, Connections, Models, Usage, Permissions, Phantom: PhantomSettings }[section]
   return (
     <Modal title="Settings" onClose={close} wide className="settingsDialog">
       <div className="settingsBody">

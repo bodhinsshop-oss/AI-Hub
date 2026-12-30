@@ -94,7 +94,8 @@ export function prior(m, domain) {
 
 export function estimateInput(messages) {
   let count = 3
-  for (const { content } of messages) {
+  for (const { content, images } of messages) {
+    count += (images?.length || 0) * 2048
     const bytes = Buffer.byteLength(content)
     // UTF-8 length handles non-Latin inputs. Symbols and code are denser than prose.
     const symbols = (content.match(/[{};<>=$/\\\d]/g) || []).length

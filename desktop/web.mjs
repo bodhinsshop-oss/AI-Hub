@@ -101,7 +101,13 @@ function pageText(buffer, mime, contentType) {
 export async function readWebPage(
   rawUrl,
   signal,
-  { resolve = lookup, requests = { http: httpRequest, https: httpsRequest }, authorize } = {},
+  {
+    resolve = lookup,
+    requests = { http: httpRequest, https: httpsRequest },
+    authorize,
+    noRedirect = false,
+    jsonOnly = false,
+  } = {},
 ) {
   const deadline = AbortSignal.timeout(12000)
   const combined = signal ? AbortSignal.any([signal, deadline]) : deadline
@@ -125,6 +131,7 @@ export async function readWebPage(
       const response = await getPage(url, ip, combined, requests)
       try {
         if ([301, 302, 303, 307, 308].includes(response.statusCode) && response.headers.location) {
+          if (noRedirect) throw new Error('This page redirects. Enter the final HTTPS address to preview it.')
           const next = new URL(response.headers.location, url)
           validateDestination(next)
           next.hash = ''
@@ -139,7 +146,8 @@ export async function readWebPage(
           throw new Error('The website returned HTTP ' + response.statusCode + '.')
         const contentType = String(response.headers['content-type'] || '')
         const mime = contentType.split(';')[0].trim()
-        if (!textualTypes.test(mime)) throw new Error('This page did not return readable web text.')
+        if (jsonOnly ? mime !== 'application/json' : !textualTypes.test(mime))
+          throw new Error('This page did not return readable web text.')
         if (response.headers['content-encoding'] && response.headers['content-encoding'] !== 'identity')
           throw new Error('The website returned compressed data. Open it in the browser to view it.')
         const chunks = []
@@ -153,6 +161,7 @@ export async function readWebPage(
           }
           chunks.push(bytes)
         }
+        if (jsonOnly) return Buffer.concat(chunks).toString('utf8')
         const text = pageText(Buffer.concat(chunks), mime, contentType)
         if (!text) throw new Error('No readable text was found. The site may require JavaScript or sign-in.')
         return (

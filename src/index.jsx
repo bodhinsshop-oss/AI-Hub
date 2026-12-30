@@ -1,6 +1,13 @@
 import React, { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
+  Archive,
+  Download,
+  LayoutGrid,
+  CalendarCheck,
+  Pin,
+  SquareDashed,
+  Library,
   PanelLeft,
   SquarePen,
   Search,
@@ -36,11 +43,17 @@ import {
   Loader,
 } from './ui.jsx'
 import { catalog } from '../desktop/policy.mjs'
-import { ChatMode, Composer } from './Composer.jsx'
+import { ChatMode, Composer, pendingDrafts } from './Composer.jsx'
 import { Conversation, TerminalPanel } from './Conversation.jsx'
 import { SettingsPanel, ProjectSettings } from './Settings.jsx'
 import './style.css'
 import './panels.css'
+import { AttachmentDialog } from './workspace/Attachments.jsx'
+import { Launcher, Dock } from './workspace/Dock.jsx'
+import { SearchDialog, ExportDialog, ThreadNotice } from './workspace/ChatTools.jsx'
+import './workspace/workspace.css'
+import './phantom.css'
+import { PhantomDialog } from './Phantom.jsx'
 
 function WindowControls() {
   const { data, invoke } = useHub()
@@ -63,9 +76,20 @@ function WindowControls() {
   )
 }
 function Sidebar() {
-  const { data, t, project, invoke, open, newChat, setSidebar, menu, setMenu } = useHub()
+  const { data, t, project, invoke, open, newChat, setSidebar, menu, setMenu, openPanel } = useHub()
+  const pending = pendingDrafts()
+  const draftLabel = (c) =>
+    !c.temporary && !c.turns.length && c.title === 'New chat' && c.id !== t.id && pending.get(c.id)
   const sorted = data.threads
-    .filter((item) => item.turns.length || item.starred || item.title !== 'New chat')
+    .filter(
+      (item) =>
+        !item.archived &&
+        (item.temporary ||
+          item.turns.length ||
+          item.starred ||
+          item.title !== 'New chat' ||
+          draftLabel(item)),
+    )
     .sort((a, b) => Number(b.starred) - Number(a.starred) || b.updated - a.updated)
   const ready = data.providers.filter((p) => p.status === 'ready')
   const shortcut = data.platform === 'darwin' ? '⌘' : 'Ctrl'
@@ -75,7 +99,13 @@ function Sidebar() {
       <header className="sideHead drag">
         <Brand />
         <strong>AI Hub</strong>
-        <span className="betaBadge">Beta</span>
+        <span className="betaBadge">
+          {data.version?.includes('-workspace.')
+            ? 'Workspace'
+            : data.version?.includes('-')
+              ? 'Preview'
+              : data.version}
+        </span>
         <IconButton label="Collapse sidebar" onClick={() => setSidebar(false)}>
           <PanelLeft />
         </IconButton>
@@ -88,6 +118,18 @@ function Sidebar() {
         <button onClick={() => open('search')}>
           <Search />
           Search chats<kbd>{shortcut} K</kbd>
+        </button>
+        <button onClick={() => open('workspace')}>
+          <LayoutGrid />
+          Workspace<kbd>{shortcut} .</kbd>
+        </button>
+        <button onClick={() => openPanel('media', { tab: 'library' })}>
+          <Library />
+          File library
+        </button>
+        <button onClick={() => openPanel('tasks', { tab: 'tasks' })}>
+          <CalendarCheck />
+          Tasks{data.running.length > 0 && <span className="count">{data.running.length}</span>}
         </button>
       </div>
       <div className="history">
@@ -110,7 +152,7 @@ function Sidebar() {
                 title={p.root}
                 onClick={() => {
                   const recent = data.threads
-                    .filter((c) => c.projectId === p.id)
+                    .filter((c) => c.projectId === p.id && !c.archived)
                     .sort((a, b) => b.updated - a.updated)[0]
                   recent ? invoke('select', { id: recent.id }) : newChat(p.id)
                 }}
@@ -124,36 +166,52 @@ function Sidebar() {
             </div>
           ))
         )}
-        <div className="sectionTitle recent">Recent chats</div>
+        <div className="sectionTitle recent">
+          {sorted[0]?.starred ? 'Pinned' : 'Recent chats'}
+          <IconButton label="Archived chats" onClick={() => open('search', 'archive')}>
+            <Archive />
+          </IconButton>
+        </div>
         {sorted.length ? (
-          sorted.map((c) => (
-            <div key={c.id} className={cx('navLine chatLine', c.id === t.id && 'chosen')}>
-              <button className="navItem" onClick={() => invoke('select', { id: c.id })} title={c.title}>
-                {c.starred ? (
-                  <Star className="star" />
-                ) : data.running.includes(c.id) ? (
-                  <Loader />
-                ) : c.projectId ? (
-                  <Folder />
-                ) : (
-                  <MessageCircle />
-                )}
-                <span>{c.title}</span>
-              </button>
-              <IconButton
-                label={'Options for ' + c.title}
-                onClick={(e) => {
-                  const r = e.currentTarget.getBoundingClientRect()
-                  setMenu(
-                    menu
-                      ? null
-                      : { id: c.id, x: r.left, y: Math.min(r.bottom + 3, window.innerHeight - 192) },
-                  )
-                }}
-              >
-                <MoreHorizontal />
-              </IconButton>
-            </div>
+          sorted.map((c, i) => (
+            <React.Fragment key={c.id}>
+              {i > 0 && sorted[i - 1].starred && !c.starred && (
+                <div className="sectionTitle recent">Recent chats</div>
+              )}
+              <div key={c.id} className={cx('navLine chatLine', c.id === t.id && 'chosen')}>
+                <button
+                  className="navItem"
+                  onClick={() => invoke('select', { id: c.id })}
+                  title={draftLabel(c) || c.title}
+                >
+                  {c.temporary ? (
+                    <SquareDashed />
+                  ) : c.starred ? (
+                    <Pin className="star" />
+                  ) : data.running.includes(c.id) ? (
+                    <Loader />
+                  ) : c.projectId ? (
+                    <Folder />
+                  ) : (
+                    <MessageCircle />
+                  )}
+                  <span>{draftLabel(c) || c.title}</span>
+                </button>
+                <IconButton
+                  label={'Options for ' + c.title}
+                  onClick={(e) => {
+                    const r = e.currentTarget.getBoundingClientRect()
+                    setMenu(
+                      menu
+                        ? null
+                        : { id: c.id, x: r.left, y: Math.min(r.bottom + 3, window.innerHeight - 265) },
+                    )
+                  }}
+                >
+                  <MoreHorizontal />
+                </IconButton>
+              </div>
+            </React.Fragment>
           ))
         ) : (
           <p className="noChats">Your chats will appear here.</p>
@@ -243,6 +301,9 @@ function TopBar() {
         Local only
         <ToggleVisual on={local} />
       </button>
+      <IconButton label="Open workspace" onClick={() => open('workspace')}>
+        <LayoutGrid />
+      </IconButton>
       <IconButton
         label="Terminal"
         className={cx(terminal && 'selected')}
@@ -282,9 +343,21 @@ function Menu() {
           <PenLine />
           Rename
         </button>
-        <button onClick={() => invoke('thread', { id: t.id, starred: !t.starred })}>
-          <Star />
-          {t.starred ? 'Unstar' : 'Star chat'}
+        {!t.temporary && (
+          <>
+            <button onClick={() => invoke('thread', { id: t.id, starred: !t.starred })}>
+              <Pin />
+              {t.starred ? 'Unpin chat' : 'Pin chat'}
+            </button>
+            <button onClick={() => invoke('thread', { id: t.id, archived: !t.archived })}>
+              <Archive />
+              {t.archived ? 'Restore chat' : 'Archive chat'}
+            </button>
+          </>
+        )}
+        <button onClick={() => open('export', t.id)}>
+          <Download />
+          Export chat
         </button>
         <button className="dangerText" onClick={() => open('delete', t.id)}>
           <Trash2 />
@@ -294,66 +367,24 @@ function Menu() {
     </div>
   )
 }
-function SearchDialog() {
-  const { data, invoke, close } = useHub()
-  const [q, set] = useState('')
-  const text = q.toLowerCase().trim()
-  const list = data.threads
-    .filter(
-      (t) =>
-        (t.turns.length || t.title !== 'New chat') &&
-        (t.title.toLowerCase().includes(text) ||
-          t.turns.some(
-            (a) =>
-              a.text.toLowerCase().includes(text) ||
-              a.replies.some((r) => r.text.toLowerCase().includes(text)),
-          )),
-    )
-    .sort((a, b) => b.updated - a.updated)
-  const jump = (id) => {
-    invoke('select', { id })
-    close()
-  }
-  return (
-    <Modal title="Search chats" onClose={close} className="searchDialog">
-      <div className="searchInput">
-        <Search />
-        <input
-          data-focus
-          placeholder="Search titles and messages"
-          value={q}
-          onChange={(e) => set(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' && list.length) jump(list[0].id)
-          }}
-        />
-      </div>
-      <div className="results">
-        {list.length ? (
-          list.map((t) => (
-            <button key={t.id} onClick={() => jump(t.id)}>
-              <MessageCircle />
-              <span>{t.title}</span>
-              <small>{new Date(t.updated).toLocaleDateString()}</small>
-            </button>
-          ))
-        ) : (
-          <p>{q ? 'No matching chats.' : 'Start a conversation to search it here.'}</p>
-        )}
-      </div>
-    </Modal>
-  )
-}
 function Dialogs() {
   const { modal, close, open, data, invoke } = useHub()
   const [value, set] = useState(data.threads.find((t) => t.id === modal?.arg)?.title || '')
   const id = modal?.arg
   if (!modal) return null
   switch (modal.name) {
+    case 'phantom':
+      return <PhantomDialog arg={modal.arg} />
     case 'settings':
       return <SettingsPanel initial={modal.arg} />
     case 'project':
       return <ProjectSettings />
+    case 'attachment':
+      return <AttachmentDialog />
+    case 'workspace':
+      return <Launcher />
+    case 'export':
+      return <ExportDialog />
     case 'search':
       return <SearchDialog />
     case 'mode': {
@@ -587,6 +618,16 @@ function Approval({ prompt: p }) {
   )
 }
 function App() {
+  const [requestedPanel, setPanel] = useState(null),
+    [full, setFull] = useState(false)
+  const composer = useRef(null),
+    [jump, setJump] = useState(null)
+  const [terminalDraft, setTerminalDraft] = useState(null)
+  function prefillTerminal(text) {
+    setTerminal(true)
+    setFull(false)
+    setTerminalDraft({ id: t.id, text })
+  }
   const [data, setData] = useState(null),
     [modal, setModal] = useState(null),
     [sidebar, setSidebar] = useState(true),
@@ -603,6 +644,8 @@ function App() {
   }
   async function invoke(op, payload, { quiet = false } = {}) {
     try {
+      if (op === 'new' || op === 'addProject')
+        payload = { ...payload, keepDrafts: [...pendingDrafts().keys()] }
       const result = await window.hub.invoke(op, payload)
       if (!result.ok) throw new Error(result.error)
       return result.value === undefined ? true : result.value
@@ -626,6 +669,15 @@ function App() {
   }, [])
   const t = data?.threads.find((t) => t.id === data.current),
     project = data?.projects.find((p) => p.id === t?.projectId)
+  // Never remount material from a temporary chat in a persistent tool.
+  const privateId = t?.temporary ? t.id : null
+  const panel = requestedPanel?.privateId === privateId ? requestedPanel : null
+  useLayoutEffect(() => {
+    if (requestedPanel && !panel) {
+      setPanel(null)
+      setFull(false)
+    }
+  }, [panel, requestedPanel])
   const local = !!(t?.localOnly || project?.localOnly)
   const models = data ? catalog(data.providers, data.settings, data.observations) : []
   const running = data?.running.includes(data.current)
@@ -645,6 +697,38 @@ function App() {
     setTerminal(false)
     close()
   }
+  const openPanel = (name, initial = {}) => {
+    setMenu(null)
+    close()
+    setFull(false)
+    setPanel({ name, initial, privateId, key: crypto.randomUUID() })
+    setTerminal(false)
+    setCanopy(false)
+  }
+  const closePanel = () => {
+    setPanel(null)
+    setFull(false)
+  }
+  const insertDraft = (text) => {
+    if (composer.current?.id !== t.id) return notify('Return to the original chat and try again.')
+    setFull(false)
+    composer.current.insert(text)
+  }
+  const addFiles = (files) => {
+    if (composer.current?.id !== t.id) {
+      for (const f of files || []) void invoke('detach', { id: f.id })
+      notify('Chat changed. Attach the files again in the intended chat.')
+      return false
+    }
+    setFull(false)
+    composer.current.attach(files)
+    return true
+  }
+  const jumpTo = (id, turn) => setJump({ id, turn })
+  // A search or reference jump applies to the current visit only.
+  useLayoutEffect(() => {
+    setJump((request) => (request?.id === t?.id ? request : null))
+  }, [t?.id])
   const thread = (d) => invoke('thread', { ...d, id: t.id })
   const settings = (d) => invoke('settings', d)
   const prompt = data?.prompts[0]
@@ -659,7 +743,13 @@ function App() {
         else if (terminal) setTerminal(false)
         return
       }
-      if (!ctrl || prompt) return
+      if (!ctrl || prompt || e.defaultPrevented) return
+      if (k === '.') {
+        e.preventDefault()
+        open('workspace')
+        return
+      }
+      if (e.target.closest?.('.monaco-editor')) return
       if (k === 'y' && e.shiftKey && !e.altKey && !modal && data?.platform === 'win32') {
         e.preventDefault()
         setMenu(null)
@@ -713,6 +803,16 @@ function App() {
     terminal,
     setTerminal,
     newChat,
+    openPanel,
+    closePanel,
+    panel,
+    insertDraft,
+    addFiles,
+    composer,
+    jumpTo,
+    jump,
+    terminalDraft,
+    prefillTerminal,
   }
   const empty = t.turns.length === 0
   return (
@@ -721,11 +821,25 @@ function App() {
         <Sidebar />
         <main>
           <TopBar />
-          <section className={cx('workspace', empty && 'empty', terminal && 'withTerminal')}>
-            {empty ? <Welcome /> : <Conversation key={t.id} />}
-            <Composer key={'composer' + t.id} />
-          </section>
-          {terminal && <TerminalPanel key={t.id} />}
+          <div className={cx('wsSplit', panel && 'wsSplitOpen', panel && full && 'wsFull')}>
+            <div className="wsChat">
+              <ThreadNotice />
+              <section className={cx('workspace', empty && 'empty', terminal && 'withTerminal')}>
+                {empty ? <Welcome /> : <Conversation key={t.id} />}
+                <Composer key={'composer' + t.id} />
+              </section>
+              {terminal && <TerminalPanel key={t.id} />}
+            </div>
+            {panel && (
+              <Dock
+                panel={panel}
+                onClose={closePanel}
+                full={full}
+                setFull={setFull}
+                suspended={!!(menu || prompt || modal || canopy)}
+              />
+            )}
+          </div>
         </main>
       </div>
       {menu && <Menu />}

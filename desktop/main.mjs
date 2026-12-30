@@ -1,8 +1,34 @@
-import { app, BrowserWindow, shell, safeStorage, dialog, ipcMain, Menu, session, clipboard } from 'electron'
+import { createDraftFiles } from './workspace/drafts.mjs'
+import { createConnectors } from './workspace/connectors.mjs'
+import { createDevices } from './workspace/devices.mjs'
+import { createTasks } from './workspace/tasks.mjs'
+import { createResearch } from './workspace/research.mjs'
+import { createCode } from './workspace/code.mjs'
+import { createPersonal } from './workspace/personal.mjs'
+import { createNative } from './native/index.mjs'
+import { createStudio } from './studio/index.mjs'
+import { createMedia } from './media/index.mjs'
+import {
+  app,
+  BrowserWindow,
+  WebContentsView,
+  desktopCapturer,
+  Notification,
+  shell,
+  safeStorage,
+  dialog,
+  ipcMain,
+  Menu,
+  session,
+  clipboard,
+} from 'electron'
 import { readFile, stat } from 'node:fs/promises'
 import { dirname, join, basename, extname } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { homedir } from 'node:os'
+import { createPhantom } from './phantom.mjs'
+import { branchThread, selectVersion } from './workspace/chats.mjs'
+import { exportChat } from './workspace/export.mjs'
 import { Engine } from './engine.mjs'
 import { createStore } from './store.mjs'
 import {
@@ -24,8 +50,20 @@ const here = dirname(fileURLToPath(import.meta.url))
 const index = join(here, '../dist/index.html')
 const previewBundle = process.platform === 'darwin' && process.env.AI_HUB_BUNDLE === '1'
 const testProfile = !app.isPackaged && !previewBundle && process.env.AI_HUB_TEST_PROFILE
-app.setName('AI Hub')
-app.setAppUserModelId('org.bodhin.aihub')
+const phantomPreview = app.isPackaged && app.getVersion().includes('-phantom.')
+const workspacePreview = app.isPackaged && app.getVersion().includes('-workspace.')
+app.setName(workspacePreview ? 'AI Hub Workspace' : phantomPreview ? 'AI Hub Phantom Preview' : 'AI Hub')
+if (workspacePreview && !app.commandLine.hasSwitch('user-data-dir'))
+  app.setPath('userData', join(app.getPath('appData'), 'AI Hub Workspace'))
+app.setAppUserModelId(
+  workspacePreview
+    ? 'org.bodhin.aihub.workspace'
+    : phantomPreview
+      ? 'org.bodhin.aihub.phantom'
+      : 'org.bodhin.aihub',
+)
+if (phantomPreview && !app.commandLine.hasSwitch('user-data-dir'))
+  app.setPath('userData', join(app.getPath('appData'), 'AI Hub Phantom Preview'))
 if (testProfile) app.setPath('userData', testProfile)
 if (!app.requestSingleInstanceLock()) {
   app.quit()
@@ -46,7 +84,17 @@ if (!app.requestSingleInstanceLock()) {
     })
 }
 let win,
+  native,
+  studio,
+  media,
+  personal,
+  research,
+  code,
+  tasks,
+  devices,
+  connectors,
   canopy,
+  phantom,
   store,
   state,
   engine,
@@ -61,20 +109,26 @@ const view = () => ({
   platform: process.platform,
   home: homedir(),
   version: app.getVersion(),
+  phantom: phantom?.features(),
   running: [...engine.jobs.keys()],
   maximized: !!win?.isMaximized(),
 })
+function sendView() {
+  const data = view()
+  win.webContents.send('state', data)
+  native?.publish(data)
+}
 function publish() {
   if (refreshTimer || closing) return
   refreshTimer = setTimeout(() => {
     refreshTimer = null
-    if (win && !win.isDestroyed()) win.webContents.send('state', view())
+    if (win && !win.isDestroyed()) sendView()
   }, 36)
 }
 function commit() {
   canopy?.sync()
   store.save()
-  if (win && !win.isDestroyed() && !closing) win.webContents.send('state', view())
+  if (win && !win.isDestroyed() && !closing) sendView()
 }
 function ask(info, signal) {
   signal.throwIfAborted()
@@ -137,7 +191,23 @@ function options(input) {
   const result = {},
     defaults = initialSettings()
   for (const [k, v] of Object.entries(input)) {
-    if (['setup', 'reducedMotion', 'autoTeam', 'showHints', 'preflight'].includes(k)) result[k] = !!v
+    if (
+      [
+        'setup',
+        'reducedMotion',
+        'autoTeam',
+        'showHints',
+        'preflight',
+        'phantom',
+        'phantomSources',
+        'phantomLive',
+        'phantomHistory',
+        'phantomAlerts',
+        'phantomHighlights',
+      ].includes(k)
+    )
+      result[k] = !!v
+    if (k === 'phantomThreshold') result[k] = Math.round(num(v, 50, 95, 75))
     if (k === 'theme') result.theme = pick(v, ['dark', 'light', 'system'], 'light')
     if (k === 'name') result.name = string(v, 50)
     if (k === 'memory') result.memory = string(v, 5000)
@@ -150,6 +220,7 @@ function options(input) {
 }
 function modelRule(p) {
   const r = { off: !!p.off }
+  if (typeof p.vision === 'boolean') r.vision = p.vision
   for (const k of ['inputRate', 'outputRate']) {
     if (Number.isFinite(p[k])) r[k] = clamp(p[k], 0, 1e6)
   }
@@ -174,7 +245,7 @@ async function refresh(p) {
   try {
     const models = cliTypes.includes(p.type)
       ? await discoverCLI(p, { signal })
-      : await discover(p, { key: key(p), signal })
+      : await discover(p, { key: key(p), signal, inspectVision: true })
     if (controller.signal.aborted) return
     p.models = models
       .filter((m) => typeof m.id === 'string' && m.id.length < 400 && isChatModel(m))
@@ -186,6 +257,7 @@ async function refresh(p) {
         sizeBytes: m.sizeBytes,
         context: m.context,
         efforts: m.efforts,
+        vision: m.vision,
         parameterB: m.parameterB,
       }))
     if (!p.models.length) throw new Error('No chat models were found. Load a model and refresh.')
@@ -201,6 +273,8 @@ async function refresh(p) {
   }
 }
 function changedSafety() {
+  connectors?.cancel()
+  phantom?.cancel()
   canopy?.close('Canopy stopped because permissions or connections changed.')
   engine.abortAll()
   for (const x of terminals.values()) x.abort()
@@ -253,52 +327,30 @@ function updateProvider(data) {
   if (!data.access || Object.keys(data).length > 2) void refresh(p)
   return p.id
 }
-const fileSelection = new Map()
-async function attach() {
-  const selected = await dialog.showOpenDialog(win, {
-    title: 'Attach text or code',
-    properties: ['openFile', 'multiSelections'],
-  })
-  if (selected.canceled) return []
-  const files = []
-  for (const path of selected.filePaths) {
-    const { size } = await stat(path)
-    const windows = engine
-      .all()
-      .map((m) => m.context)
-      .filter(Number.isFinite)
-    const capacity = windows.length ? Math.max(...windows) * 4 : 4e6
-    if (size > capacity) {
-      const decision = await dialog.showMessageBox(win, {
-        type: 'question',
-        message: 'Attach this large text file?',
-        detail:
-          basename(path) +
-          ' is ' +
-          (size / 1e6).toFixed(1) +
-          ' MB. It may exceed the available context and increase memory and token use.',
-        buttons: ['Skip file', 'Attach'],
-        cancelId: 0,
-        defaultId: 0,
-      })
-      if (decision.response !== 1) continue
-    }
-    const buf = await readFile(path)
-    const name = basename(path)
-    if (buf.includes(0) || /^\.env(?:\.|$)|\.(?:pem|key|pfx|kdbx)$/i.test(name))
-      throw new Error('Attach plain text or code without secrets.')
-    const text = new TextDecoder('utf8', { fatal: true }).decode(buf)
-    const id = uid()
-    fileSelection.set(id, { name, text })
-    files.push({ id, name, size: buf.length })
-  }
-  return files
+const fileSelection = createDraftFiles()
+const { stage } = fileSelection
+function sendFromDesktop(text) {
+  const thread = must(state.threads, state.current)
+  if (engine.jobs.has(thread.id)) throw new Error('Wait for the current task or start a new chat.')
+  return { threadId: thread.id, turnId: engine.send(thread, { text, files: [], tools: false, kind: '' }) }
 }
 function updateThread(t, d) {
   if ('title' in d) t.title = string(d.title, 100) || 'New chat'
-  if ('starred' in d) t.starred = !!d.starred
+  if ('starred' in d && !t.temporary) t.starred = !!d.starred
+  if ('archived' in d && !t.temporary) {
+    t.archived = !!d.archived
+    if (t.archived && state.current === t.id) {
+      let next = state.threads.find((x) => !x.archived && !x.temporary)
+      if (!next) {
+        next = makeThread()
+        state.threads.unshift(next)
+      }
+      state.current = next.id
+    }
+  }
   if ('localOnly' in d) {
     if (d.localOnly !== t.localOnly) {
+      phantom.cancel(t.id)
       engine.stop(t)
     }
     t.localOnly = !!d.localOnly
@@ -307,7 +359,22 @@ function updateThread(t, d) {
   if (Array.isArray(d.selected)) t.selected = [...new Set(d.selected.filter((k) => typeof k === 'string'))]
 }
 async function invoke(op, d = {}) {
+  if (op.startsWith('connectors:')) return connectors.handle(op.slice(11), d)
+  if (op.startsWith('devices:')) return devices.handle(op.slice(8), d)
+  if (op.startsWith('tasks:')) return tasks.handle(op.slice(6), d)
+  if (op.startsWith('research:')) return research.handle(op.slice(9), d)
+  if (op.startsWith('code:')) return code.handle(op.slice(5), d)
+  if (op.startsWith('personal:')) return personal(op.slice(9), d)
+  if (op.startsWith('media:')) {
+    const t = must(state.threads, d.id && ['media:pick', 'media:drop'].includes(op) ? d.id : state.current)
+    return media.handle(op.slice(6), { ...d, temporary: !!(t.temporary || d.temporary) })
+  }
+  if (op.startsWith('studio:'))
+    return studio.handle(op.slice(7), { ...d, temporary: !!must(state.threads, state.current).temporary })
+  if (op.startsWith('native:')) return native.handle(op.slice(7), d)
   switch (op) {
+    case 'phantom':
+      return phantom.handle(d)
     case 'canopy':
       if (!canopy || closing) throw new Error('Canopy requires Windows.')
       return canopy.handle(d)
@@ -337,6 +404,8 @@ async function invoke(op, d = {}) {
       )
         changedSafety()
       Object.assign(state.settings, next)
+      if (next.phantom === false || 'phantomHistory' in next || next.phantomSources === false)
+        phantom.cancel()
       break
     }
     case 'rule': {
@@ -393,14 +462,48 @@ async function invoke(op, d = {}) {
     }
     case 'new': {
       if (d.projectId) must(state.projects, d.projectId)
-      const thread = makeThread(d.projectId || null)
+      const thread = makeThread(d.temporary ? null : d.projectId || null)
+      if (d.temporary) thread.temporary = true
+      const keepDrafts = new Set(Array.isArray(d.keepDrafts) ? d.keepDrafts : [])
       state.threads = state.threads.filter(
-        (t) => t.title !== 'New chat' || t.turns.length || t.starred || t.projectId !== thread.projectId,
+        (t) =>
+          keepDrafts.has(t.id) ||
+          t.title !== 'New chat' ||
+          t.turns.length ||
+          t.starred ||
+          t.archived ||
+          t.temporary ||
+          thread.temporary ||
+          t.assistantId ||
+          t.projectId !== thread.projectId,
       )
       state.threads.unshift(thread)
       state.current = thread.id
       commit()
       return state.current
+    }
+    case 'exportChat':
+      return exportChat(win, dialog, must(state.threads, d.id), d.format)
+    case 'branch': {
+      const source = must(state.threads, d.id)
+      if (engine.jobs.has(source.id)) throw new Error('Finish or stop the current task first.')
+      const turn = must(source.turns, d.turn)
+      const edit = typeof d.text === 'string'
+      if (edit && (!d.text.trim() || d.text.length > 200000))
+        throw new Error('Enter a shorter, nonempty message.')
+      const copy = branchThread(source, d.turn, edit)
+      if (turn.localOnly) copy.localOnly = true
+      state.threads.unshift(copy)
+      state.current = copy.id
+      if (edit) engine.send(copy, { text: d.text, files: structuredClone(turn.files || []), tools: false })
+      commit()
+      return copy.id
+    }
+    case 'version': {
+      const t = must(state.threads, d.id)
+      if (engine.jobs.has(t.id)) throw new Error('Wait until the task finishes.')
+      selectVersion(t, d.turn)
+      break
     }
     case 'select':
       state.current = must(state.threads, d.id).id
@@ -409,9 +512,14 @@ async function invoke(op, d = {}) {
       updateThread(must(state.threads, d.id), d)
       break
     case 'delete': {
+      phantom.cancel(d.id)
       engine.stop(must(state.threads, d.id))
       terminals.get(d.id)?.abort()
       state.threads = state.threads.filter((t) => t.id !== d.id)
+      if (state.workPlans)
+        for (let i = state.workPlans.length - 1; i >= 0; --i)
+          if (state.workPlans[i].threadId === d.id) state.workPlans.splice(i, 1)
+      if (state.memories) state.memories = state.memories.filter((m) => m.threadId !== d.id)
       if (!state.threads.length) state.threads.push(makeThread())
       if (state.current === d.id) state.current = state.threads[0].id
       break
@@ -428,7 +536,7 @@ async function invoke(op, d = {}) {
         project = { id: uid(), root, name: basename(root) || root, localOnly: false, permissions: {} }
         state.projects.push(project)
       }
-      return invoke('new', { projectId: project.id })
+      return invoke('new', { projectId: project.id, keepDrafts: d.keepDrafts })
     }
     case 'project': {
       const p = must(state.projects, d.id)
@@ -439,6 +547,7 @@ async function invoke(op, d = {}) {
         instructions !== (p.instructions || '')
       if (changed || ('localOnly' in d && p.localOnly !== !!d.localOnly)) {
         for (const t of state.threads.filter((t) => t.projectId === p.id)) {
+          phantom.cancel(t.id)
           engine.stop(t)
           if (changed) terminals.get(t.id)?.abort()
         }
@@ -449,19 +558,25 @@ async function invoke(op, d = {}) {
       p.instructions = instructions
       break
     }
+    case 'fileView':
+    case 'fileReuse':
+    case 'fileOCR':
+    case 'fileUpdate': {
+      if (d.id !== state.current) throw new Error('The chat changed. Open the file again.')
+      const action = { fileView: 'inspect', fileReuse: 'reuse', fileOCR: 'ocr', fileUpdate: 'update' }[op]
+      return fileSelection[action](must(state.threads, d.id), d)
+    }
     case 'detach':
       fileSelection.delete(d.id)
       return
     case 'attach':
-      return attach()
+      return media.handle('pick', { temporary: !!must(state.threads, state.current).temporary })
     case 'feedback':
       return engine.feedback(must(state.threads, d.id), d.turn, d.reply, d.value)
     case 'preview':
     case 'send': {
       const t = must(state.threads, d.id)
-      const files = (d.files || []).map((id) => fileSelection.get(id)).filter(Boolean)
-      if ((d.files?.length ?? 0) !== files.length)
-        throw new Error('A file is no longer available. Attach it again.')
+      const files = fileSelection.read(t, d.files || [])
       const request = {
         text: String(d.text ?? '').trim(),
         kind: pick(d.kind, ['side', 'steer'], ''),
@@ -477,12 +592,19 @@ async function invoke(op, d = {}) {
       const t = must(state.threads, d.id),
         turn = must(t.turns, d.turn)
       if (engine.jobs.has(t.id)) throw new Error('Wait for this task to finish before retrying.')
+      if (turn.scheduled || turn.work) throw new Error('Use Tasks to review and run this step again.')
+      if (turn.localOnly && !engine.local(t))
+        throw new Error('Turn on Local only before retrying this message.')
+      if (turn.actions.some((a) => ['done', 'interrupted', 'running', 'stopped', 'error'].includes(a.status)))
+        throw new Error('This request already ran an action. Branch to continue without repeating it.')
+      if (t.versions) delete t.versions[turn.retryOf || turn.id]
       return engine.send(t, {
         text: turn.text,
         files: turn.files,
         tools: turn.tools,
         changes: turn.changes,
         retryOf: turn.retryOf ?? turn.id,
+        sources: turn.sources,
       })
     }
     case 'control': {
@@ -539,7 +661,7 @@ async function invoke(op, d = {}) {
 function window() {
   const mac = process.platform === 'darwin'
   win = new BrowserWindow({
-    title: 'AI Hub',
+    title: workspacePreview ? 'AI Hub Workspace' : 'AI Hub',
     show: false,
     width: 1320,
     height: 870,
@@ -562,6 +684,85 @@ function window() {
     },
   })
   canopy?.attach(win)
+  media = createMedia({ win, app, dialog, stage, desktopCapturer })
+  connectors = createConnectors({
+    win,
+    app,
+    dialog,
+    store,
+    seal,
+    unseal: (value) => key({ sealedKey: value }),
+    stage,
+    openExternal,
+  })
+  engine.io.connectors = connectors
+  devices = createDevices({
+    win,
+    app,
+    store,
+    dialog,
+    commit,
+    engine,
+    sendRemote: ({ id, text }) => {
+      const thread = must(state.threads, id)
+      if (thread.temporary || thread.archived || thread.workId || thread.automation)
+        throw new Error('Use a regular shared chat.')
+      if (engine.jobs.has(id)) throw new Error('Wait for the active turn to finish.')
+      return { threadId: id, turnId: engine.send(thread, { text, files: [], tools: false, remote: true }) }
+    },
+  })
+  tasks = createTasks({
+    store,
+    engine,
+    commit,
+    notify: (title, body, id) => {
+      if (!Notification.isSupported() || testProfile) return
+      const n = new Notification({ title: 'AI Hub · ' + title, body, silent: true })
+      n.on('click', () => {
+        if (!win || win.isDestroyed()) return
+        if (id && state.threads.some((t) => t.id === id)) {
+          state.current = id
+          commit()
+        }
+        if (win.isMinimized()) win.restore()
+        win.show()
+        win.focus()
+      })
+      n.show()
+    },
+  })
+  code = createCode({ win, app, dialog, store, commit, engine })
+  research = createResearch({
+    win,
+    app,
+    dialog,
+    store,
+    commit,
+    openExternal,
+    sendResearch: ({ id, text, sources }) => {
+      const thread = must(state.threads, id)
+      if (engine.jobs.has(id)) throw new Error('Wait for the current task to finish first.')
+      if (state.current !== id) throw new Error('Return to the original chat to share these sources.')
+      return { threadId: id, turnId: engine.send(thread, { text, files: [], tools: false, sources }) }
+    },
+  })
+  personal = createPersonal({ store, engine, commit, dialog, win, media, invoke })
+  studio = createStudio({
+    win,
+    app,
+    dialog,
+    BrowserWindow,
+    WebContentsView,
+    session,
+    registerFile: async ({ path, name, temporary }) => {
+      if (!temporary && !state.threads.find((t) => t.id === state.current)?.temporary)
+        await media.importFiles([{ name, bytes: await readFile(path) }], {
+          stageFiles: false,
+          purpose: 'generated',
+        })
+    },
+  })
+  native = createNative({ win, app, dialog, send: sendFromDesktop, view })
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
   win.webContents.on('will-navigate', (e) => e.preventDefault())
   win.webContents.on('will-attach-webview', (e) => e.preventDefault())
@@ -589,6 +790,14 @@ function window() {
     }
   })
   win.on('closed', () => {
+    native?.close()
+    studio?.close()
+    connectors?.close()
+    devices?.close()
+    tasks?.close()
+    research?.close()
+    code?.close?.()
+    fileSelection.clear()
     win = null
   })
   void win.loadFile(index)
@@ -598,7 +807,24 @@ async function init() {
   store = createStore(join(app.getPath('userData'), 'private'))
   state = store.state
   if (process.platform === 'win32') canopy = createCanopy(state, () => win, openExternal)
-  engine = new Engine(store, { publish, ask, key, openExternal, openApp })
+  phantom = createPhantom({
+    store,
+    publish,
+    getEngine: () => engine,
+    approve: async (url) => {
+      const { response } = await dialog.showMessageBox(win, {
+        type: 'question',
+        title: 'Phantom',
+        message: 'Send this request to verify the answer?',
+        detail: url + '\n\nOnly this address will be requested. No chat history or cookies will be sent.',
+        buttons: ['Cancel', 'Verify'],
+        defaultId: 0,
+        cancelId: 0,
+      })
+      return response === 1
+    },
+  })
+  engine = new Engine(store, { publish, ask, key, openExternal, openApp, phantom })
   session.defaultSession.setPermissionRequestHandler((_w, _permission, cb) => cb(false))
   session.defaultSession.setPermissionCheckHandler(() => false)
   session.defaultSession.webRequest.onBeforeRequest(
@@ -635,6 +861,7 @@ async function init() {
   })
   app.on('will-quit', () => {
     closing = true
+    phantom?.cancel()
     canopy?.close()
     for (const c of scans.values()) c.abort()
     store.save()
