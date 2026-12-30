@@ -10,6 +10,8 @@ We then reconstructed the same 540 conversations using the packaged Windows code
 
 The 540 included 300 real local model outputs on newly written prompts and 240 independently written challenges. On the 300 model replies alone, both runs caught 29 of 127 errors. They warned on 17 and 20 of 173 controls respectively. AI reviewers checked the labels against provided evidence. The sample does not represent every model or subject.
 
+**Did it highlight the error?** We rechecked the same 540 replies. Two independent AI reviewers agreed the Windows app highlighted an actual error in **72 of 247 incorrect replies (29.1%)**. For the remaining 8 of the 80 incorrect replies that triggered a warning, no highlighted passage got two positive ratings. On the 300 model replies alone, they both identified an error in the highlighted text in **22 of 127 incorrect replies (17.3%)**. [Read the passage review and inspect the ratings](https://github.com/bodhinsshop-oss/AI-Hub/blob/main/docs/phantom-accuracy.md#did-phantom-highlight-the-error).
+
 | Interface | Errors caught | False alarms |
 | --- | ---: | ---: |
 | Windows detector, direct input | 79/247 | 25/293 |

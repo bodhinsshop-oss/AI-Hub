@@ -16,9 +16,23 @@ assert(['0.5.0', '0.5.1'].includes(version))
 const baseline = version === '0.5.0'
 const report = JSON.parse(await readFile('docs/benchmarks/phantom-0.5.1.json', 'utf8'))
 const directory = process.env.PHANTOM_OUT || '.test-artifacts/phantom-v2'
-const temp = await mkdtemp(join(tmpdir(), 'phantom-replay-windows-'))
 const results = []
 const lowMemory = process.argv.includes('--low-memory')
+const verifyHighlights = process.argv.includes('--check-highlights')
+const expectedHighlights = new Map()
+if (verifyHighlights) {
+  assert(!baseline && !lowMemory, 'Check highlights on the full 0.5.1 release')
+  const audit = JSON.parse(await readFile('docs/benchmarks/phantom-highlights-0.5.1.json', 'utf8'))
+  assert.equal(audit.revision, report.freezes.current.revision)
+  for (const row of audit.rows) {
+    const entries = row.windows === 'same' ? row.direct : row.windows
+    expectedHighlights.set(
+      row.id,
+      entries.map(([start, end, kind]) => [start, end, kind]),
+    )
+  }
+}
+const temp = await mkdtemp(join(tmpdir(), 'phantom-replay-windows-'))
 const resourceLimits = []
 let currentId
 let service
@@ -128,11 +142,24 @@ try {
       const missing = ['semantic', 'grounding', 'localization', 'secondary'].filter(
         (k) => result[k] === 'unavailable',
       )
+      if (verifyHighlights) {
+        assert.equal(resourceLimits.length, 0, 'Replay hit the memory cutoff at ' + resourceLimits[0])
+        assert.deepEqual(missing, [], 'Offline checks unavailable on ' + id)
+        const spans = result.findings
+          .filter((f) => f.weight >= 75)
+          .map(({ start, end, kind }) => [start, end, kind])
+        assert.deepEqual(spans, expectedHighlights.get(id) || [], id)
+        expectedHighlights.delete(id)
+      }
       results.push({ id, issue, expected, score: result.score, missing })
     }
     console.log(name, results.length, 'replayed')
   }
   assert.equal(results.length, 540)
+  if (verifyHighlights) {
+    assert.equal(expectedHighlights.size, 0)
+    console.log('All 540 Windows high-warning passage lists match the audit.')
+  }
   const count = (issue, high) => results.filter((r) => r.issue === issue && r.score >= 75 === high).length
   const summary = {
     revision: report.freezes[baseline ? 'baseline' : 'current'].revision,

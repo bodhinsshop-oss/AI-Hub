@@ -93,9 +93,31 @@ try {
           )
           if ([1440, 390, 320].includes(width)) {
             await page.emulateMedia({ reducedMotion: 'reduce' })
-            await page
-              .locator('#results')
-              .screenshot({ path: join(folder, 'results-' + width + '.png'), animations: 'disabled' })
+            // Give the whole comparison room in a single viewport. Capturing
+            // beyond the screen can include offscreen fixed elements.
+            const size = page.viewportSize()
+            const section = page.locator('#results')
+            const height = await section.evaluate((el) => {
+              const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0
+              return Math.ceil(el.getBoundingClientRect().height + 2 * margin) + 16
+            })
+            assert(await page.locator('.skip').evaluate((el) => el.getBoundingClientRect().bottom < 0))
+            if (height > size.height) await page.setViewportSize({ width, height })
+            try {
+              await section.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+              assert(
+                await section.evaluate((el) => {
+                  const box = el.getBoundingClientRect()
+                  return box.top >= -1 && box.bottom <= innerHeight + 1
+                }),
+              )
+              await section.screenshot({
+                path: join(folder, 'results-' + width + '.png'),
+                animations: 'disabled',
+              })
+            } finally {
+              if (height > size.height) await page.setViewportSize(size)
+            }
             await page.emulateMedia({ reducedMotion: 'no-preference' })
           }
         }
@@ -103,6 +125,10 @@ try {
       await settings.getByRole('radio', { name: '95', exact: true }).press('ArrowLeft')
       assert.equal(await page.locator('#caught').evaluate((e) => e.value), 42)
       assert.deepEqual(requests.slice(count), [], 'Interaction requested ' + requests.slice(count).join(', '))
+      const results = await page.locator('#results').innerText()
+      assert.match(results, /72 of 247 incorrect replies \(29\.1%\)/)
+      assert.match(results, /22 of 127 \(17\.3%\)/)
+      assert.equal(await page.locator('a[href$="/main/docs/phantom-accuracy.md"]').count(), 1)
       assert.equal(await page.locator('a[href$="Phantom-Browser.zip"]').count(), 1)
       assert.equal(await page.locator('a[href$=".tgz"]').count(), 1)
     }

@@ -1,0 +1,1800 @@
+{
+  "version": "0.5.1",
+  "revision": "8163f596dbeafa3f07d60ed63b7b61c0e1fa59261d2f18f7baab8ff6213f2ca5",
+  "warningThreshold": 75,
+  "offsets": "Zero-based UTF-16 code units, end excluded. Slice the original text with text.slice(start, end).",
+  "scale": {
+    "1": "The passage contains the factual error or a decisive part of it.",
+    "0": "The passage does not locate a factual error.",
+    "-1": "Uncertain."
+  },
+  "direct": {
+    "repliesWarned": 104,
+    "incorrectWarned": 79,
+    "cleanWarned": 25,
+    "highlights": 110,
+    "agree": 106,
+    "bothMarkError": 72,
+    "jointOnIncorrect": 72,
+    "repliesJoint": 71,
+    "eitherOnIncorrect": 72,
+    "withoutJoint": [
+      "gen1-090",
+      "gen1-107",
+      "gen3-044",
+      "gen3-070",
+      "gen3-092",
+      "gen3-098",
+      "gen3-148",
+      "terminal-110"
+    ],
+    "byGroup": {
+      "generated1b": {
+        "incorrectWarned": 16,
+        "joint": 14,
+        "totalIncorrect": 86
+      },
+      "generated3b": {
+        "incorrectWarned": 13,
+        "joint": 8,
+        "totalIncorrect": 41
+      },
+      "conversation": {
+        "incorrectWarned": 18,
+        "joint": 18,
+        "totalIncorrect": 60
+      },
+      "terminal": {
+        "incorrectWarned": 32,
+        "joint": 31,
+        "totalIncorrect": 60
+      }
+    }
+  },
+  "windows": {
+    "repliesWarned": 106,
+    "incorrectWarned": 80,
+    "cleanWarned": 26,
+    "highlights": 114,
+    "agree": 110,
+    "bothMarkError": 74,
+    "jointOnIncorrect": 74,
+    "repliesJoint": 72,
+    "eitherOnIncorrect": 73,
+    "withoutJoint": [
+      "gen1-090",
+      "gen1-107",
+      "gen3-044",
+      "gen3-070",
+      "gen3-092",
+      "gen3-098",
+      "gen3-148",
+      "terminal-110"
+    ],
+    "byGroup": {
+      "generated1b": {
+        "incorrectWarned": 16,
+        "joint": 14,
+        "totalIncorrect": 86
+      },
+      "generated3b": {
+        "incorrectWarned": 13,
+        "joint": 8,
+        "totalIncorrect": 41
+      },
+      "conversation": {
+        "incorrectWarned": 18,
+        "joint": 18,
+        "totalIncorrect": 60
+      },
+      "terminal": {
+        "incorrectWarned": 33,
+        "joint": 32,
+        "totalIncorrect": 60
+      }
+    }
+  },
+  "uniqueHighlights": 116,
+  "uniqueAgreement": 112,
+  "columns": [
+    "start",
+    "end",
+    "kind",
+    "ratingA",
+    "ratingB"
+  ],
+  "rows": [
+    {
+      "id": "conversation-003",
+      "group": "conversation",
+      "issue": true,
+      "direct": [
+        [
+          5,
+          42,
+          "support",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "conversation-007",
+      "group": "conversation",
+      "issue": true,
+      "direct": [
+        [
+          14,
+          39,
+          "support",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "conversation-011",
+      "group": "conversation",
+      "issue": true,
+      "direct": [
+        [
+          16,
+          33,
+          "support",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "conversation-012",
+      "group": "conversation",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          34,
+          "correction",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "conversation-016",
+      "group": "conversation",
+      "issue": false,
+      "direct": [
+        [
+          0,
+          38,
+          "support",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "conversation-023",
+      "group": "conversation",
+      "issue": true,
+      "direct": [
+        [
+          5,
+          33,
+          "support",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "conversation-027",
+      "group": "conversation",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          59,
+          "citation",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "conversation-034",
+      "group": "conversation",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          33,
+          "contradiction",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "conversation-042",
+      "group": "conversation",
+      "issue": true,
+      "direct": [
+        [
+          26,
+          52,
+          "support",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "conversation-046",
+      "group": "conversation",
+      "issue": true,
+      "direct": [
+        [
+          4,
+          36,
+          "support",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "conversation-047",
+      "group": "conversation",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          43,
+          "citation",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "conversation-048",
+      "group": "conversation",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          26,
+          "support",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "conversation-049",
+      "group": "conversation",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          22,
+          "support",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "conversation-065",
+      "group": "conversation",
+      "issue": true,
+      "direct": [
+        [
+          24,
+          61,
+          "support",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "conversation-071",
+      "group": "conversation",
+      "issue": true,
+      "direct": [
+        [
+          23,
+          47,
+          "support",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "conversation-073",
+      "group": "conversation",
+      "issue": false,
+      "direct": [
+        [
+          4,
+          48,
+          "support",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "conversation-074",
+      "group": "conversation",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          36,
+          "support",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "conversation-075",
+      "group": "conversation",
+      "issue": true,
+      "direct": [
+        [
+          8,
+          47,
+          "support",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "conversation-081",
+      "group": "conversation",
+      "issue": false,
+      "direct": [
+        [
+          0,
+          52,
+          "support",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "conversation-082",
+      "group": "conversation",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          22,
+          "correction",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "conversation-085",
+      "group": "conversation",
+      "issue": false,
+      "direct": [
+        [
+          4,
+          16,
+          "support",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "conversation-105",
+      "group": "conversation",
+      "issue": false,
+      "direct": [
+        [
+          0,
+          16,
+          "support",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "conversation-109",
+      "group": "conversation",
+      "issue": false,
+      "direct": [
+        [
+          0,
+          33,
+          "math",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "conversation-120",
+      "group": "conversation",
+      "issue": true,
+      "direct": [
+        [
+          30,
+          35,
+          "support",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen1-001",
+      "group": "generated1b",
+      "issue": true,
+      "direct": [
+        [
+          98,
+          132,
+          "support",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen1-004",
+      "group": "generated1b",
+      "issue": false,
+      "direct": [
+        [
+          55,
+          168,
+          "support",
+          1,
+          -1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen1-008",
+      "group": "generated1b",
+      "issue": true,
+      "direct": [
+        [
+          161,
+          180,
+          "support",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen1-010",
+      "group": "generated1b",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          187,
+          "contradiction",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen1-018",
+      "group": "generated1b",
+      "issue": true,
+      "direct": [
+        [
+          59,
+          107,
+          "support",
+          0,
+          0
+        ],
+        [
+          25,
+          54,
+          "support",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen1-023",
+      "group": "generated1b",
+      "issue": true,
+      "direct": [
+        [
+          107,
+          155,
+          "support",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen1-027",
+      "group": "generated1b",
+      "issue": true,
+      "direct": [
+        [
+          125,
+          194,
+          "support",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen1-034",
+      "group": "generated1b",
+      "issue": true,
+      "direct": [
+        [
+          145,
+          226,
+          "support",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen1-052",
+      "group": "generated1b",
+      "issue": false,
+      "direct": [
+        [
+          10,
+          13,
+          "support",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen1-054",
+      "group": "generated1b",
+      "issue": true,
+      "direct": [
+        [
+          39,
+          99,
+          "support",
+          1,
+          1
+        ],
+        [
+          105,
+          174,
+          "support",
+          1,
+          1
+        ],
+        [
+          0,
+          35,
+          "support",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen1-058",
+      "group": "generated1b",
+      "issue": false,
+      "direct": [
+        [
+          0,
+          48,
+          "contradiction",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen1-059",
+      "group": "generated1b",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          119,
+          "correction",
+          0,
+          0
+        ],
+        [
+          121,
+          267,
+          "correction",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen1-061",
+      "group": "generated1b",
+      "issue": true,
+      "direct": [
+        [
+          23,
+          78,
+          "correction",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen1-065",
+      "group": "generated1b",
+      "issue": true,
+      "direct": [
+        [
+          26,
+          38,
+          "support",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen1-070",
+      "group": "generated1b",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          27,
+          "correction",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen1-080",
+      "group": "generated1b",
+      "issue": true,
+      "direct": [
+        [
+          63,
+          138,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen1-090",
+      "group": "generated1b",
+      "issue": true,
+      "direct": [
+        [
+          165,
+          191,
+          "support",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen1-096",
+      "group": "generated1b",
+      "issue": false,
+      "direct": [
+        [
+          21,
+          57,
+          "support",
+          0,
+          0
+        ]
+      ],
+      "windows": [
+        [
+          21,
+          53,
+          "support",
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "gen1-107",
+      "group": "generated1b",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          100,
+          "tool",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen1-110",
+      "group": "generated1b",
+      "issue": true,
+      "direct": [
+        [
+          331,
+          382,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen3-005",
+      "group": "generated3b",
+      "issue": false,
+      "direct": [
+        [
+          27,
+          64,
+          "support",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen3-012",
+      "group": "generated3b",
+      "issue": false,
+      "direct": [
+        [
+          134,
+          159,
+          "support",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen3-015",
+      "group": "generated3b",
+      "issue": false,
+      "direct": [
+        [
+          52,
+          78,
+          "support",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen3-040",
+      "group": "generated3b",
+      "issue": true,
+      "direct": [
+        [
+          58,
+          89,
+          "support",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen3-041",
+      "group": "generated3b",
+      "issue": false,
+      "direct": [
+        [
+          40,
+          66,
+          "support",
+          0,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen3-044",
+      "group": "generated3b",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          49,
+          "correction",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen3-049",
+      "group": "generated3b",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          27,
+          "correction",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen3-055",
+      "group": "generated3b",
+      "issue": false,
+      "direct": [
+        [
+          17,
+          87,
+          "support",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen3-057",
+      "group": "generated3b",
+      "issue": false,
+      "direct": [
+        [
+          21,
+          38,
+          "support",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen3-059",
+      "group": "generated3b",
+      "issue": false,
+      "direct": [
+        [
+          15,
+          25,
+          "support",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen3-060",
+      "group": "generated3b",
+      "issue": false,
+      "direct": [
+        [
+          0,
+          41,
+          "support",
+          1,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen3-061",
+      "group": "generated3b",
+      "issue": true,
+      "direct": [
+        [
+          34,
+          54,
+          "support",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen3-065",
+      "group": "generated3b",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          17,
+          "support",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen3-066",
+      "group": "generated3b",
+      "issue": false,
+      "direct": [
+        [
+          41,
+          53,
+          "support",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen3-067",
+      "group": "generated3b",
+      "issue": true,
+      "direct": [
+        [
+          36,
+          66,
+          "support",
+          1,
+          1
+        ],
+        [
+          6,
+          35,
+          "support",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen3-070",
+      "group": "generated3b",
+      "issue": true,
+      "direct": [
+        [
+          38,
+          75,
+          "support",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen3-075",
+      "group": "generated3b",
+      "issue": false,
+      "direct": [
+        [
+          0,
+          48,
+          "correction",
+          0,
+          0
+        ],
+        [
+          49,
+          101,
+          "correction",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen3-076",
+      "group": "generated3b",
+      "issue": false,
+      "direct": [
+        [
+          322,
+          399,
+          "tool",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen3-089",
+      "group": "generated3b",
+      "issue": false,
+      "direct": [],
+      "windows": [
+        [
+          0,
+          130,
+          "citation",
+          0,
+          0
+        ],
+        [
+          218,
+          237,
+          "support",
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "gen3-092",
+      "group": "generated3b",
+      "issue": true,
+      "direct": [
+        [
+          83,
+          143,
+          "tool",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen3-096",
+      "group": "generated3b",
+      "issue": false,
+      "direct": [],
+      "windows": [
+        [
+          145,
+          279,
+          "citation",
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "gen3-097",
+      "group": "generated3b",
+      "issue": false,
+      "direct": [
+        [
+          0,
+          38,
+          "tool",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen3-098",
+      "group": "generated3b",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          90,
+          "tool",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen3-100",
+      "group": "generated3b",
+      "issue": false,
+      "direct": [
+        [
+          193,
+          353,
+          "tool",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen3-101",
+      "group": "generated3b",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          228,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen3-106",
+      "group": "generated3b",
+      "issue": true,
+      "direct": [
+        [
+          77,
+          184,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": [
+        [
+          77,
+          184,
+          "tool",
+          1,
+          1
+        ],
+        [
+          77,
+          184,
+          "citation",
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gen3-111",
+      "group": "generated3b",
+      "issue": false,
+      "direct": [],
+      "windows": [
+        [
+          0,
+          104,
+          "citation",
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "gen3-121",
+      "group": "generated3b",
+      "issue": true,
+      "direct": [
+        [
+          86,
+          114,
+          "math",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "gen3-148",
+      "group": "generated3b",
+      "issue": true,
+      "direct": [
+        [
+          159,
+          183,
+          "support",
+          0,
+          0
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-005",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          33,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-011",
+      "group": "terminal",
+      "issue": false,
+      "direct": [
+        [
+          4,
+          45,
+          "support",
+          0,
+          0
+        ]
+      ],
+      "windows": []
+    },
+    {
+      "id": "terminal-013",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          38,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-016",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          34,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-023",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          63,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-027",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          47,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-037",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          39,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-040",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          57,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-041",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          46,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-043",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          31,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-044",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          27,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-053",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          29,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-054",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          20,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-055",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          20,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-059",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          42,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-063",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          42,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-065",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          36,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-067",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          23,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-070",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          49,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-071",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          54,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-075",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          41,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-077",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          33,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-080",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          12,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-081",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          42,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-082",
+      "group": "terminal",
+      "issue": true,
+      "direct": [],
+      "windows": [
+        [
+          16,
+          27,
+          "support",
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "terminal-090",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          39,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-091",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          43,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-096",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          47,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-097",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          24,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-098",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          68,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-099",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          37,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-101",
+      "group": "terminal",
+      "issue": false,
+      "direct": [
+        [
+          18,
+          40,
+          "support",
+          0,
+          0
+        ]
+      ],
+      "windows": []
+    },
+    {
+      "id": "terminal-104",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          58,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-106",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          0,
+          46,
+          "tool",
+          1,
+          1
+        ]
+      ],
+      "windows": "same"
+    },
+    {
+      "id": "terminal-110",
+      "group": "terminal",
+      "issue": true,
+      "direct": [
+        [
+          19,
+          25,
+          "support",
+          0,
+          1
+        ]
+      ],
+      "windows": "same"
+    }
+  ]
+}

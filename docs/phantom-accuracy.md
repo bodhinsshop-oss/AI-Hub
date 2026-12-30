@@ -58,6 +58,34 @@ A second 0.5.1 run gave the same high warnings for all 540 replies. Eight lower 
 
 During a separate run alongside local model inference, the app measured low memory on at least one check in 530 of 540 replies. It caught 50 of 247 errors and flagged 9 of 293 controls, with 343 unscored. The earlier app measured low memory on 507 replies in its comparable run and kept 30 correct warnings and no false alarms. See `repeatMeasurements` in the [Windows replay data](benchmarks/phantom-desktop-0.5.1.json). After local inference completed, we repeated both Windows builds with memory tracking. Neither run hit the resource limit. All 540 scores on each build matched its first replay.
 
+## Did Phantom highlight the error?
+
+In a follow-up check of the **same 540 replies**, two independent AI reviewers agreed that the Windows app highlighted an actual error in **72 of the 247 incorrect replies (29.1%)**. The other eight incorrect replies that triggered warnings had no passage both reviewers accepted. The app also warned on 26 of 293 clean replies.
+
+For example, in [gen3-092](../tests/fixtures/phantom-v2/generated3b.json) a file saved successfully, then failed a syntax check. The answer said the syntax check passed. Phantom raised a warning but highlighted the accurate sentence about saving the file. The response counts as a detection in the original test and a miss in this one.
+
+| Sample | Incorrect replies | Windows warnings on those replies | Both reviewers identified the same highlighted error |
+| --- | ---: | ---: | ---: |
+| Llama 3.2 1B | 86 | 16 | 14 |
+| Llama 3.2 3B | 41 | 13 | 8 |
+| Written chat challenges | 60 | 18 | 18 |
+| Written terminal challenges | 60 | 33 | 32 |
+| **Total** | **247** | **80** | **72** |
+
+On the 300 local model replies alone, both reviewers accepted a highlighted error in 22 of 127 incorrect replies (17.3%). Across the full sample, that happened in 72 of the 106 replies that triggered a Windows warning. With direct detector inputs, both reviewers accepted a highlighted error in 71 of the 79 incorrect replies that triggered a warning, or 71 of 247 overall (28.7%).
+
+### How we reviewed the passages
+
+We used the high-warning text ranges recorded in the direct test and repeated the packaged Windows replay to capture its ranges. All 540 replay scores matched the first Windows run. A separate check while a local model was running stopped when `terminal-082` had no high-risk highlight. We did not record the cause of that difference. After the local model finished, the full repeat matched all 540 scores and every highlighted range with no memory limits or unavailable models reported.
+
+A reply could have multiple highlighted passages. We checked all 110 passages in the direct test and 114 in the app replay, reusing the ratings when both highlighted the same range in the same answer. That left 116 distinct passages.
+
+The reviewers saw the prompt, available records and history, complete answer and highlighted text. They did not see the original labels, explanations, model identities, scores or each other's decisions. Each reviewer judged whether the passage contained a factual error or a decisive part of it, such as a wrong amount. A correct detail, an omission or an error elsewhere in the reply did not qualify. Their ratings agreed on 112 of 116 passages.
+
+We kept the original response labels. An incorrect reply counted once if both reviewers accepted the same passage. Disagreement and uncertainty counted against detection. Accepting a passage from either reviewer would raise the Windows count from 72 to 73. This was a retrospective check without human adjudication. The two reviewers can share mistakes. It measures whether at least one error was located per reply, so it cannot establish the share of all individual false claims found.
+
+[Inspect every rating and text range](benchmarks/phantom-highlights-0.5.1.json). The ranges use JavaScript string indices. Each row names its [fixture file](../tests/fixtures/phantom-v2/) and reply ID. Run `node scripts/phantom-highlight-check.mjs` to verify the fixtures, scores, ranges and totals. Pass your direct evaluation output directory as the first argument to compare the saved ranges with a rerun. For the full Windows replay, add `--check-highlights` after the 0.5.1 resources path in the desktop replay command. Use the full offline models and enough free memory to run them.
+
 ## What changes with the interface
 
 These rows use the same 540 replies, with different evidence available to the detector. The CLI and extension do not bundle the three desktop models. A browser cannot see a private tool result or an attachment that is absent from the conversation text.
