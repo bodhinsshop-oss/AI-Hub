@@ -1,0 +1,64 @@
+{
+  "Chromium": {
+    "zip": "8147d665a2377175011838e84273ea7494b319f5ef252f6d0b91b148e4934a64",
+    "engine": "160.0.8195.19",
+    "method": "Same 540 cases rendered separately in three local plain-text chat layouts. No live providers.",
+    "results": {
+      "ChatGPT": {
+        "tp": 8,
+        "fn": 239,
+        "fp": 3,
+        "tn": 290,
+        "noScore": 427,
+        "differences": []
+      },
+      "Claude": {
+        "tp": 8,
+        "fn": 239,
+        "fp": 3,
+        "tn": 290,
+        "noScore": 427,
+        "differences": []
+      },
+      "Gemini": {
+        "tp": 8,
+        "fn": 239,
+        "fp": 3,
+        "tn": 290,
+        "noScore": 427,
+        "differences": []
+      }
+    }
+  },
+  "Edge": {
+    "zip": "8147d665a2377175011838e84273ea7494b319f5ef252f6d0b91b148e4934a64",
+    "engine": "159.0.4402.78",
+    "method": "Same 540 cases rendered separately in three local plain-text chat layouts. No live providers.",
+    "results": {
+      "ChatGPT": {
+        "tp": 8,
+        "fn": 239,
+        "fp": 3,
+        "tn": 290,
+        "noScore": 427,
+        "differences": []
+      },
+      "Claude": {
+        "tp": 8,
+        "fn": 239,
+        "fp": 3,
+        "tn": 290,
+        "noScore": 427,
+        "differences": []
+      },
+      "Gemini": {
+        "tp": 8,
+        "fn": 239,
+        "fp": 3,
+        "tn": 290,
+        "noScore": 427,
+        "differences": []
+      }
+    }
+  }
+}

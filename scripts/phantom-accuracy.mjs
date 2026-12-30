@@ -49,6 +49,9 @@ if (!baseline)
     'phantom-extension/content.mjs',
     'phantom/adapters.mjs',
     'phantom/cli.mjs',
+    'phantom/reviewer.mjs',
+    'phantom/local-review.mjs',
+    'desktop/providers.mjs',
     'phantom/server.mjs',
     'desktop/phantom.mjs',
     'desktop/phantom-worker.mjs',
@@ -57,7 +60,7 @@ const fileHashes = Object.fromEntries(
   modules.map((file) => [file, digest(readFileSync(join(folder, file), 'utf8').replace(/\r\n/g, '\n'))]),
 )
 const revision = digest(JSON.stringify(fileHashes))
-const frozen = join(where, 'frozen-' + version + (baseline ? '' : '-stable') + '.json')
+const frozen = join(where, 'frozen-' + version + (baseline ? '' : '-with-review') + '.json')
 if (args.has('--freeze')) {
   if (existsSync(frozen)) throw Error('Already frozen in this output directory')
   writeFileSync(frozen, JSON.stringify({ version, revision, fileHashes }, null, 2) + '\n')

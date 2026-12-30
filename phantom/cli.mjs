@@ -9,10 +9,12 @@ import { startServer, analyzeRequest } from './server.mjs'
 const MAX_LINE = 512 * 1024
 const HELP = `Usage
   phantom check <file|-> [--input-json] [--plain|--json] [--fail-on-high]
+  phantom review <file|-> --model <installed-ollama-tag> [--plain|--json] [--fail-on-high]
   phantom watch --codex|--claude|--stdin [--plain|--json] [--fail-on-high]
   phantom serve [--port <number>]
 
 Use --input-json to check a reply with its prompt, history, evidence and tools.
+Review accepts a completed JSON record and requests one local second opinion.
 Watch passes input through unchanged and puts alerts on stderr.
 Serve binds to 127.0.0.1 and requires PHANTOM_API_TOKENS.
 `
@@ -50,7 +52,7 @@ function writeReport(stream, report, json, label) {
   }
 }
 
-async function check(file, flags) {
+async function check(file, flags, reviewer) {
   const input = file === '-' ? process.stdin : createReadStream(file)
   const decoder = new StringDecoder('utf8')
   let text = ''
@@ -70,9 +72,20 @@ async function check(file, flags) {
       throw new Error('Expected a JSON object with a text field')
     }
     report = analyzeRequest(body)
+    if (reviewer) {
+      const { localReview } = await import('./local-review.mjs')
+      report.review = await localReview(body, reviewer)
+    }
   } else report = analyze({ text })
   writeReport(process.stdout, report, flags.has('--json'), 'check')
-  if (flags.has('--fail-on-high') && report.level === 'high') process.exitCode = 2
+  if (report.review && !flags.has('--json')) {
+    const { verdict, name, quote, text, truncated } = report.review
+    process.stdout.write(`Local opinion · ${safeLine(name)} · ${verdict}${truncated ? ' (partial)' : ''}\n`)
+    if (quote) process.stdout.write(`  “${safeLine(quote)}”\n`)
+    process.stdout.write(`  ${safeLine(text)}\n`)
+  }
+  if (flags.has('--fail-on-high') && (report.level === 'high' || report.review?.verdict === 'conflict'))
+    process.exitCode = 2
 }
 
 async function watch(format, flags) {
@@ -203,6 +216,22 @@ async function main() {
     return
   }
   const outputFlags = ['--plain', '--json', '--fail-on-high']
+  if (command === 'review') {
+    const pos = args.indexOf('--model')
+    if (pos === -1 || !args[pos + 1] || args[pos + 1].startsWith('--'))
+      throw Error('Choose an installed local model with --model <tag>')
+    const model = args[pos + 1]
+    args.splice(pos, 2)
+    const positional = args.filter((arg) => !arg.startsWith('--'))
+    if (positional.length !== 1) throw Error('Provide a JSON file or - for standard input')
+    const flags = parseFlags(
+      args.filter((arg) => arg.startsWith('--')),
+      outputFlags,
+    )
+    flags.add('--input-json')
+    await check(positional[0], flags, model)
+    return
+  }
   if (command === 'check') {
     const positional = args.filter((arg) => !arg.startsWith('--'))
     if (positional.length !== 1) throw new Error('Provide one file path or - for standard input')
@@ -231,7 +260,7 @@ async function main() {
     process.stderr.write(`Phantom listening on http://127.0.0.1:${server.address().port}\n`)
     return
   }
-  throw new Error('Choose check, watch, or serve. Run phantom --help for usage.')
+  throw new Error('Choose check, review, watch, or serve. Run phantom --help for usage.')
 }
 
 process.stdout.on('error', (failure) => {

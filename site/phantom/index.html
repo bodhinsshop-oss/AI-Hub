@@ -88,12 +88,42 @@
           </div>
         </div>
         <div class="product-row" id="results">
-          <h2>What the bar means.</h2>
+          <div>
+            <h2>What the bar means.</h2>
+            <section id="thresholds" aria-label="Compare Windows alert settings" hidden>
+              <fieldset>
+                <legend>Try an alert threshold</legend>
+                <div class="threshold-options">
+                  <label><input type="radio" name="threshold" value="50" /><span>50</span></label>
+                  <label><input type="radio" name="threshold" value="60" /><span>60</span></label>
+                  <label><input type="radio" name="threshold" value="75" checked /><span>75</span></label>
+                  <label><input type="radio" name="threshold" value="85" /><span>85</span></label>
+                  <label><input type="radio" name="threshold" value="90" /><span>90</span></label>
+                  <label><input type="radio" name="threshold" value="95" /><span>95</span></label>
+                </div>
+              </fieldset>
+              <div role="status" aria-live="polite" aria-atomic="true">
+                <div class="measure">
+                  <span>Errors caught</span><strong id="hits"></strong>
+                  <progress id="caught" value="80" max="247" aria-label="Share of errors caught"></progress>
+                </div>
+                <div class="measure">
+                  <span>False alarms</span><strong id="false-alarms"></strong>
+                  <progress id="false" value="26" max="293" aria-label="Share of replies without errors flagged"></progress>
+                </div>
+                <p id="delta"></p>
+              </div>
+              <small>Based on 540 completed replies in the Windows replay. This preview leaves your app settings alone.</small>
+            </section>
+          </div>
           <div>
             <p>The number shows how strongly Phantom’s checks flag a reply. A score of 80 doesn’t mean an 80% chance of being wrong. An unchecked claim can still be false, and a warning can be wrong too.</p>
-            <p id="accuracy">On 540 fresh replies, the Windows app warned on 79 of 247 replies with a factual error (32.0%) and 25 of 293 controls (8.5%). It missed both targets. This test included 300 local model replies and 240 written challenges.</p>
-            <p>The browser can’t see private tool results or attachments. With visible prompts and replies alone, it flagged 8 of those 247 errors and 3 controls. Give Phantom the source text when you can. Check important claims yourself.</p>
+            <p id="accuracy">We tested 300 fresh AI replies and 240 written challenges. The detector caught 79 of 247 errors (32.0%) and flagged 25 of 293 replies without an error (8.5%).</p>
+            <p>We replayed the same cases using the Windows app’s chat and tool formatting. At 75, it caught 80 errors (32.4%) and raised 26 false alarms (8.9%). No setting reached 90% detection with under 5% false alarms.</p>
+            <p>In a simulation with only the conversation text visible to the browser, Phantom caught 8 of those 247 errors and flagged 3 of 293 replies without an error. The CLI got structured records and caught 50 errors with 6 false alarms.</p>
+            <p>If you choose a local model for a second opinion, it can disagree with the meter. Check the quoted text against the original evidence.</p>
             <a class="verify" href="https://github.com/bodhinsshop-oss/AI-Hub/blob/v0.5.1/docs/phantom-accuracy.md">Read the full evaluation ↗</a>
+            <a class="verify" href="https://github.com/bodhinsshop-oss/AI-Hub/blob/v0.5.1/docs/phantom-review.md">See how local reviewers performed ↗</a>
           </div>
         </div>
       </section>

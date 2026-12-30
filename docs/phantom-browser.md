@@ -25,7 +25,7 @@ Click the toolbar icon again or use the panel’s close button to turn Phantom o
 
 The built-in checks use reply text, nearby rendered prompts and corrections, and claims flagged earlier in the current review. Phantom skips rendered code and block quotes in replies. It looks for signals such as arithmetic errors, conflicting statements, suspicious references, repetition and claims about actions. Many claims will remain unchecked because Phantom cannot independently see the provider’s sources, tool results or private context. A low score can coexist with unchecked claims.
 
-Phantom requests temporary access to the active tab when you click its icon. The browser extension worker handles analysis on your device. Phantom keeps the current review in memory and runs no automatic searches. If a provider changes its page layout, Phantom may miss replies until its page adapter is updated. The current adapters were tested against local sample layouts.
+Phantom requests temporary access to the active tab when you click its icon. The browser extension worker handles analysis on your device. Phantom keeps the current review in memory and runs no automatic searches. If a provider changes its page layout, Phantom may miss replies until its page adapter is updated. The current adapters were tested against local sample layouts. In a [replay of 540 test replies](phantom-accuracy.md#what-changes-with-the-interface), the high warning caught 8 of 247 incorrect replies and also flagged 3 of 293 controls. Always check important claims against the original evidence.
 
 ## Run the browser checks
 
@@ -34,7 +34,7 @@ npx playwright install chromium
 node --test phantom-extension/test.mjs
 ```
 
-Set `PHANTOM_CHROMIUM` to a compatible installed Chromium executable to use it for the tests. The tests load the packaged worker in Chromium and route sample chat pages to local fixture HTML.
+Set `PHANTOM_CHROMIUM` to a compatible installed Chromium executable to use it for the tests. The tests load the packaged worker in Chromium and route sample chat pages to local fixture HTML. To replay all 540 cases in each layout using the downloaded release ZIP, run `node scripts/phantom-browser-replay.mjs ./Phantom-Browser.zip`. It reads the displayed score for each reply and records any differences from the published simulation.
 
 ## Build store materials
 

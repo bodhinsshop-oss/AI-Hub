@@ -409,8 +409,9 @@ export function PhantomDialog({ arg }) {
             )}
             {reviewer && (
               <p>
-                One extra local request uses your prompt, reply and evidence excerpts. It may load a model
-                into memory and uses up to {Math.min(320, data.settings.maxOutput)} output tokens. No tools
+                One local request includes your prompt, reply, source excerpts, tool results
+                {data.settings.phantomHistory === false ? '' : ' and recent messages'}. It may load a model
+                into memory and uses up to {Math.min(160, data.settings.maxOutput)} output tokens. No tools
                 will run.
               </p>
             )}
@@ -462,6 +463,41 @@ export function PhantomDialog({ arg }) {
             <Check size={14} />
             {notice}
           </p>
+        )}
+        {a?.review && (
+          <section className="phIssue" aria-label="Local second opinion">
+            <div className="phIssueHead">
+              <b>Second opinion · {a.review.name}</b>
+              {a.review.verdict && (
+                <span data-level={a.review.verdict === 'conflict' ? 'high' : 'waiting'}>
+                  {a.review.verdict === 'conflict'
+                    ? 'Possible conflict'
+                    : a.review.verdict === 'consistent'
+                      ? 'No conflict found'
+                      : 'Unclear'}
+                </span>
+              )}
+            </div>
+            {a.review.quote && <blockquote>{a.review.quote}</blockquote>}
+            <p>{a.review.text}</p>
+            <small>
+              {a.review.tokens} local tokens · Advisory only
+              {a.review.truncated ? ' · Partial input or output' : ''}
+            </small>
+            {a.review.quote && (
+              <div className="phLinks">
+                <button
+                  disabled={busy}
+                  onClick={() => {
+                    verify(a.review.quote)
+                    document.querySelector('.phBody')?.scrollTo(0, 0)
+                  }}
+                >
+                  Verify quote
+                </button>
+              </div>
+            )}
+          </section>
         )}
         {a && data.settings.phantomHistory && <Trend report={a} id={id} />}
         {a?.localization === 'ready' && (
@@ -540,13 +576,6 @@ export function PhantomDialog({ arg }) {
             </section>
           )
         })}
-        {a?.review && (
-          <section className="phIssue">
-            <b>Second opinion · {a.review.name}</b>
-            <p>{a.review.text}</p>
-            <small>{a.review.tokens} local tokens · Advisory only</small>
-          </section>
-        )}
         {!!a?.sources?.length && (
           <>
             <h3>Sources reviewed</h3>

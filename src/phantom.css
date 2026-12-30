@@ -238,6 +238,13 @@
   padding: 14px;
   margin: 9px 0;
 }
+.phIssueHead {
+  flex-wrap: wrap;
+}
+.phIssue,
+.phAction {
+  overflow-wrap: anywhere;
+}
 .phIssueHead span {
   color: var(--risk);
   font-size: 11.5px;

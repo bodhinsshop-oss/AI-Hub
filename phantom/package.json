@@ -17,6 +17,8 @@
   "files": [
     "adapters.mjs",
     "cli.mjs",
+    "local-review.mjs",
+    "reviewer.mjs",
     "core.mjs",
     "alignment.mjs",
     "arithmetic.mjs",

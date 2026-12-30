@@ -47,7 +47,12 @@ function ollamaCloud(model) {
     model.remote_host ||
     model.remote_model ||
     model.details?.remote_host ||
-    /(?:[-:]cloud)(?:$|:)/i.test(model.name || model.model || model.id || ''),
+    model.details?.remote_model ||
+    model.details?.cloud === true ||
+    model.cloud === true ||
+    [model.name, model.model, model.id].some((value) =>
+      typeof value === 'string' && /(?:^|[-:/])cloud(?:[-:/]|$)/i.test(value),
+    ),
   )
 }
 

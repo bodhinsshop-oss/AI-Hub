@@ -8,7 +8,7 @@ Chat with local and connected models in one workspace. **Auto** previews a model
 
 ## What’s new
 
-Phantom now checks more calculations, source attributions, changes of plan and claims about what an agent did. It can point to specific words that conflict with a supplied source. It still misses errors and can flag correct replies. [See the measured results and limits](docs/phantom-accuracy.md).
+Phantom now checks more calculations, source attributions, changes of plan and claims about what an agent did. It can point to specific words that conflict with a supplied source. In a replay of 540 fresh replies through the Windows app, it caught 80 of 247 errors and flagged 26 of 293 replies without an error. [See the detector tests and limits](docs/phantom-accuracy.md) and [optional local review results](docs/phantom-review.md).
 
 [Try Phantom in your browser](https://ai.bodhin.org/phantom/) · [Chrome and Edge ZIP](https://github.com/bodhinsshop-oss/AI-Hub/releases/download/v0.5.1/Phantom-Browser.zip) · [CLI and local API package](https://github.com/bodhinsshop-oss/AI-Hub/releases/download/v0.5.1/bodhin-industries-phantom-0.2.0.tgz)
 

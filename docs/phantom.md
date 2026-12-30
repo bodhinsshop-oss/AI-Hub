@@ -22,10 +22,10 @@ One warning appears under a reply when it reaches your alert threshold. Select *
 
 ## Get another look
 
-- **Recheck** compares more passages locally. If an eligible local model is available, you can choose it for a second opinion. This sends one bounded request to your configured local provider. It includes the prompt, answer, relevant evidence and tool results. The review is shown separately from the score.
+- **Recheck** compares more passages locally. If an eligible local model is available, you can choose it for a second opinion. This sends one bounded request to your configured local provider. The model receives excerpts of your prompt, reply, relevant evidence, tool results and up to three recent turns when history is on. The separate opinion shows a possible conflict only when the quoted text occurs in the answer. Its explanation can be wrong. It never clears a warning or changes the score.
 - **Verify** opens an editable field. Enter a Wikipedia search or a public HTTPS page. **Preview request** shows the exact address. Selecting **Verify** in that confirmation dialog authorizes one request. Cancel sends nothing. Redirects, private destinations, credentials in URLs and nonstandard ports are rejected. The host receives the URL and ordinary network metadata. Remove private information first.
 - **Local only** and denied web permissions block Phantom verification. The default checks add no paid model calls, send no data to a cloud checker and never follow a citation automatically. The original chat provider and other AI Hub features have their own settings.
-- **Settings → Phantom** controls the live meter, conversation history, alert threshold, highlights and the larger source comparison model. Disabling checks stops new analysis. Earlier reports and feedback stay with the chat until it is deleted. Turning history off hides the trend and excludes earlier turns from new checks.
+- **Settings → Phantom** controls the live meter, conversation history, alert threshold, highlights and the larger source comparison model. See [how each alert threshold affected errors and false alarms](phantom-accuracy.md#choosing-a-warning-threshold). Disabling checks stops new analysis. Earlier reports and feedback stay with the chat until it is deleted. Turning history off hides the trend and excludes earlier turns from new checks.
 
 ## Use it with other AIs
 
@@ -43,12 +43,12 @@ The agent watcher runs beside your normal command. It never launches the agent o
 - A fluent, confident error can leave no visible sign. A repeated claim can still be false. Earlier assistant replies provide context for inconsistencies and never act as independent proof.
 - Arithmetic covers a limited set of operations. The tool checks interpret familiar command results and output formats. A wrapper, missing exit status, partial log or different wording can conceal a failure.
 - Rules primarily target English prose. They skip many quotations, hedged statements, creative prompts and code blocks. A reference without a match may be real. A supplied source can be wrong.
-- The desktop fast pass examines up to 100 sentence-like spans and a deeper pass up to 240. The comparison models inspect selected passages and may skip long, irrelevant or inaccessible text. Automatic local checks continue with reduced coverage if resources are unavailable.
+- The desktop fast pass examines up to 100 sentence-like spans and a deeper pass up to 240. The comparison models inspect selected passages and may skip long, irrelevant or inaccessible text. Automatic local checks continue with reduced coverage if resources are unavailable. In a replay that simulated too little memory to run the models, Phantom caught 50 of 247 errors. Check coverage, close other memory-heavy apps if practical and choose **Recheck** to try again.
 - A page redesign can break the extension. It cannot read hidden model state, unrendered context or private tools. It turns off when you navigate away.
 
 ## How it was built
 
-The desktop runs the quick checks off the interface thread, then compares evidence in a separate worker after the reply finishes. [Offline model setup](phantom-nli.md) describes asset versions, memory limits and licenses. The [test report](phantom-accuracy.md) describes the results, including misses and false alarms.
+The desktop runs the quick checks off the interface thread, then compares evidence in a separate worker after the reply finishes. [Offline model setup](phantom-nli.md) describes asset versions, memory limits and licenses. The [test report](phantom-accuracy.md) describes the results, including misses and false alarms. A [separate study](phantom-review.md) tested optional second opinions on 240 additional replies.
 
 Phantom ships in the standard Windows x64 build of AI Hub. The installer is unsigned. AI Hub keeps the current profile when you upgrade from 0.5.0. The CLI and extension can be installed separately from the [GitHub release](https://github.com/bodhinsshop-oss/AI-Hub/releases/tag/v0.5.1).
 

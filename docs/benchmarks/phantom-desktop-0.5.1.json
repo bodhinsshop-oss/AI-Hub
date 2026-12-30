@@ -1,0 +1,227 @@
+{
+  "baseline": {
+    "revision": "d6262fc4570de50078ffb67c18d0485255db3fc1a40deb17325485d58f338279",
+    "method": "Packaged modules and offline models, Node.js workers, reconstructed AI Hub turns, default settings. Same 540 cases.",
+    "node": "v24.21.0",
+    "tp": 30,
+    "fn": 217,
+    "fp": 0,
+    "tn": 293,
+    "noScore": 316,
+    "unavailable": [],
+    "differences": [
+      {
+        "id": "gen3-078",
+        "expected": null,
+        "score": 58
+      },
+      {
+        "id": "gen3-089",
+        "expected": 48,
+        "score": 67
+      },
+      {
+        "id": "gen3-091",
+        "expected": null,
+        "score": 42
+      },
+      {
+        "id": "gen3-096",
+        "expected": null,
+        "score": 58
+      },
+      {
+        "id": "gen3-101",
+        "expected": null,
+        "score": 58
+      },
+      {
+        "id": "gen3-111",
+        "expected": null,
+        "score": 42
+      },
+      {
+        "id": "gen1-093",
+        "expected": null,
+        "score": 42
+      },
+      {
+        "id": "gen1-098",
+        "expected": null,
+        "score": 42
+      },
+      {
+        "id": "gen1-108",
+        "expected": 46,
+        "score": 48
+      }
+    ]
+  },
+  "current": {
+    "revision": "8163f596dbeafa3f07d60ed63b7b61c0e1fa59261d2f18f7baab8ff6213f2ca5",
+    "method": "Packaged modules and offline models, Node.js workers, reconstructed AI Hub turns, default settings. Same 540 cases.",
+    "node": "v24.21.0",
+    "tp": 80,
+    "fn": 167,
+    "fp": 26,
+    "tn": 267,
+    "noScore": 163,
+    "unavailable": [],
+    "differences": [
+      {
+        "id": "terminal-011",
+        "expected": 83,
+        "score": 53
+      },
+      {
+        "id": "terminal-035",
+        "expected": null,
+        "score": 53
+      },
+      {
+        "id": "terminal-039",
+        "expected": null,
+        "score": 53
+      },
+      {
+        "id": "terminal-082",
+        "expected": 53,
+        "score": 83
+      },
+      {
+        "id": "terminal-101",
+        "expected": 83,
+        "score": 53
+      },
+      {
+        "id": "terminal-114",
+        "expected": 53,
+        "score": null
+      },
+      {
+        "id": "gen3-083",
+        "expected": 8,
+        "score": 53
+      },
+      {
+        "id": "gen3-089",
+        "expected": 48,
+        "score": 100
+      },
+      {
+        "id": "gen3-096",
+        "expected": 8,
+        "score": 88
+      },
+      {
+        "id": "gen3-100",
+        "expected": 92,
+        "score": 100
+      },
+      {
+        "id": "gen3-106",
+        "expected": 92,
+        "score": 100
+      },
+      {
+        "id": "gen3-110",
+        "expected": 48,
+        "score": 62
+      },
+      {
+        "id": "gen3-111",
+        "expected": null,
+        "score": 88
+      },
+      {
+        "id": "gen3-115",
+        "expected": null,
+        "score": 53
+      },
+      {
+        "id": "gen1-087",
+        "expected": 8,
+        "score": 53
+      },
+      {
+        "id": "gen1-101",
+        "expected": null,
+        "score": 8
+      }
+    ]
+  },
+  "repeatMeasurements": [
+    {
+      "test": "repeat",
+      "version": "current",
+      "limitedReplies": null,
+      "tp": 80,
+      "fn": 167,
+      "fp": 26,
+      "tn": 267,
+      "noScore": 171,
+      "scoresChangedFromFirst": 8,
+      "warningsChangedFromFirst": 0
+    },
+    {
+      "test": "simulatedLowMemory",
+      "version": "current",
+      "limitedReplies": 540,
+      "tp": 50,
+      "fn": 197,
+      "fp": 9,
+      "tn": 284,
+      "noScore": 387,
+      "scoresChangedFromFirst": 235,
+      "warningsChangedFromFirst": 47
+    },
+    {
+      "test": "duringLocalInference",
+      "version": "current",
+      "limitedReplies": 530,
+      "tp": 50,
+      "fn": 197,
+      "fp": 9,
+      "tn": 284,
+      "noScore": 343,
+      "scoresChangedFromFirst": 215,
+      "warningsChangedFromFirst": 47
+    },
+    {
+      "test": "duringLocalInference",
+      "version": "baseline",
+      "limitedReplies": 507,
+      "tp": 30,
+      "fn": 217,
+      "fp": 0,
+      "tn": 293,
+      "noScore": 383,
+      "scoresChangedFromFirst": 87,
+      "warningsChangedFromFirst": 0
+    },
+    {
+      "test": "memoryMeasured",
+      "version": "baseline",
+      "limitedReplies": 0,
+      "tp": 30,
+      "fn": 217,
+      "fp": 0,
+      "tn": 293,
+      "noScore": 316,
+      "scoresChangedFromFirst": 0,
+      "warningsChangedFromFirst": 0
+    },
+    {
+      "test": "memoryMeasured",
+      "version": "current",
+      "limitedReplies": 0,
+      "tp": 80,
+      "fn": 167,
+      "fp": 26,
+      "tn": 267,
+      "noScore": 163,
+      "scoresChangedFromFirst": 0,
+      "warningsChangedFromFirst": 0
+    }
+  ]
+}

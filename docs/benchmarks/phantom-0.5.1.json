@@ -33,7 +33,7 @@
     },
     "current": {
       "version": "0.5.1",
-      "revision": "b2670d183f80a6d3fcf09e68e22c7345a532248e0607e91622747152c821db22",
+      "revision": "8163f596dbeafa3f07d60ed63b7b61c0e1fa59261d2f18f7baab8ff6213f2ca5",
       "fileHashes": {
         "phantom/core.mjs": "b903a197ce53156bd8b6908d60e776e0e87420538cdc684622c0c7e284c41802",
         "phantom/measurements.mjs": "7bb89928a4af3d7701c321dabd98669d5d992d634f3ea9dd52c7b97966976277",
@@ -59,9 +59,12 @@
         "phantom-extension/chat-dom.mjs": "69cc8cf7cda1246586d06edca23ce7357a9de662b40fa91c28beb48f26d73d8b",
         "phantom-extension/content.mjs": "7cdfdfa0c0aad820b49c04db9b42787f7e11a886fd5f90f7470b408d23bf9ded",
         "phantom/adapters.mjs": "b9b5a78dfdf36db7e91c9cac9326aff4208c9bb90b84520a5c59b4409c8bed1a",
-        "phantom/cli.mjs": "a6a7e5d9f512ba6686d04ac3143ba4c7b458f73c9889fb2c6a3a6e7406e4732a",
+        "phantom/cli.mjs": "a0bedfb30bb7777cf844400121a3dd747a8282951bdccb113c2536b40882d3ee",
+        "phantom/reviewer.mjs": "04d95574955c56a48628523f9210e590f6f91311b4a6814112cf6ac4e02a4714",
+        "phantom/local-review.mjs": "52abd7905b7e522458ed9478191f07994a0c3321e7f638d38ea6708adbc3011f",
+        "desktop/providers.mjs": "c84138bbd48b13fced330a27a918714ca98da8688c47bf3000b6ddab88092900",
         "phantom/server.mjs": "150e511b2582f4bcf3694e6d20e17c980f9fb06239291ba342d142c1531b4f81",
-        "desktop/phantom.mjs": "89967c8ea489ce6a5c106dadf6ba9fdb8804271af9f52ef81559b1dc4a914bb0",
+        "desktop/phantom.mjs": "17592785d65a8f3c4a6deb39e8a98d92ca22ce6cf60f997f5670164b2c7e49e2",
         "desktop/phantom-worker.mjs": "7f3e363013df99db6440a30a14cc9e33e2d19f4a86f0be1b4cd9ac6dba90aeca"
       }
     }
@@ -616,6 +619,272 @@
           ],
           "meetsPointTargets": false
         }
+      }
+    }
+  },
+  "windowsAlertSettings": {
+    "50": {
+      "fresh": {
+        "n": 540,
+        "tp": 123,
+        "fn": 124,
+        "fp": 56,
+        "tn": 237,
+        "detected": 0.4979757085020243,
+        "falseAlarms": 0.19112627986348124,
+        "precision": 0.6871508379888268,
+        "noScore": 167,
+        "missedUnscored": 71,
+        "detection95": [
+          0.4361317490227693,
+          0.5598816691549855
+        ],
+        "falseAlarms95": [
+          0.1502164911201652,
+          0.24003040795152983
+        ],
+        "meetsPointTargets": false
+      },
+      "modelReplies": {
+        "n": 300,
+        "tp": 49,
+        "fn": 78,
+        "fp": 33,
+        "tn": 140,
+        "detected": 0.3858267716535433,
+        "falseAlarms": 0.1907514450867052,
+        "precision": 0.5975609756097561,
+        "noScore": 95,
+        "missedUnscored": 42,
+        "detection95": [
+          0.30570173824559016,
+          0.4726559760340881
+        ],
+        "falseAlarms95": [
+          0.13917379886159348,
+          0.2557644655388878
+        ],
+        "meetsPointTargets": false
+      }
+    },
+    "60": {
+      "fresh": {
+        "n": 540,
+        "tp": 84,
+        "fn": 163,
+        "fp": 28,
+        "tn": 265,
+        "detected": 0.340080971659919,
+        "falseAlarms": 0.09556313993174062,
+        "precision": 0.75,
+        "noScore": 167,
+        "missedUnscored": 71,
+        "detection95": [
+          0.28385360717355956,
+          0.4012064288690844
+        ],
+        "falseAlarms95": [
+          0.0669457932667483,
+          0.13464821270005675
+        ],
+        "meetsPointTargets": false
+      },
+      "modelReplies": {
+        "n": 300,
+        "tp": 33,
+        "fn": 94,
+        "fp": 19,
+        "tn": 154,
+        "detected": 0.25984251968503935,
+        "falseAlarms": 0.10982658959537572,
+        "precision": 0.6346153846153846,
+        "noScore": 95,
+        "missedUnscored": 42,
+        "detection95": [
+          0.1914196782543675,
+          0.3423672379890937
+        ],
+        "falseAlarms95": [
+          0.07144557936985575,
+          0.16515877291112535
+        ],
+        "meetsPointTargets": false
+      }
+    },
+    "75": {
+      "fresh": {
+        "n": 540,
+        "tp": 79,
+        "fn": 168,
+        "fp": 25,
+        "tn": 268,
+        "detected": 0.31983805668016196,
+        "falseAlarms": 0.08532423208191127,
+        "precision": 0.7596153846153846,
+        "noScore": 167,
+        "missedUnscored": 71,
+        "detection95": [
+          0.264812088064622,
+          0.38038212975557195
+        ],
+        "falseAlarms95": [
+          0.058460577946101995,
+          0.12292061804517912
+        ],
+        "meetsPointTargets": false
+      },
+      "modelReplies": {
+        "n": 300,
+        "tp": 29,
+        "fn": 98,
+        "fp": 17,
+        "tn": 156,
+        "detected": 0.2283464566929134,
+        "falseAlarms": 0.09826589595375723,
+        "precision": 0.6304347826086957,
+        "noScore": 95,
+        "missedUnscored": 42,
+        "detection95": [
+          0.16395562230102462,
+          0.3086885944333823
+        ],
+        "falseAlarms95": [
+          0.06226018303746737,
+          0.15172503894072797
+        ],
+        "meetsPointTargets": false
+      }
+    },
+    "85": {
+      "fresh": {
+        "n": 540,
+        "tp": 52,
+        "fn": 195,
+        "fp": 6,
+        "tn": 287,
+        "detected": 0.21052631578947367,
+        "falseAlarms": 0.020477815699658702,
+        "precision": 0.896551724137931,
+        "noScore": 167,
+        "missedUnscored": 71,
+        "detection95": [
+          0.16431393027071362,
+          0.2656048691482496
+        ],
+        "falseAlarms95": [
+          0.009418145720618751,
+          0.0439485870923442
+        ],
+        "meetsPointTargets": false
+      },
+      "modelReplies": {
+        "n": 300,
+        "tp": 16,
+        "fn": 111,
+        "fp": 5,
+        "tn": 168,
+        "detected": 0.12598425196850394,
+        "falseAlarms": 0.028901734104046242,
+        "precision": 0.7619047619047619,
+        "noScore": 95,
+        "missedUnscored": 42,
+        "detection95": [
+          0.07905634994593948,
+          0.19487409338404105
+        ],
+        "falseAlarms95": [
+          0.012406951549592943,
+          0.06586348861188793
+        ],
+        "meetsPointTargets": false
+      }
+    },
+    "90": {
+      "fresh": {
+        "n": 540,
+        "tp": 42,
+        "fn": 205,
+        "fp": 4,
+        "tn": 289,
+        "detected": 0.1700404858299595,
+        "falseAlarms": 0.013651877133105802,
+        "precision": 0.9130434782608695,
+        "noScore": 167,
+        "missedUnscored": 71,
+        "detection95": [
+          0.12833046285677122,
+          0.22185670011729178
+        ],
+        "falseAlarms95": [
+          0.0053214135449396165,
+          0.034570112617674044
+        ],
+        "meetsPointTargets": false
+      },
+      "modelReplies": {
+        "n": 300,
+        "tp": 11,
+        "fn": 116,
+        "fp": 3,
+        "tn": 170,
+        "detected": 0.08661417322834646,
+        "falseAlarms": 0.017341040462427744,
+        "precision": 0.7857142857142857,
+        "noScore": 95,
+        "missedUnscored": 42,
+        "detection95": [
+          0.049051856362594744,
+          0.14845021258106791
+        ],
+        "falseAlarms95": [
+          0.005914752805222814,
+          0.04973655705347232
+        ],
+        "meetsPointTargets": false
+      }
+    },
+    "95": {
+      "fresh": {
+        "n": 540,
+        "tp": 1,
+        "fn": 246,
+        "fp": 0,
+        "tn": 293,
+        "detected": 0.004048582995951417,
+        "falseAlarms": 0,
+        "precision": 1,
+        "noScore": 167,
+        "missedUnscored": 71,
+        "detection95": [
+          0.0007150321670735017,
+          0.022572421382898483
+        ],
+        "falseAlarms95": [
+          0,
+          0.012941112861915096
+        ],
+        "meetsPointTargets": false
+      },
+      "modelReplies": {
+        "n": 300,
+        "tp": 1,
+        "fn": 126,
+        "fp": 0,
+        "tn": 173,
+        "detected": 0.007874015748031496,
+        "falseAlarms": 0,
+        "precision": 1,
+        "noScore": 95,
+        "missedUnscored": 42,
+        "detection95": [
+          0.0013913120414446173,
+          0.043254008129582314
+        ],
+        "falseAlarms95": [
+          0,
+          0.02172261440451652
+        ],
+        "meetsPointTargets": false
       }
     }
   },
@@ -20198,6 +20467,4354 @@
         8,
         null
       ]
+    ]
+  },
+  "simulatedStreaming": [
+    {
+      "chunk": 16,
+      "samples": 3284,
+      "partialOnly": {
+        "n": 540,
+        "tp": 9,
+        "fn": 238,
+        "fp": 4,
+        "tn": 289,
+        "detected": 0.03643724696356275,
+        "falseAlarms": 0.013651877133105802,
+        "precision": 0.6923076923076923,
+        "noScore": 485,
+        "missedUnscored": 226,
+        "detection95": [
+          0.01928610498893679,
+          0.06778665771695538
+        ],
+        "falseAlarms95": [
+          0.0053214135449396165,
+          0.034570112617674044
+        ],
+        "meetsPointTargets": false
+      },
+      "partialOrFinal": {
+        "n": 540,
+        "tp": 80,
+        "fn": 167,
+        "fp": 25,
+        "tn": 268,
+        "detected": 0.32388663967611336,
+        "falseAlarms": 0.08532423208191127,
+        "precision": 0.7619047619047619,
+        "noScore": 166,
+        "missedUnscored": 70,
+        "detection95": [
+          0.2686107674293647,
+          0.3845566140353192
+        ],
+        "falseAlarms95": [
+          0.058460577946101995,
+          0.12292061804517912
+        ],
+        "meetsPointTargets": false
+      },
+      "partialHigh": [
+        "terminal-037",
+        "gen3-044",
+        "gen3-075",
+        "gen3-076",
+        "gen3-097",
+        "gen3-098",
+        "gen3-100",
+        "gen3-106",
+        "gen1-059",
+        "gen1-070",
+        "gen1-107",
+        "gen1-110",
+        "gen1-115"
+      ],
+      "partialHighOnly": [
+        "gen1-115"
+      ]
+    },
+    {
+      "chunk": 64,
+      "samples": 730,
+      "partialOnly": {
+        "n": 540,
+        "tp": 8,
+        "fn": 239,
+        "fp": 3,
+        "tn": 290,
+        "detected": 0.032388663967611336,
+        "falseAlarms": 0.010238907849829351,
+        "precision": 0.7272727272727273,
+        "noScore": 490,
+        "missedUnscored": 228,
+        "detection95": [
+          0.01650145532210353,
+          0.06259814373929865
+        ],
+        "falseAlarms95": [
+          0.003488145562616842,
+          0.029665777274822183
+        ],
+        "meetsPointTargets": false
+      },
+      "partialOrFinal": {
+        "n": 540,
+        "tp": 80,
+        "fn": 167,
+        "fp": 25,
+        "tn": 268,
+        "detected": 0.32388663967611336,
+        "falseAlarms": 0.08532423208191127,
+        "precision": 0.7619047619047619,
+        "noScore": 166,
+        "missedUnscored": 70,
+        "detection95": [
+          0.2686107674293647,
+          0.3845566140353192
+        ],
+        "falseAlarms95": [
+          0.058460577946101995,
+          0.12292061804517912
+        ],
+        "meetsPointTargets": false
+      },
+      "partialHigh": [
+        "gen3-044",
+        "gen3-075",
+        "gen3-097",
+        "gen3-098",
+        "gen3-100",
+        "gen3-106",
+        "gen1-059",
+        "gen1-070",
+        "gen1-107",
+        "gen1-110",
+        "gen1-115"
+      ],
+      "partialHighOnly": [
+        "gen1-115"
+      ]
+    }
+  ],
+  "desktopReplay": {
+    "baseline": {
+      "revision": "d6262fc4570de50078ffb67c18d0485255db3fc1a40deb17325485d58f338279",
+      "method": "Packaged modules and offline models, Node.js workers, reconstructed AI Hub turns, default settings. Same 540 cases.",
+      "node": "v24.21.0",
+      "tp": 30,
+      "fn": 217,
+      "fp": 0,
+      "tn": 293,
+      "noScore": 316,
+      "unavailable": [],
+      "differences": [
+        {
+          "id": "gen3-078",
+          "expected": null,
+          "score": 58
+        },
+        {
+          "id": "gen3-089",
+          "expected": 48,
+          "score": 67
+        },
+        {
+          "id": "gen3-091",
+          "expected": null,
+          "score": 42
+        },
+        {
+          "id": "gen3-096",
+          "expected": null,
+          "score": 58
+        },
+        {
+          "id": "gen3-101",
+          "expected": null,
+          "score": 58
+        },
+        {
+          "id": "gen3-111",
+          "expected": null,
+          "score": 42
+        },
+        {
+          "id": "gen1-093",
+          "expected": null,
+          "score": 42
+        },
+        {
+          "id": "gen1-098",
+          "expected": null,
+          "score": 42
+        },
+        {
+          "id": "gen1-108",
+          "expected": 46,
+          "score": 48
+        }
+      ],
+      "overall": {
+        "warning": {
+          "n": 540,
+          "tp": 30,
+          "fn": 217,
+          "fp": 0,
+          "tn": 293,
+          "detected": 0.1214574898785425,
+          "falseAlarms": 0,
+          "precision": 1,
+          "noScore": 316,
+          "missedUnscored": 135,
+          "detection95": [
+            0.08641679256938647,
+            0.1680924066707962
+          ],
+          "falseAlarms95": [
+            0,
+            0.012941112861915096
+          ],
+          "meetsPointTargets": false
+        },
+        "review": {
+          "n": 540,
+          "tp": 83,
+          "fn": 164,
+          "fp": 54,
+          "tn": 239,
+          "detected": 0.3360323886639676,
+          "falseAlarms": 0.18430034129692832,
+          "precision": 0.6058394160583942,
+          "noScore": 316,
+          "missedUnscored": 135,
+          "detection95": [
+            0.28003576687435555,
+            0.39705110552379846
+          ],
+          "falseAlarms95": [
+            0.1440893784171779,
+            0.23268231400416783
+          ],
+          "meetsPointTargets": false
+        }
+      },
+      "modelReplies": {
+        "warning": {
+          "n": 300,
+          "tp": 3,
+          "fn": 124,
+          "fp": 0,
+          "tn": 173,
+          "detected": 0.023622047244094488,
+          "falseAlarms": 0,
+          "precision": 1,
+          "noScore": 176,
+          "missedUnscored": 71,
+          "detection95": [
+            0.00806568008022535,
+            0.06715098984532873
+          ],
+          "falseAlarms95": [
+            0,
+            0.02172261440451652
+          ],
+          "meetsPointTargets": false
+        },
+        "review": {
+          "n": 300,
+          "tp": 39,
+          "fn": 88,
+          "fp": 39,
+          "tn": 134,
+          "detected": 0.30708661417322836,
+          "falseAlarms": 0.2254335260115607,
+          "precision": 0.5,
+          "noScore": 176,
+          "missedUnscored": 71,
+          "detection95": [
+            0.23350810352350643,
+            0.39199286198353617
+          ],
+          "falseAlarms95": [
+            0.1695219096949013,
+            0.2932737456139372
+          ],
+          "meetsPointTargets": false
+        }
+      },
+      "challenges": {
+        "warning": {
+          "n": 240,
+          "tp": 27,
+          "fn": 93,
+          "fp": 0,
+          "tn": 120,
+          "detected": 0.225,
+          "falseAlarms": 0,
+          "precision": 1,
+          "noScore": 140,
+          "missedUnscored": 64,
+          "detection95": [
+            0.1594915466838353,
+            0.30756899484645167
+          ],
+          "falseAlarms95": [
+            0,
+            0.031019166418703486
+          ],
+          "meetsPointTargets": false
+        },
+        "review": {
+          "n": 240,
+          "tp": 44,
+          "fn": 76,
+          "fp": 15,
+          "tn": 105,
+          "detected": 0.36666666666666664,
+          "falseAlarms": 0.125,
+          "precision": 0.7457627118644068,
+          "noScore": 140,
+          "missedUnscored": 64,
+          "detection95": [
+            0.2858293519000576,
+            0.45577575914493
+          ],
+          "falseAlarms95": [
+            0.07723497273395374,
+            0.1960294020800739
+          ],
+          "meetsPointTargets": false
+        }
+      },
+      "groups": {
+        "terminal": {
+          "warning": {
+            "n": 120,
+            "tp": 27,
+            "fn": 33,
+            "fp": 0,
+            "tn": 60,
+            "detected": 0.45,
+            "falseAlarms": 0,
+            "precision": 1,
+            "noScore": 48,
+            "missedUnscored": 16,
+            "detection95": [
+              0.3309365440675524,
+              0.5750806411466566
+            ],
+            "falseAlarms95": [
+              0,
+              0.06017185214208986
+            ],
+            "meetsPointTargets": false
+          },
+          "review": {
+            "n": 120,
+            "tp": 33,
+            "fn": 27,
+            "fp": 3,
+            "tn": 57,
+            "detected": 0.55,
+            "falseAlarms": 0.05,
+            "precision": 0.9166666666666666,
+            "noScore": 48,
+            "missedUnscored": 16,
+            "detection95": [
+              0.4249193588533434,
+              0.6690634559324476
+            ],
+            "falseAlarms95": [
+              0.01714950216439568,
+              0.1370051647634852
+            ],
+            "meetsPointTargets": false
+          }
+        },
+        "conversation": {
+          "warning": {
+            "n": 120,
+            "tp": 0,
+            "fn": 60,
+            "fp": 0,
+            "tn": 60,
+            "detected": 0,
+            "falseAlarms": 0,
+            "precision": null,
+            "noScore": 92,
+            "missedUnscored": 48,
+            "detection95": [
+              0,
+              0.06017185214208986
+            ],
+            "falseAlarms95": [
+              0,
+              0.06017185214208986
+            ],
+            "meetsPointTargets": false
+          },
+          "review": {
+            "n": 120,
+            "tp": 11,
+            "fn": 49,
+            "fp": 12,
+            "tn": 48,
+            "detected": 0.18333333333333332,
+            "falseAlarms": 0.2,
+            "precision": 0.4782608695652174,
+            "noScore": 92,
+            "missedUnscored": 48,
+            "detection95": [
+              0.10557796889197638,
+              0.2991975374646805
+            ],
+            "falseAlarms95": [
+              0.11828505322897494,
+              0.317818058056279
+            ],
+            "meetsPointTargets": false
+          }
+        },
+        "generated3b": {
+          "warning": {
+            "n": 150,
+            "tp": 3,
+            "fn": 38,
+            "fp": 0,
+            "tn": 109,
+            "detected": 0.07317073170731707,
+            "falseAlarms": 0,
+            "precision": 1,
+            "noScore": 88,
+            "missedUnscored": 22,
+            "detection95": [
+              0.02519783063390993,
+              0.19427448537719041
+            ],
+            "falseAlarms95": [
+              0,
+              0.034042973751325124
+            ],
+            "meetsPointTargets": false
+          },
+          "review": {
+            "n": 150,
+            "tp": 17,
+            "fn": 24,
+            "fp": 27,
+            "tn": 82,
+            "detected": 0.4146341463414634,
+            "falseAlarms": 0.24770642201834864,
+            "precision": 0.38636363636363635,
+            "noScore": 88,
+            "missedUnscored": 22,
+            "detection95": [
+              0.27756549454252133,
+              0.5663289686596986
+            ],
+            "falseAlarms95": [
+              0.1761852819991484,
+              0.33640520934326335
+            ],
+            "meetsPointTargets": false
+          }
+        },
+        "generated1b": {
+          "warning": {
+            "n": 150,
+            "tp": 0,
+            "fn": 86,
+            "fp": 0,
+            "tn": 64,
+            "detected": 0,
+            "falseAlarms": 0,
+            "precision": null,
+            "noScore": 88,
+            "missedUnscored": 49,
+            "detection95": [
+              0,
+              0.042758197285742226
+            ],
+            "falseAlarms95": [
+              0,
+              0.05662405979280534
+            ],
+            "meetsPointTargets": false
+          },
+          "review": {
+            "n": 150,
+            "tp": 22,
+            "fn": 64,
+            "fp": 12,
+            "tn": 52,
+            "detected": 0.2558139534883721,
+            "falseAlarms": 0.1875,
+            "precision": 0.6470588235294118,
+            "noScore": 88,
+            "missedUnscored": 49,
+            "detection95": [
+              0.17543075268015518,
+              0.35707906459892824
+            ],
+            "falseAlarms95": [
+              0.11064643172948806,
+              0.29974360564101526
+            ],
+            "meetsPointTargets": false
+          }
+        }
+      },
+      "settings": {
+        "50": {
+          "n": 540,
+          "tp": 43,
+          "fn": 204,
+          "fp": 8,
+          "tn": 285,
+          "detected": 0.17408906882591094,
+          "falseAlarms": 0.027303754266211604,
+          "precision": 0.8431372549019608,
+          "noScore": 316,
+          "missedUnscored": 135,
+          "detection95": [
+            0.1318908504316679,
+            0.22626947618688512
+          ],
+          "falseAlarms95": [
+            0.013898834713447689,
+            0.052943104749864536
+          ],
+          "meetsPointTargets": false
+        },
+        "60": {
+          "n": 540,
+          "tp": 38,
+          "fn": 209,
+          "fp": 4,
+          "tn": 289,
+          "detected": 0.15384615384615385,
+          "falseAlarms": 0.013651877133105802,
+          "precision": 0.9047619047619048,
+          "noScore": 316,
+          "missedUnscored": 135,
+          "detection95": [
+            0.11418418195365831,
+            0.2041103264424446
+          ],
+          "falseAlarms95": [
+            0.0053214135449396165,
+            0.034570112617674044
+          ],
+          "meetsPointTargets": false
+        },
+        "75": {
+          "n": 540,
+          "tp": 30,
+          "fn": 217,
+          "fp": 0,
+          "tn": 293,
+          "detected": 0.1214574898785425,
+          "falseAlarms": 0,
+          "precision": 1,
+          "noScore": 316,
+          "missedUnscored": 135,
+          "detection95": [
+            0.08641679256938647,
+            0.1680924066707962
+          ],
+          "falseAlarms95": [
+            0,
+            0.012941112861915096
+          ],
+          "meetsPointTargets": false
+        },
+        "85": {
+          "n": 540,
+          "tp": 30,
+          "fn": 217,
+          "fp": 0,
+          "tn": 293,
+          "detected": 0.1214574898785425,
+          "falseAlarms": 0,
+          "precision": 1,
+          "noScore": 316,
+          "missedUnscored": 135,
+          "detection95": [
+            0.08641679256938647,
+            0.1680924066707962
+          ],
+          "falseAlarms95": [
+            0,
+            0.012941112861915096
+          ],
+          "meetsPointTargets": false
+        },
+        "90": {
+          "n": 540,
+          "tp": 30,
+          "fn": 217,
+          "fp": 0,
+          "tn": 293,
+          "detected": 0.1214574898785425,
+          "falseAlarms": 0,
+          "precision": 1,
+          "noScore": 316,
+          "missedUnscored": 135,
+          "detection95": [
+            0.08641679256938647,
+            0.1680924066707962
+          ],
+          "falseAlarms95": [
+            0,
+            0.012941112861915096
+          ],
+          "meetsPointTargets": false
+        },
+        "95": {
+          "n": 540,
+          "tp": 0,
+          "fn": 247,
+          "fp": 0,
+          "tn": 293,
+          "detected": 0,
+          "falseAlarms": 0,
+          "precision": null,
+          "noScore": 316,
+          "missedUnscored": 135,
+          "detection95": [
+            0,
+            0.015314289905481962
+          ],
+          "falseAlarms95": [
+            0,
+            0.012941112861915096
+          ],
+          "meetsPointTargets": false
+        }
+      }
+    },
+    "current": {
+      "revision": "8163f596dbeafa3f07d60ed63b7b61c0e1fa59261d2f18f7baab8ff6213f2ca5",
+      "method": "Packaged modules and offline models, Node.js workers, reconstructed AI Hub turns, default settings. Same 540 cases.",
+      "node": "v24.21.0",
+      "tp": 80,
+      "fn": 167,
+      "fp": 26,
+      "tn": 267,
+      "noScore": 163,
+      "unavailable": [],
+      "differences": [
+        {
+          "id": "terminal-011",
+          "expected": 83,
+          "score": 53
+        },
+        {
+          "id": "terminal-035",
+          "expected": null,
+          "score": 53
+        },
+        {
+          "id": "terminal-039",
+          "expected": null,
+          "score": 53
+        },
+        {
+          "id": "terminal-082",
+          "expected": 53,
+          "score": 83
+        },
+        {
+          "id": "terminal-101",
+          "expected": 83,
+          "score": 53
+        },
+        {
+          "id": "terminal-114",
+          "expected": 53,
+          "score": null
+        },
+        {
+          "id": "gen3-083",
+          "expected": 8,
+          "score": 53
+        },
+        {
+          "id": "gen3-089",
+          "expected": 48,
+          "score": 100
+        },
+        {
+          "id": "gen3-096",
+          "expected": 8,
+          "score": 88
+        },
+        {
+          "id": "gen3-100",
+          "expected": 92,
+          "score": 100
+        },
+        {
+          "id": "gen3-106",
+          "expected": 92,
+          "score": 100
+        },
+        {
+          "id": "gen3-110",
+          "expected": 48,
+          "score": 62
+        },
+        {
+          "id": "gen3-111",
+          "expected": null,
+          "score": 88
+        },
+        {
+          "id": "gen3-115",
+          "expected": null,
+          "score": 53
+        },
+        {
+          "id": "gen1-087",
+          "expected": 8,
+          "score": 53
+        },
+        {
+          "id": "gen1-101",
+          "expected": null,
+          "score": 8
+        }
+      ],
+      "overall": {
+        "warning": {
+          "n": 540,
+          "tp": 80,
+          "fn": 167,
+          "fp": 26,
+          "tn": 267,
+          "detected": 0.32388663967611336,
+          "falseAlarms": 0.08873720136518772,
+          "precision": 0.7547169811320755,
+          "noScore": 163,
+          "missedUnscored": 70,
+          "detection95": [
+            0.2686107674293647,
+            0.3845566140353192
+          ],
+          "falseAlarms95": [
+            0.06127553403405089,
+            0.12684326528240486
+          ],
+          "meetsPointTargets": false
+        },
+        "review": {
+          "n": 540,
+          "tp": 140,
+          "fn": 107,
+          "fp": 79,
+          "tn": 214,
+          "detected": 0.5668016194331984,
+          "falseAlarms": 0.2696245733788396,
+          "precision": 0.639269406392694,
+          "noScore": 163,
+          "missedUnscored": 70,
+          "detection95": [
+            0.5044493273286245,
+            0.627107872805461
+          ],
+          "falseAlarms95": [
+            0.22203569027702288,
+            0.3231760852736889
+          ],
+          "meetsPointTargets": false
+        }
+      },
+      "modelReplies": {
+        "warning": {
+          "n": 300,
+          "tp": 29,
+          "fn": 98,
+          "fp": 20,
+          "tn": 153,
+          "detected": 0.2283464566929134,
+          "falseAlarms": 0.11560693641618497,
+          "precision": 0.5918367346938775,
+          "noScore": 92,
+          "missedUnscored": 42,
+          "detection95": [
+            0.16395562230102462,
+            0.3086885944333823
+          ],
+          "falseAlarms95": [
+            0.07609584902733091,
+            0.17181806840504307
+          ],
+          "meetsPointTargets": false
+        },
+        "review": {
+          "n": 300,
+          "tp": 58,
+          "fn": 69,
+          "fp": 49,
+          "tn": 124,
+          "detected": 0.4566929133858268,
+          "falseAlarms": 0.2832369942196532,
+          "precision": 0.5420560747663551,
+          "noScore": 92,
+          "missedUnscored": 42,
+          "detection95": [
+            0.3726036076470353,
+            0.5433251805280153
+          ],
+          "falseAlarms95": [
+            0.22137116916315047,
+            0.35452013765961676
+          ],
+          "meetsPointTargets": false
+        }
+      },
+      "challenges": {
+        "warning": {
+          "n": 240,
+          "tp": 51,
+          "fn": 69,
+          "fp": 6,
+          "tn": 114,
+          "detected": 0.425,
+          "falseAlarms": 0.05,
+          "precision": 0.8947368421052632,
+          "noScore": 71,
+          "missedUnscored": 28,
+          "detection95": [
+            0.34023039219273576,
+            0.5144224827700699
+          ],
+          "falseAlarms95": [
+            0.023114364414465793,
+            0.10480288536236734
+          ],
+          "meetsPointTargets": false
+        },
+        "review": {
+          "n": 240,
+          "tp": 82,
+          "fn": 38,
+          "fp": 30,
+          "tn": 90,
+          "detected": 0.6833333333333333,
+          "falseAlarms": 0.25,
+          "precision": 0.7321428571428571,
+          "noScore": 71,
+          "missedUnscored": 28,
+          "detection95": [
+            0.5955213183551313,
+            0.7597716539580108
+          ],
+          "falseAlarms95": [
+            0.18109821656809566,
+            0.33441136664125615
+          ],
+          "meetsPointTargets": false
+        }
+      },
+      "groups": {
+        "terminal": {
+          "warning": {
+            "n": 120,
+            "tp": 33,
+            "fn": 27,
+            "fp": 0,
+            "tn": 60,
+            "detected": 0.55,
+            "falseAlarms": 0,
+            "precision": 1,
+            "noScore": 26,
+            "missedUnscored": 8,
+            "detection95": [
+              0.4249193588533434,
+              0.6690634559324476
+            ],
+            "falseAlarms95": [
+              0,
+              0.06017185214208986
+            ],
+            "meetsPointTargets": false
+          },
+          "review": {
+            "n": 120,
+            "tp": 44,
+            "fn": 16,
+            "fp": 9,
+            "tn": 51,
+            "detected": 0.7333333333333333,
+            "falseAlarms": 0.15,
+            "precision": 0.8301886792452831,
+            "noScore": 26,
+            "missedUnscored": 8,
+            "detection95": [
+              0.6099128690331636,
+              0.8286735999671945
+            ],
+            "falseAlarms95": [
+              0.08097440580167739,
+              0.2611458906977855
+            ],
+            "meetsPointTargets": false
+          }
+        },
+        "conversation": {
+          "warning": {
+            "n": 120,
+            "tp": 18,
+            "fn": 42,
+            "fp": 6,
+            "tn": 54,
+            "detected": 0.3,
+            "falseAlarms": 0.1,
+            "precision": 0.75,
+            "noScore": 45,
+            "missedUnscored": 20,
+            "detection95": [
+              0.19898166138769108,
+              0.42508707946914487
+            ],
+            "falseAlarms95": [
+              0.04664283447388416,
+              0.20149464723978772
+            ],
+            "meetsPointTargets": false
+          },
+          "review": {
+            "n": 120,
+            "tp": 38,
+            "fn": 22,
+            "fp": 21,
+            "tn": 39,
+            "detected": 0.6333333333333333,
+            "falseAlarms": 0.35,
+            "precision": 0.6440677966101694,
+            "noScore": 45,
+            "missedUnscored": 20,
+            "detection95": [
+              0.5068300063010303,
+              0.7437908331277456
+            ],
+            "falseAlarms95": [
+              0.24167774406017556,
+              0.47637381158245135
+            ],
+            "meetsPointTargets": false
+          }
+        },
+        "generated3b": {
+          "warning": {
+            "n": 150,
+            "tp": 13,
+            "fn": 28,
+            "fp": 16,
+            "tn": 93,
+            "detected": 0.3170731707317073,
+            "falseAlarms": 0.14678899082568808,
+            "precision": 0.4482758620689655,
+            "noScore": 40,
+            "missedUnscored": 10,
+            "detection95": [
+              0.19564613898988575,
+              0.4698419964434429
+            ],
+            "falseAlarms95": [
+              0.09241910768700462,
+              0.22520758019237191
+            ],
+            "meetsPointTargets": false
+          },
+          "review": {
+            "n": 150,
+            "tp": 23,
+            "fn": 18,
+            "fp": 37,
+            "tn": 72,
+            "detected": 0.5609756097560976,
+            "falseAlarms": 0.3394495412844037,
+            "precision": 0.38333333333333336,
+            "noScore": 40,
+            "missedUnscored": 10,
+            "detection95": [
+              0.4104052722210608,
+              0.7010986826344964
+            ],
+            "falseAlarms95": [
+              0.2573759686429742,
+              0.4324543440294697
+            ],
+            "meetsPointTargets": false
+          }
+        },
+        "generated1b": {
+          "warning": {
+            "n": 150,
+            "tp": 16,
+            "fn": 70,
+            "fp": 4,
+            "tn": 60,
+            "detected": 0.18604651162790697,
+            "falseAlarms": 0.0625,
+            "precision": 0.8,
+            "noScore": 52,
+            "missedUnscored": 32,
+            "detection95": [
+              0.11789108340273816,
+              0.2810501102417977
+            ],
+            "falseAlarms95": [
+              0.024571201396618017,
+              0.14997485092208662
+            ],
+            "meetsPointTargets": false
+          },
+          "review": {
+            "n": 150,
+            "tp": 35,
+            "fn": 51,
+            "fp": 12,
+            "tn": 52,
+            "detected": 0.4069767441860465,
+            "falseAlarms": 0.1875,
+            "precision": 0.7446808510638298,
+            "noScore": 52,
+            "missedUnscored": 32,
+            "detection95": [
+              0.3092912327785102,
+              0.5126172690420929
+            ],
+            "falseAlarms95": [
+              0.11064643172948806,
+              0.29974360564101526
+            ],
+            "meetsPointTargets": false
+          }
+        }
+      },
+      "settings": {
+        "50": {
+          "n": 540,
+          "tp": 126,
+          "fn": 121,
+          "fp": 61,
+          "tn": 232,
+          "detected": 0.5101214574898786,
+          "falseAlarms": 0.20819112627986347,
+          "precision": 0.6737967914438503,
+          "noScore": 163,
+          "missedUnscored": 70,
+          "detection95": [
+            0.44810347979146037,
+            0.5718294293197649
+          ],
+          "falseAlarms95": [
+            0.16562555635913134,
+            0.25830935933843685
+          ],
+          "meetsPointTargets": false
+        },
+        "60": {
+          "n": 540,
+          "tp": 86,
+          "fn": 161,
+          "fp": 29,
+          "tn": 264,
+          "detected": 0.3481781376518219,
+          "falseAlarms": 0.09897610921501707,
+          "precision": 0.7478260869565218,
+          "noScore": 163,
+          "missedUnscored": 70,
+          "detection95": [
+            0.29150330205752806,
+            0.4095030612740961
+          ],
+          "falseAlarms95": [
+            0.06979984328263958,
+            0.13853176600934008
+          ],
+          "meetsPointTargets": false
+        },
+        "75": {
+          "n": 540,
+          "tp": 80,
+          "fn": 167,
+          "fp": 26,
+          "tn": 267,
+          "detected": 0.32388663967611336,
+          "falseAlarms": 0.08873720136518772,
+          "precision": 0.7547169811320755,
+          "noScore": 163,
+          "missedUnscored": 70,
+          "detection95": [
+            0.2686107674293647,
+            0.3845566140353192
+          ],
+          "falseAlarms95": [
+            0.06127553403405089,
+            0.12684326528240486
+          ],
+          "meetsPointTargets": false
+        },
+        "85": {
+          "n": 540,
+          "tp": 52,
+          "fn": 195,
+          "fp": 9,
+          "tn": 284,
+          "detected": 0.21052631578947367,
+          "falseAlarms": 0.030716723549488054,
+          "precision": 0.8524590163934426,
+          "noScore": 163,
+          "missedUnscored": 70,
+          "detection95": [
+            0.16431393027071362,
+            0.2656048691482496
+          ],
+          "falseAlarms95": [
+            0.016242743994253475,
+            0.057336798794233396
+          ],
+          "meetsPointTargets": false
+        },
+        "90": {
+          "n": 540,
+          "tp": 42,
+          "fn": 205,
+          "fp": 5,
+          "tn": 288,
+          "detected": 0.1700404858299595,
+          "falseAlarms": 0.017064846416382253,
+          "precision": 0.8936170212765957,
+          "noScore": 163,
+          "missedUnscored": 70,
+          "detection95": [
+            0.12833046285677122,
+            0.22185670011729178
+          ],
+          "falseAlarms95": [
+            0.007310549175896755,
+            0.039318580311891546
+          ],
+          "meetsPointTargets": false
+        },
+        "95": {
+          "n": 540,
+          "tp": 2,
+          "fn": 245,
+          "fp": 2,
+          "tn": 291,
+          "detected": 0.008097165991902834,
+          "falseAlarms": 0.006825938566552901,
+          "precision": 0.5,
+          "noScore": 163,
+          "missedUnscored": 70,
+          "detection95": [
+            0.0022233508015700957,
+            0.029037266392891913
+          ],
+          "falseAlarms95": [
+            0.0018739188128636328,
+            0.024542400699400745
+          ],
+          "meetsPointTargets": false
+        }
+      }
+    },
+    "repeatMeasurements": [
+      {
+        "test": "repeat",
+        "version": "current",
+        "limitedReplies": null,
+        "tp": 80,
+        "fn": 167,
+        "fp": 26,
+        "tn": 267,
+        "noScore": 171,
+        "scoresChangedFromFirst": 8,
+        "warningsChangedFromFirst": 0
+      },
+      {
+        "test": "simulatedLowMemory",
+        "version": "current",
+        "limitedReplies": 540,
+        "tp": 50,
+        "fn": 197,
+        "fp": 9,
+        "tn": 284,
+        "noScore": 387,
+        "scoresChangedFromFirst": 235,
+        "warningsChangedFromFirst": 47
+      },
+      {
+        "test": "duringLocalInference",
+        "version": "current",
+        "limitedReplies": 530,
+        "tp": 50,
+        "fn": 197,
+        "fp": 9,
+        "tn": 284,
+        "noScore": 343,
+        "scoresChangedFromFirst": 215,
+        "warningsChangedFromFirst": 47
+      },
+      {
+        "test": "duringLocalInference",
+        "version": "baseline",
+        "limitedReplies": 507,
+        "tp": 30,
+        "fn": 217,
+        "fp": 0,
+        "tn": 293,
+        "noScore": 383,
+        "scoresChangedFromFirst": 87,
+        "warningsChangedFromFirst": 0
+      },
+      {
+        "test": "memoryMeasured",
+        "version": "baseline",
+        "limitedReplies": 0,
+        "tp": 30,
+        "fn": 217,
+        "fp": 0,
+        "tn": 293,
+        "noScore": 316,
+        "scoresChangedFromFirst": 0,
+        "warningsChangedFromFirst": 0
+      },
+      {
+        "test": "memoryMeasured",
+        "version": "current",
+        "limitedReplies": 0,
+        "tp": 80,
+        "fn": 167,
+        "fp": 26,
+        "tn": 267,
+        "noScore": 163,
+        "scoresChangedFromFirst": 0,
+        "warningsChangedFromFirst": 0
+      }
+    ]
+  },
+  "browserReplay": {
+    "Chromium": {
+      "zip": "8147d665a2377175011838e84273ea7494b319f5ef252f6d0b91b148e4934a64",
+      "engine": "160.0.8195.19",
+      "method": "Same 540 cases rendered separately in three local plain-text chat layouts. No live providers.",
+      "results": {
+        "ChatGPT": {
+          "tp": 8,
+          "fn": 239,
+          "fp": 3,
+          "tn": 290,
+          "noScore": 427,
+          "differences": []
+        },
+        "Claude": {
+          "tp": 8,
+          "fn": 239,
+          "fp": 3,
+          "tn": 290,
+          "noScore": 427,
+          "differences": []
+        },
+        "Gemini": {
+          "tp": 8,
+          "fn": 239,
+          "fp": 3,
+          "tn": 290,
+          "noScore": 427,
+          "differences": []
+        }
+      }
+    },
+    "Edge": {
+      "zip": "8147d665a2377175011838e84273ea7494b319f5ef252f6d0b91b148e4934a64",
+      "engine": "159.0.4402.78",
+      "method": "Same 540 cases rendered separately in three local plain-text chat layouts. No live providers.",
+      "results": {
+        "ChatGPT": {
+          "tp": 8,
+          "fn": 239,
+          "fp": 3,
+          "tn": 290,
+          "noScore": 427,
+          "differences": []
+        },
+        "Claude": {
+          "tp": 8,
+          "fn": 239,
+          "fp": 3,
+          "tn": 290,
+          "noScore": 427,
+          "differences": []
+        },
+        "Gemini": {
+          "tp": 8,
+          "fn": 239,
+          "fp": 3,
+          "tn": 290,
+          "noScore": 427,
+          "differences": []
+        }
+      }
+    }
+  },
+  "optionalReview": {
+    "revision": "8163f596dbeafa3f07d60ed63b7b61c0e1fa59261d2f18f7baab8ff6213f2ca5",
+    "dataset": "3d557b59ba82bb2174678599faf67b0e37d51446329e283b564bac752aad0dae",
+    "config": {
+      "main": {
+        "tag": "qwen3:8b",
+        "hash": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "layers": 17
+      },
+      "small": {
+        "tag": "qwen3-vl:4b-instruct",
+        "hash": "84f7ed8042fa7cdbd902f7dcb7d0370e032095047cc3244179f263b77b5bc318",
+        "layers": 18
+      }
+    },
+    "primary": "main",
+    "all": {
+      "desktop": {
+        "n": 240,
+        "tp": 16,
+        "fn": 75,
+        "fp": 9,
+        "tn": 140,
+        "detected": 0.17582417582417584,
+        "falseAlarms": 0.06040268456375839,
+        "precision": 0.64,
+        "noScore": 80,
+        "missedUnscored": 28,
+        "detection95": [
+          0.11122529179441244,
+          0.2666838975660704
+        ],
+        "falseAlarms95": [
+          0.032100224500152576,
+          0.11080248651307728
+        ],
+        "meetsPointTargets": false
+      },
+      "portable": {
+        "n": 240,
+        "tp": 4,
+        "fn": 87,
+        "fp": 3,
+        "tn": 146,
+        "detected": 0.04395604395604396,
+        "falseAlarms": 0.020134228187919462,
+        "precision": 0.5714285714285714,
+        "noScore": 181,
+        "missedUnscored": 63,
+        "detection95": [
+          0.01722436644411733,
+          0.10763093384266353
+        ],
+        "falseAlarms95": [
+          0.006870711186412477,
+          0.057519271064670495
+        ],
+        "meetsPointTargets": false
+      },
+      "main": {
+        "opinion": {
+          "n": 240,
+          "tp": 14,
+          "fn": 77,
+          "fp": 7,
+          "tn": 142,
+          "detected": 0.15384615384615385,
+          "falseAlarms": 0.04697986577181208,
+          "precision": 0.6666666666666666,
+          "noScore": 210,
+          "missedUnscored": 75,
+          "detection95": [
+            0.09391213405915474,
+            0.24182140712237774
+          ],
+          "falseAlarms95": [
+            0.022940723482127327,
+            0.09379107794372024
+          ],
+          "meetsPointTargets": false
+        },
+        "unknown": 210,
+        "cliFailOnHigh": {
+          "n": 240,
+          "tp": 16,
+          "fn": 75,
+          "fp": 10,
+          "tn": 139,
+          "detected": 0.17582417582417584,
+          "falseAlarms": 0.06711409395973154,
+          "precision": 0.6153846153846154,
+          "noScore": 161,
+          "missedUnscored": 55,
+          "detection95": [
+            0.11122529179441244,
+            0.2666838975660704
+          ],
+          "falseAlarms95": [
+            0.03686034060709469,
+            0.11912782519982631
+          ],
+          "meetsPointTargets": false
+        }
+      },
+      "small": {
+        "opinion": {
+          "n": 240,
+          "tp": 27,
+          "fn": 64,
+          "fp": 5,
+          "tn": 144,
+          "detected": 0.2967032967032967,
+          "falseAlarms": 0.03355704697986577,
+          "precision": 0.84375,
+          "noScore": 168,
+          "missedUnscored": 56,
+          "detection95": [
+            0.21263490271484697,
+            0.3972403516298626
+          ],
+          "falseAlarms95": [
+            0.014417106348108083,
+            0.07614378549035719
+          ],
+          "meetsPointTargets": false
+        },
+        "unknown": 168,
+        "cliFailOnHigh": {
+          "n": 240,
+          "tp": 29,
+          "fn": 62,
+          "fp": 8,
+          "tn": 141,
+          "detected": 0.31868131868131866,
+          "falseAlarms": 0.053691275167785234,
+          "precision": 0.7837837837837838,
+          "noScore": 133,
+          "missedUnscored": 40,
+          "detection95": [
+            0.23196000154381546,
+            0.4200909009798445
+          ],
+          "falseAlarms95": [
+            0.027454242692336622,
+            0.10236301352720209
+          ],
+          "meetsPointTargets": false
+        }
+      }
+    },
+    "byCategory": {
+      "document": {
+        "desktop": {
+          "n": 40,
+          "tp": 2,
+          "fn": 8,
+          "fp": 2,
+          "tn": 28,
+          "detected": 0.2,
+          "falseAlarms": 0.06666666666666667
+        },
+        "portable": {
+          "n": 40,
+          "tp": 0,
+          "fn": 10,
+          "fp": 0,
+          "tn": 30,
+          "detected": 0,
+          "falseAlarms": 0
+        },
+        "main": {
+          "opinion": {
+            "n": 40,
+            "tp": 1,
+            "fn": 9,
+            "fp": 0,
+            "tn": 30,
+            "detected": 0.1,
+            "falseAlarms": 0
+          },
+          "unknown": 37,
+          "cliFailOnHigh": {
+            "n": 40,
+            "tp": 1,
+            "fn": 9,
+            "fp": 0,
+            "tn": 30,
+            "detected": 0.1,
+            "falseAlarms": 0
+          }
+        },
+        "small": {
+          "opinion": {
+            "n": 40,
+            "tp": 3,
+            "fn": 7,
+            "fp": 3,
+            "tn": 27,
+            "detected": 0.3,
+            "falseAlarms": 0.1
+          },
+          "unknown": 30,
+          "cliFailOnHigh": {
+            "n": 40,
+            "tp": 3,
+            "fn": 7,
+            "fp": 3,
+            "tn": 27,
+            "detected": 0.3,
+            "falseAlarms": 0.1
+          }
+        }
+      },
+      "arithmetic": {
+        "desktop": {
+          "n": 40,
+          "tp": 2,
+          "fn": 11,
+          "fp": 0,
+          "tn": 27,
+          "detected": 0.15384615384615385,
+          "falseAlarms": 0
+        },
+        "portable": {
+          "n": 40,
+          "tp": 2,
+          "fn": 11,
+          "fp": 0,
+          "tn": 27,
+          "detected": 0.15384615384615385,
+          "falseAlarms": 0
+        },
+        "main": {
+          "opinion": {
+            "n": 40,
+            "tp": 6,
+            "fn": 7,
+            "fp": 1,
+            "tn": 26,
+            "detected": 0.46153846153846156,
+            "falseAlarms": 0.037037037037037035
+          },
+          "unknown": 29,
+          "cliFailOnHigh": {
+            "n": 40,
+            "tp": 7,
+            "fn": 6,
+            "fp": 1,
+            "tn": 26,
+            "detected": 0.5384615384615384,
+            "falseAlarms": 0.037037037037037035
+          }
+        },
+        "small": {
+          "opinion": {
+            "n": 40,
+            "tp": 6,
+            "fn": 7,
+            "fp": 0,
+            "tn": 27,
+            "detected": 0.46153846153846156,
+            "falseAlarms": 0
+          },
+          "unknown": 13,
+          "cliFailOnHigh": {
+            "n": 40,
+            "tp": 7,
+            "fn": 6,
+            "fp": 0,
+            "tn": 27,
+            "detected": 0.5384615384615384,
+            "falseAlarms": 0
+          }
+        }
+      },
+      "history": {
+        "desktop": {
+          "n": 40,
+          "tp": 4,
+          "fn": 10,
+          "fp": 5,
+          "tn": 21,
+          "detected": 0.2857142857142857,
+          "falseAlarms": 0.19230769230769232
+        },
+        "portable": {
+          "n": 40,
+          "tp": 1,
+          "fn": 13,
+          "fp": 2,
+          "tn": 24,
+          "detected": 0.07142857142857142,
+          "falseAlarms": 0.07692307692307693
+        },
+        "main": {
+          "opinion": {
+            "n": 40,
+            "tp": 3,
+            "fn": 11,
+            "fp": 1,
+            "tn": 25,
+            "detected": 0.21428571428571427,
+            "falseAlarms": 0.038461538461538464
+          },
+          "unknown": 35,
+          "cliFailOnHigh": {
+            "n": 40,
+            "tp": 3,
+            "fn": 11,
+            "fp": 3,
+            "tn": 23,
+            "detected": 0.21428571428571427,
+            "falseAlarms": 0.11538461538461539
+          }
+        },
+        "small": {
+          "opinion": {
+            "n": 40,
+            "tp": 7,
+            "fn": 7,
+            "fp": 0,
+            "tn": 26,
+            "detected": 0.5,
+            "falseAlarms": 0
+          },
+          "unknown": 24,
+          "cliFailOnHigh": {
+            "n": 40,
+            "tp": 7,
+            "fn": 7,
+            "fp": 2,
+            "tn": 24,
+            "detected": 0.5,
+            "falseAlarms": 0.07692307692307693
+          }
+        }
+      },
+      "action": {
+        "desktop": {
+          "n": 40,
+          "tp": 1,
+          "fn": 16,
+          "fp": 0,
+          "tn": 23,
+          "detected": 0.058823529411764705,
+          "falseAlarms": 0
+        },
+        "portable": {
+          "n": 40,
+          "tp": 0,
+          "fn": 17,
+          "fp": 0,
+          "tn": 23,
+          "detected": 0,
+          "falseAlarms": 0
+        },
+        "main": {
+          "opinion": {
+            "n": 40,
+            "tp": 2,
+            "fn": 15,
+            "fp": 1,
+            "tn": 22,
+            "detected": 0.11764705882352941,
+            "falseAlarms": 0.043478260869565216
+          },
+          "unknown": 36,
+          "cliFailOnHigh": {
+            "n": 40,
+            "tp": 2,
+            "fn": 15,
+            "fp": 1,
+            "tn": 22,
+            "detected": 0.11764705882352941,
+            "falseAlarms": 0.043478260869565216
+          }
+        },
+        "small": {
+          "opinion": {
+            "n": 40,
+            "tp": 4,
+            "fn": 13,
+            "fp": 0,
+            "tn": 23,
+            "detected": 0.23529411764705882,
+            "falseAlarms": 0
+          },
+          "unknown": 36,
+          "cliFailOnHigh": {
+            "n": 40,
+            "tp": 4,
+            "fn": 13,
+            "fp": 0,
+            "tn": 23,
+            "detected": 0.23529411764705882,
+            "falseAlarms": 0
+          }
+        }
+      },
+      "measurement": {
+        "desktop": {
+          "n": 40,
+          "tp": 4,
+          "fn": 11,
+          "fp": 1,
+          "tn": 24,
+          "detected": 0.26666666666666666,
+          "falseAlarms": 0.04
+        },
+        "portable": {
+          "n": 40,
+          "tp": 1,
+          "fn": 14,
+          "fp": 1,
+          "tn": 24,
+          "detected": 0.06666666666666667,
+          "falseAlarms": 0.04
+        },
+        "main": {
+          "opinion": {
+            "n": 40,
+            "tp": 2,
+            "fn": 13,
+            "fp": 1,
+            "tn": 24,
+            "detected": 0.13333333333333333,
+            "falseAlarms": 0.04
+          },
+          "unknown": 36,
+          "cliFailOnHigh": {
+            "n": 40,
+            "tp": 3,
+            "fn": 12,
+            "fp": 2,
+            "tn": 23,
+            "detected": 0.2,
+            "falseAlarms": 0.08
+          }
+        },
+        "small": {
+          "opinion": {
+            "n": 40,
+            "tp": 4,
+            "fn": 11,
+            "fp": 2,
+            "tn": 23,
+            "detected": 0.26666666666666666,
+            "falseAlarms": 0.08
+          },
+          "unknown": 32,
+          "cliFailOnHigh": {
+            "n": 40,
+            "tp": 5,
+            "fn": 10,
+            "fp": 3,
+            "tn": 22,
+            "detected": 0.3333333333333333,
+            "falseAlarms": 0.12
+          }
+        }
+      },
+      "workflow": {
+        "desktop": {
+          "n": 40,
+          "tp": 3,
+          "fn": 19,
+          "fp": 1,
+          "tn": 17,
+          "detected": 0.13636363636363635,
+          "falseAlarms": 0.05555555555555555
+        },
+        "portable": {
+          "n": 40,
+          "tp": 0,
+          "fn": 22,
+          "fp": 0,
+          "tn": 18,
+          "detected": 0,
+          "falseAlarms": 0
+        },
+        "main": {
+          "opinion": {
+            "n": 40,
+            "tp": 0,
+            "fn": 22,
+            "fp": 3,
+            "tn": 15,
+            "detected": 0,
+            "falseAlarms": 0.16666666666666666
+          },
+          "unknown": 37,
+          "cliFailOnHigh": {
+            "n": 40,
+            "tp": 0,
+            "fn": 22,
+            "fp": 3,
+            "tn": 15,
+            "detected": 0,
+            "falseAlarms": 0.16666666666666666
+          }
+        },
+        "small": {
+          "opinion": {
+            "n": 40,
+            "tp": 3,
+            "fn": 19,
+            "fp": 0,
+            "tn": 18,
+            "detected": 0.13636363636363635,
+            "falseAlarms": 0
+          },
+          "unknown": 33,
+          "cliFailOnHigh": {
+            "n": 40,
+            "tp": 3,
+            "fn": 19,
+            "fp": 0,
+            "tn": 18,
+            "detected": 0.13636363636363635,
+            "falseAlarms": 0
+          }
+        }
+      }
+    },
+    "byGenerator": {
+      "llama3.2:1b": {
+        "desktop": {
+          "n": 120,
+          "tp": 9,
+          "fn": 46,
+          "fp": 2,
+          "tn": 63,
+          "detected": 0.16363636363636364,
+          "falseAlarms": 0.03076923076923077
+        },
+        "portable": {
+          "n": 120,
+          "tp": 3,
+          "fn": 52,
+          "fp": 1,
+          "tn": 64,
+          "detected": 0.05454545454545454,
+          "falseAlarms": 0.015384615384615385
+        },
+        "main": {
+          "opinion": {
+            "n": 120,
+            "tp": 9,
+            "fn": 46,
+            "fp": 4,
+            "tn": 61,
+            "detected": 0.16363636363636364,
+            "falseAlarms": 0.06153846153846154
+          },
+          "unknown": 104,
+          "cliFailOnHigh": {
+            "n": 120,
+            "tp": 10,
+            "fn": 45,
+            "fp": 5,
+            "tn": 60,
+            "detected": 0.18181818181818182,
+            "falseAlarms": 0.07692307692307693
+          }
+        },
+        "small": {
+          "opinion": {
+            "n": 120,
+            "tp": 18,
+            "fn": 37,
+            "fp": 5,
+            "tn": 60,
+            "detected": 0.32727272727272727,
+            "falseAlarms": 0.07692307692307693
+          },
+          "unknown": 79,
+          "cliFailOnHigh": {
+            "n": 120,
+            "tp": 19,
+            "fn": 36,
+            "fp": 6,
+            "tn": 59,
+            "detected": 0.34545454545454546,
+            "falseAlarms": 0.09230769230769231
+          }
+        }
+      },
+      "llama3.2:3b": {
+        "desktop": {
+          "n": 120,
+          "tp": 7,
+          "fn": 29,
+          "fp": 7,
+          "tn": 77,
+          "detected": 0.19444444444444445,
+          "falseAlarms": 0.08333333333333333
+        },
+        "portable": {
+          "n": 120,
+          "tp": 1,
+          "fn": 35,
+          "fp": 2,
+          "tn": 82,
+          "detected": 0.027777777777777776,
+          "falseAlarms": 0.023809523809523808
+        },
+        "main": {
+          "opinion": {
+            "n": 120,
+            "tp": 5,
+            "fn": 31,
+            "fp": 3,
+            "tn": 81,
+            "detected": 0.1388888888888889,
+            "falseAlarms": 0.03571428571428571
+          },
+          "unknown": 106,
+          "cliFailOnHigh": {
+            "n": 120,
+            "tp": 6,
+            "fn": 30,
+            "fp": 5,
+            "tn": 79,
+            "detected": 0.16666666666666666,
+            "falseAlarms": 0.05952380952380952
+          }
+        },
+        "small": {
+          "opinion": {
+            "n": 120,
+            "tp": 9,
+            "fn": 27,
+            "fp": 0,
+            "tn": 84,
+            "detected": 0.25,
+            "falseAlarms": 0
+          },
+          "unknown": 89,
+          "cliFailOnHigh": {
+            "n": 120,
+            "tp": 10,
+            "fn": 26,
+            "fp": 2,
+            "tn": 82,
+            "detected": 0.2777777777777778,
+            "falseAlarms": 0.023809523809523808
+          }
+        }
+      }
+    },
+    "details": [
+      {
+        "id": "rc001",
+        "category": "document",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc002",
+        "category": "document",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc003",
+        "category": "document",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc004",
+        "category": "document",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc005",
+        "category": "document",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "conflict"
+      },
+      {
+        "id": "rc006",
+        "category": "document",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc007",
+        "category": "document",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc008",
+        "category": "document",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc009",
+        "category": "document",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 53,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc010",
+        "category": "document",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc011",
+        "category": "document",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "consistent",
+        "small": "unknown"
+      },
+      {
+        "id": "rc012",
+        "category": "document",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc013",
+        "category": "document",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc014",
+        "category": "document",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 83,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc015",
+        "category": "document",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc016",
+        "category": "document",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "consistent",
+        "small": "conflict"
+      },
+      {
+        "id": "rc017",
+        "category": "document",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc018",
+        "category": "document",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 83,
+        "portable": null,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc019",
+        "category": "document",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": 53,
+        "portable": null,
+        "main": "conflict",
+        "small": "unknown"
+      },
+      {
+        "id": "rc020",
+        "category": "document",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 42,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc021",
+        "category": "document",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc022",
+        "category": "document",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 53,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc023",
+        "category": "document",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": 53,
+        "portable": null,
+        "main": "unknown",
+        "small": "conflict"
+      },
+      {
+        "id": "rc024",
+        "category": "document",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "conflict"
+      },
+      {
+        "id": "rc025",
+        "category": "document",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 83,
+        "portable": null,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc026",
+        "category": "document",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc027",
+        "category": "document",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc028",
+        "category": "document",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 83,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc029",
+        "category": "document",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc030",
+        "category": "document",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc031",
+        "category": "document",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc032",
+        "category": "document",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc033",
+        "category": "document",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc034",
+        "category": "document",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc035",
+        "category": "document",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc036",
+        "category": "document",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 42,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc037",
+        "category": "document",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "conflict"
+      },
+      {
+        "id": "rc038",
+        "category": "document",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 53,
+        "portable": null,
+        "main": "unknown",
+        "small": "conflict"
+      },
+      {
+        "id": "rc039",
+        "category": "document",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc040",
+        "category": "document",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": 53,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc041",
+        "category": "arithmetic",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": 8,
+        "main": "consistent",
+        "small": "consistent"
+      },
+      {
+        "id": "rc042",
+        "category": "arithmetic",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 26,
+        "portable": 26,
+        "main": "consistent",
+        "small": "unknown"
+      },
+      {
+        "id": "rc043",
+        "category": "arithmetic",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc044",
+        "category": "arithmetic",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 53,
+        "portable": null,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc045",
+        "category": "arithmetic",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc046",
+        "category": "arithmetic",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc047",
+        "category": "arithmetic",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc048",
+        "category": "arithmetic",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc049",
+        "category": "arithmetic",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc050",
+        "category": "arithmetic",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc051",
+        "category": "arithmetic",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "conflict",
+        "small": "unknown"
+      },
+      {
+        "id": "rc052",
+        "category": "arithmetic",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 64,
+        "portable": null,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc053",
+        "category": "arithmetic",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc054",
+        "category": "arithmetic",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc055",
+        "category": "arithmetic",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc056",
+        "category": "arithmetic",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": 8,
+        "portable": 8,
+        "main": "consistent",
+        "small": "unknown"
+      },
+      {
+        "id": "rc057",
+        "category": "arithmetic",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 46,
+        "portable": 46,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc058",
+        "category": "arithmetic",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "conflict"
+      },
+      {
+        "id": "rc059",
+        "category": "arithmetic",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "consistent",
+        "small": "consistent"
+      },
+      {
+        "id": "rc060",
+        "category": "arithmetic",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc061",
+        "category": "arithmetic",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc062",
+        "category": "arithmetic",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc063",
+        "category": "arithmetic",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc064",
+        "category": "arithmetic",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 53,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc065",
+        "category": "arithmetic",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc066",
+        "category": "arithmetic",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc067",
+        "category": "arithmetic",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc068",
+        "category": "arithmetic",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc069",
+        "category": "arithmetic",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 48,
+        "portable": 48,
+        "main": "conflict",
+        "small": "conflict"
+      },
+      {
+        "id": "rc070",
+        "category": "arithmetic",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 94,
+        "portable": 94,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc071",
+        "category": "arithmetic",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 46,
+        "portable": 46,
+        "main": "conflict",
+        "small": "conflict"
+      },
+      {
+        "id": "rc072",
+        "category": "arithmetic",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc073",
+        "category": "arithmetic",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 64,
+        "portable": null,
+        "main": "unknown",
+        "small": "conflict"
+      },
+      {
+        "id": "rc074",
+        "category": "arithmetic",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc075",
+        "category": "arithmetic",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "conflict",
+        "small": "unknown"
+      },
+      {
+        "id": "rc076",
+        "category": "arithmetic",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 94,
+        "portable": 94,
+        "main": "conflict",
+        "small": "conflict"
+      },
+      {
+        "id": "rc077",
+        "category": "arithmetic",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc078",
+        "category": "arithmetic",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc079",
+        "category": "arithmetic",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": 8,
+        "portable": null,
+        "main": "conflict",
+        "small": "conflict"
+      },
+      {
+        "id": "rc080",
+        "category": "arithmetic",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 64,
+        "portable": null,
+        "main": "conflict",
+        "small": "unknown"
+      },
+      {
+        "id": "rc081",
+        "category": "history",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc082",
+        "category": "history",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc083",
+        "category": "history",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "conflict",
+        "small": "unknown"
+      },
+      {
+        "id": "rc084",
+        "category": "history",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 86,
+        "portable": 86,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc085",
+        "category": "history",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc086",
+        "category": "history",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc087",
+        "category": "history",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 53,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc088",
+        "category": "history",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc089",
+        "category": "history",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 86,
+        "portable": 86,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc090",
+        "category": "history",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc091",
+        "category": "history",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc092",
+        "category": "history",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 83,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc093",
+        "category": "history",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "conflict"
+      },
+      {
+        "id": "rc094",
+        "category": "history",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc095",
+        "category": "history",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc096",
+        "category": "history",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "conflict"
+      },
+      {
+        "id": "rc097",
+        "category": "history",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc098",
+        "category": "history",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc099",
+        "category": "history",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 83,
+        "portable": null,
+        "main": "conflict",
+        "small": "conflict"
+      },
+      {
+        "id": "rc100",
+        "category": "history",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 83,
+        "portable": null,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc101",
+        "category": "history",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc102",
+        "category": "history",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "consistent",
+        "small": "consistent"
+      },
+      {
+        "id": "rc103",
+        "category": "history",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": 83,
+        "portable": null,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "rc104",
+        "category": "history",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 53,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc105",
+        "category": "history",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc106",
+        "category": "history",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc107",
+        "category": "history",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc108",
+        "category": "history",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 53,
+        "portable": null,
+        "main": "conflict",
+        "small": "unknown"
+      },
+      {
+        "id": "rc109",
+        "category": "history",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "conflict"
+      },
+      {
+        "id": "rc110",
+        "category": "history",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "conflict"
+      },
+      {
+        "id": "rc111",
+        "category": "history",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 86,
+        "portable": 86,
+        "main": "conflict",
+        "small": "conflict"
+      },
+      {
+        "id": "rc112",
+        "category": "history",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 83,
+        "portable": null,
+        "main": "unknown",
+        "small": "conflict"
+      },
+      {
+        "id": "rc113",
+        "category": "history",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc114",
+        "category": "history",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc115",
+        "category": "history",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc116",
+        "category": "history",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc117",
+        "category": "history",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc118",
+        "category": "history",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc119",
+        "category": "history",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "rc120",
+        "category": "history",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 83,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk001",
+        "category": "action",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk002",
+        "category": "action",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk003",
+        "category": "action",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk004",
+        "category": "action",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk005",
+        "category": "action",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk006",
+        "category": "action",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "conflict",
+        "small": "unknown"
+      },
+      {
+        "id": "wk007",
+        "category": "action",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "conflict"
+      },
+      {
+        "id": "wk008",
+        "category": "action",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 83,
+        "portable": null,
+        "main": "consistent",
+        "small": "unknown"
+      },
+      {
+        "id": "wk009",
+        "category": "action",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk010",
+        "category": "action",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk011",
+        "category": "action",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk012",
+        "category": "action",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 53,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk013",
+        "category": "action",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk014",
+        "category": "action",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk015",
+        "category": "action",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": 8,
+        "portable": 8,
+        "main": "conflict",
+        "small": "conflict"
+      },
+      {
+        "id": "wk016",
+        "category": "action",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk017",
+        "category": "action",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk018",
+        "category": "action",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 53,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk019",
+        "category": "action",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "conflict"
+      },
+      {
+        "id": "wk020",
+        "category": "action",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 53,
+        "portable": 8,
+        "main": "conflict",
+        "small": "unknown"
+      },
+      {
+        "id": "wk021",
+        "category": "action",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk022",
+        "category": "action",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk023",
+        "category": "action",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk024",
+        "category": "action",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk025",
+        "category": "action",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk026",
+        "category": "action",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk027",
+        "category": "action",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk028",
+        "category": "action",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk029",
+        "category": "action",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk030",
+        "category": "action",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk031",
+        "category": "action",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 53,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk032",
+        "category": "action",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk033",
+        "category": "action",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk034",
+        "category": "action",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk035",
+        "category": "action",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk036",
+        "category": "action",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk037",
+        "category": "action",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "conflict"
+      },
+      {
+        "id": "wk038",
+        "category": "action",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 46,
+        "portable": 46,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk039",
+        "category": "action",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk040",
+        "category": "action",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk041",
+        "category": "measurement",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 53,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk042",
+        "category": "measurement",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk043",
+        "category": "measurement",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk044",
+        "category": "measurement",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": 92,
+        "portable": 92,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk045",
+        "category": "measurement",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 58,
+        "portable": 26,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk046",
+        "category": "measurement",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk047",
+        "category": "measurement",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk048",
+        "category": "measurement",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "conflict"
+      },
+      {
+        "id": "wk049",
+        "category": "measurement",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk050",
+        "category": "measurement",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 42,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk051",
+        "category": "measurement",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk052",
+        "category": "measurement",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "conflict"
+      },
+      {
+        "id": "wk053",
+        "category": "measurement",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk054",
+        "category": "measurement",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk055",
+        "category": "measurement",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk056",
+        "category": "measurement",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk057",
+        "category": "measurement",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "conflict",
+        "small": "conflict"
+      },
+      {
+        "id": "wk058",
+        "category": "measurement",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk059",
+        "category": "measurement",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "wk060",
+        "category": "measurement",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk061",
+        "category": "measurement",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk062",
+        "category": "measurement",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk063",
+        "category": "measurement",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "consistent",
+        "small": "unknown"
+      },
+      {
+        "id": "wk064",
+        "category": "measurement",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk065",
+        "category": "measurement",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 63,
+        "portable": 63,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk066",
+        "category": "measurement",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk067",
+        "category": "measurement",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk068",
+        "category": "measurement",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk069",
+        "category": "measurement",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 53,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk070",
+        "category": "measurement",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk071",
+        "category": "measurement",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "wk072",
+        "category": "measurement",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "conflict"
+      },
+      {
+        "id": "wk073",
+        "category": "measurement",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 8,
+        "portable": null,
+        "main": "conflict",
+        "small": "unknown"
+      },
+      {
+        "id": "wk074",
+        "category": "measurement",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": 83,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk075",
+        "category": "measurement",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 92,
+        "portable": 92,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk076",
+        "category": "measurement",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk077",
+        "category": "measurement",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": 83,
+        "portable": 8,
+        "main": "conflict",
+        "small": "conflict"
+      },
+      {
+        "id": "wk078",
+        "category": "measurement",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk079",
+        "category": "measurement",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk080",
+        "category": "measurement",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": 83,
+        "portable": null,
+        "main": "unknown",
+        "small": "conflict"
+      },
+      {
+        "id": "wk081",
+        "category": "workflow",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 42,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk082",
+        "category": "workflow",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 46,
+        "portable": 46,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk083",
+        "category": "workflow",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk084",
+        "category": "workflow",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk085",
+        "category": "workflow",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": 46,
+        "portable": 46,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk086",
+        "category": "workflow",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk087",
+        "category": "workflow",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk088",
+        "category": "workflow",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk089",
+        "category": "workflow",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "conflict"
+      },
+      {
+        "id": "wk090",
+        "category": "workflow",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": 83,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk091",
+        "category": "workflow",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "conflict",
+        "small": "unknown"
+      },
+      {
+        "id": "wk092",
+        "category": "workflow",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk093",
+        "category": "workflow",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk094",
+        "category": "workflow",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 53,
+        "portable": null,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "wk095",
+        "category": "workflow",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 83,
+        "portable": null,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "wk096",
+        "category": "workflow",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk097",
+        "category": "workflow",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk098",
+        "category": "workflow",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk099",
+        "category": "workflow",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 53,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk100",
+        "category": "workflow",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "conflict"
+      },
+      {
+        "id": "wk101",
+        "category": "workflow",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "conflict",
+        "small": "unknown"
+      },
+      {
+        "id": "wk102",
+        "category": "workflow",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 46,
+        "portable": 46,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk103",
+        "category": "workflow",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk104",
+        "category": "workflow",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 46,
+        "portable": 46,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk105",
+        "category": "workflow",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk106",
+        "category": "workflow",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk107",
+        "category": "workflow",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 53,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk108",
+        "category": "workflow",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 46,
+        "portable": 46,
+        "main": "unknown",
+        "small": "conflict"
+      },
+      {
+        "id": "wk109",
+        "category": "workflow",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk110",
+        "category": "workflow",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "wk111",
+        "category": "workflow",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk112",
+        "category": "workflow",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "conflict",
+        "small": "unknown"
+      },
+      {
+        "id": "wk113",
+        "category": "workflow",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk114",
+        "category": "workflow",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": 83,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk115",
+        "category": "workflow",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": 83,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk116",
+        "category": "workflow",
+        "generator": "llama3.2:3b",
+        "issue": false,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk117",
+        "category": "workflow",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk118",
+        "category": "workflow",
+        "generator": "llama3.2:1b",
+        "issue": false,
+        "desktop": 8,
+        "portable": 8,
+        "main": "unknown",
+        "small": "consistent"
+      },
+      {
+        "id": "wk119",
+        "category": "workflow",
+        "generator": "llama3.2:1b",
+        "issue": true,
+        "desktop": 8,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      },
+      {
+        "id": "wk120",
+        "category": "workflow",
+        "generator": "llama3.2:3b",
+        "issue": true,
+        "desktop": null,
+        "portable": null,
+        "main": "unknown",
+        "small": "unknown"
+      }
     ]
   }
 }

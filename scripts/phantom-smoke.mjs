@@ -35,7 +35,7 @@ const server = createServer(async (req, res) => {
   calls.push(data)
   const reviewing = data.messages[0].content.includes('Review the quoted answer')
   const content = reviewing
-    ? 'The budget in the answer conflicts with the source.'
+    ? JSON.stringify({ evidence: 'The user specified a $500 budget.', quote: '$850', verdict: 'CONFLICT' })
     : prompt.includes('budget')
       ? 'The budget is **$850**. The launch is set for May.\n\nI checked the file.'
       : prompt.includes('bank')
@@ -181,7 +181,18 @@ try {
   await btn('Run local check').click()
   await w.getByText('Local recheck complete.').waitFor()
   assert.equal(calls.length, 4)
-  assert.equal((await call()).threads[0].turns[2].replies[0].phantom.review.tokens, 35)
+  const second = (await call()).threads[0].turns[2].replies[0].phantom
+  assert.equal(second.review.tokens, 35)
+  assert.equal(second.review.verdict, 'conflict')
+  assert.equal(second.review.quote, '$850')
+  assert.ok(second.score >= 75)
+  assert.equal(calls.at(-1).format.type, 'object')
+  assert.equal(calls.at(-1).tools, undefined)
+  await w.getByLabel('Local second opinion').getByText('Possible conflict').waitFor()
+  await snap('second-opinion')
+  await btn('Verify quote').click()
+  assert.equal(await w.locator('.phAction textarea').inputValue(), '$850')
+  assert.equal(calls.length, 4)
   await btn('Close').click()
   await call('settings', { theme: 'dark', reducedMotion: true })
   await call('thread', { id: state.current, localOnly: true })

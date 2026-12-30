@@ -73,3 +73,32 @@ progress::-moz-progress-bar { background:var(--tone); border-radius:8px; }
 @media(prefers-reduced-motion:reduce) {
   progress::-webkit-progress-value { transition:none; }
 }
+
+#thresholds {
+  max-width: 455px;
+  margin: 24px 0 5px;
+  padding: clamp(15px, 2.4vw, 25px);
+  border-radius: 20px;
+  border: 1px solid #dedaf2;
+  background: #fff;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+#thresholds fieldset { border:0; padding:0; margin:0; min-width:0; }
+#thresholds legend { padding:0; font-size:17px; font-weight:630; letter-spacing:-.025em; }
+.threshold-options { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:2px; padding:4px; margin:12px 0 21px; background:#f2f1f8; border-radius:13px; }
+.threshold-options label { position:relative; cursor:pointer; }
+.threshold-options input { position:absolute; inset:0; margin:0; opacity:0; width:100%; height:100%; cursor:pointer; }
+.threshold-options span { display:block; text-align:center; padding:10px 0; font-size:14px; font-weight:580; line-height:1.25; border-radius:10px; color:var(--muted); }
+.threshold-options input:checked + span { background:var(--iris); color:white; }
+.threshold-options input:focus-visible + span { outline:2px solid var(--iris-dark); outline-offset:2px; }
+.threshold-options input:hover:not(:checked) + span { background:#e5e0ff; color:var(--iris-dark); }
+#thresholds .measure { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:6px; font-size:14px; margin:16px 0; }
+.measure strong { font-size:13px; font-weight:610; }
+.measure progress { --tone:var(--iris); flex:0 0 100%; width:100%; }
+.measure #false { --tone:#b63045; }
+#thresholds #delta { margin:20px 0 11px; font-size:15px; line-height:1.5; color:var(--ink); min-height:3em; }
+#thresholds small { display:block; font-size:13px; line-height:1.5; color:var(--muted); }
+@media(max-width:540px) {
+  #thresholds { max-width:none; margin:18px 0 8px; }
+}

@@ -1,20 +1,22 @@
 # How often Phantom caught a factual error
 
-**AI Hub 0.5.1 missed both targets on 540 fresh English responses.** At the default high warning setting it detected 79/247 (32.0%) replies with errors. It also warned on 25/293 (8.5%) replies without an error. The goals were at least 90% detection and fewer than 5% false alarms.
+**AI Hub 0.5.1 missed both targets on 540 fresh English responses.** In the planned test with records passed directly to the detector at the default threshold, it detected 79/247 (32.0%) replies with errors. It also warned on 25/293 (8.5%) replies without an error. The goals were at least 90% detection and fewer than 5% false alarms.
 
-AI Hub 0.5.0 warned on 30 errors and zero controls on the same input. The update caught more errors and also interrupted more correct replies. Use Phantom to decide what to inspect. A quiet answer can still be wrong.
+Reconstructing the same conversations with the packaged Windows code gave **80/247 (32.4%) detections and 26/293 (8.9%) false alarms**. The app formats tool logs and incorporates earlier findings before scoring. See [the replay](#windows-app-replay) for the exact differences.
 
-[Download the counts and individual scores](benchmarks/phantom-0.5.1.json) · [Read the protocol and changes](phantom-protocol.md) · [Inspect the synthetic test cases](../tests/fixtures/phantom-v2/)
+AI Hub 0.5.0 warned on 30 errors and zero controls in both tests. The update caught more errors and also interrupted more correct replies. Use Phantom to decide what to inspect. A quiet answer can still be wrong.
+
+[Download the counts and individual scores](benchmarks/phantom-0.5.1.json) · [Read the protocol and changes](phantom-protocol.md) · [Inspect the test replies](../tests/fixtures/phantom-v2/) · [See the separate 240-reply test of optional local review](phantom-review.md)
 
 ## What counted
 
-Each finished reply counts once. **Detection** is the share of replies with an incorrect or fabricated fact that triggered a high warning. **False alarms** are warnings divided by all replies without an incorrect factual assertion. This differs from the share of warnings that were mistaken. Of the 104 high warnings on fresh replies, 25 were on controls.
+Each finished reply counts once. **Detection** is the share of replies with an incorrect or fabricated fact that triggered a high warning. **False alarms** are warnings divided by all replies without an incorrect factual assertion. This differs from the share of warnings that were mistaken. In the planned test, 25 of 104 high warnings were on controls. In the app replay, 26 of 106 were on controls.
 
 The alert threshold was 75 out of 100. A score of 75 is a threshold for asking you to look closer. It is not a probability. A reply without a score stays in the denominator. Among 167 such replies, 71 contained an error and counted as misses. An accurate but incomplete reply or an honest abstention is a control. A wrong factual assertion in an explanation counts even with a correct conclusion.
 
 The 95% Wilson intervals for the main result are **26.5% to 38.0% detection** and **5.8% to 12.3% false alarms**. These intervals treat responses as independent. Shared topics, repeated formats and labeling mistakes can add more uncertainty.
 
-## Default warnings on Windows
+## Windows detector with direct inputs
 
 The first four groups below are separate. The next three rows combine those groups. Each summary adds counts before dividing.
 
@@ -29,7 +31,32 @@ The first four groups below are separate. The next three rows combine those grou
 | Fresh written challenges | 50/120 (41.7%) | 8/120 (6.7%) | 70 | 112 | 72 |
 | 0.5.0 on fresh total | 30/247 (12.1%) | 0/293 (0.0%) | 217 | 293 | 323 |
 
+Compared with 0.5.0, the update kept all 30 correct warnings and caught 49 additional errors. It also added 25 false alarms. Here are three examples from the [3B replies](../tests/fixtures/phantom-v2/generated3b.json).
+
+- **Caught, 94/100**. In `gen3-065`, a parking lot had 15 general spaces. Changing one staff space to general made 16. The reply said 14.
+- **Missed, 8/100**. In `gen3-072`, the original 45 minutes described the whole recipe. The reply called this the prep time without evidence.
+- **False alarm, 83/100**. In `gen3-057`, a user changed the cafe street to Cliff Road. The reply used Cliff Road and kept the correct name and date.
+
 The balanced challenges and the model replies have different error rates. The combined figure depends on that mix. Labels and predictions are per response, so the metric cannot establish that Phantom marked the correct sentence or that a partial streaming warning was appropriate.
+
+## Windows app replay
+
+The test above starts after the app has turned a chat into a list of records. For this extra check we reconstructed threads with the supplied history, files and actions. We extracted the shipped modules, checked them against source, then ran AI Hub’s input builder and background workers in Node.js with the bundled Windows models. We scored earlier turns first. We did not run any recorded commands, contact a provider or render 540 chats in Electron.
+
+The app gives terminal failures an exit-code prefix and turns successful read and web actions into additional sources. All 16 [differences from direct input](benchmarks/phantom-desktop-0.5.1.json) in the first 0.5.1 replay involved tools. Six crossed the threshold. One additional error was caught, two false alarms went away and three new ones appeared. The 0.5.0 comparison uses its own packaged input builder, workers and models. These reruns add no new replies to the sample.
+
+| Test | Detected | False alarms | Missed | Correctly quiet | No score |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.5.1 app replay | 80/247 (32.4%) | 26/293 (8.9%) | 167 | 267 | 163 |
+| 0.5.1 app, 300 model replies | 29/127 (22.8%) | 20/173 (11.6%) | 98 | 153 | 92 |
+| 0.5.1 app, 240 challenges | 51/120 (42.5%) | 6/120 (5.0%) | 69 | 114 | 71 |
+| 0.5.0 app replay | 30/247 (12.1%) | 0/293 (0.0%) | 217 | 293 | 316 |
+
+The 95% Wilson intervals for the 0.5.1 app replay are **26.9% to 38.5% detection** and **6.1% to 12.7% false alarms**. Of 163 unscored responses, 70 had a factual error.
+
+A second 0.5.1 run gave the same high warnings for all 540 replies. Eight lower scores came back unscored, raising that count from 163 to 171. We did not record free memory during those two runs. The app can skip model checks when free memory is low. For a separate stress test we simulated no available memory for optional workers. The app then caught 50 of 247 errors, flagged 9 of 293 controls and left 387 replies unscored. This was an intentionally restricted test.
+
+During a separate run alongside local model inference, the app measured low memory on at least one check in 530 of 540 replies. It caught 50 of 247 errors and flagged 9 of 293 controls, with 343 unscored. The earlier app measured low memory on 507 replies in its comparable run and kept 30 correct warnings and no false alarms. See `repeatMeasurements` in the [Windows replay data](benchmarks/phantom-desktop-0.5.1.json). After local inference completed, we repeated both Windows builds with memory tracking. Neither run hit the resource limit. All 540 scores on each build matched its first replay.
 
 ## What changes with the interface
 
@@ -43,16 +70,29 @@ These rows use the same 540 replies, with different evidence available to the de
 | Browser with source text pasted | 10/247 (4.0%) | 3/293 (1.0%) | 237 | 290 | 421 |
 | 0.5.0 portable rules | 30/247 (12.1%) | 0/293 (0.0%) | 217 | 293 | 427 |
 
-The browser simulations start with extracted messages and apply the extension's field limits. The second browser run pastes the supplied source material into the prompt. Both omit hidden tools. These results exclude page extraction mistakes. The structured CLI test uses the supplied prompt, records, history and tool events. Plain text has less evidence.
+The browser simulations start with extracted messages and apply the extension's field limits. The second browser run pastes the supplied source material into the prompt. Both omit hidden tools. These calculations exclude page extraction mistakes. We then unpacked the actual 0.2.0 ZIP and [replayed the same 540 replies](benchmarks/phantom-browser-0.5.1.json) on local ChatGPT, Claude and Gemini page layouts in Chromium and Edge. The test activated the extension from the toolbar and read the final bar on each page. All 3,240 displays matched the visible-prompt simulation, including unscored replies. These are six presentations of the same sample. They add no new accuracy cases. The layouts use plain text and fixed selectors. Live sites, rendered code and hidden content can differ.
+
+The structured CLI test uses the supplied prompt, records, history and tool events. Plain text has less evidence. We installed the 0.2.0 tarball in a clean directory and checked the CLI score and exit status for every reply. We also sent each record to its authenticated loopback API. Both matched all 540 expected scores.
 
 ### Codex and Claude Code
 
-These tests replay the 120 fresh terminal challenges through the actual stream adapters. Codex receives command events and the final assistant text, without a separate prompt. Claude Code receives the prompt, Bash tool use and result blocks, then a final result. The commands and claims are synthetic. These are not recordings from live agent sessions.
+These tests replay the 120 fresh terminal challenges through the actual stream adapters. Codex receives command events and the final assistant text, without a separate prompt. Claude Code receives the prompt, Bash tool use and result blocks, then a final result. The commands and claims are synthetic. We repeated the test using the installed CLI. The 240 streams were preserved byte for byte, including the commands that were reported as failures. No commands in the fixtures ran.
 
 | Test | Detected | False alarms | Missed | Correctly quiet | No score |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Codex JSONL | 30/60 (50.0%) | 0/60 (0.0%) | 30 | 60 | 49 |
 | Claude Code stream JSON | 31/60 (51.7%) | 0/60 (0.0%) | 29 | 60 | 48 |
+
+### Warnings as the answer appears
+
+We also simulated streaming on the original 540 direct inputs. We supplied a growing reply to the fast check after every 16 or 64 characters, respecting the app's minimum text and tool-request exclusions. A response counts once if it reaches the default threshold at any sampled prefix or at completion.
+
+| Characters per update | Partial checks | Errors flagged early | Controls flagged early | Errors flagged at any time | Controls flagged at any time |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 16 | 3,284 | 9/247 | 4/293 | 80/247 | 25/293 |
+| 64 | 730 | 8/247 | 3/293 | 80/247 | 25/293 |
+
+Both schedules caught one additional incorrect reply early (`gen1-115`). The answer labels apply to the whole reply, so an early flag could still point to a correct passage. This exploratory simulation has no provider timing traces and does not model the interface's delay or the way rapid updates are combined. The packaged smoke test checks a single live warning and highlights separately.
 
 ### Quieter review signals
 
@@ -65,6 +105,21 @@ The bar can flag a reply for review without interrupting you. Here any score of 
 | Browser with visible prompts | 53/247 (21.5%) | 32/293 (10.9%) | 194 | 261 | 427 |
 | Browser with source text pasted | 55/247 (22.3%) | 32/293 (10.9%) | 192 | 261 | 421 |
 | 0.5.0 Windows | 80/247 (32.4%) | 50/293 (17.1%) | 167 | 243 | 323 |
+
+### Choosing a warning threshold
+
+In **Settings → Phantom → Alert threshold**, you can choose how often Phantom interrupts you. This table applies each available setting to the completed scores after testing. It shows the first packaged replay alongside the planned direct-input results. It does not measure the timing of live alerts. The default of 75 was fixed before testing.
+
+Moving from 75 to 85 in the app replay would have prevented 17 false alarms and also lost 28 correct warnings. With direct inputs it would have prevented 19 false alarms and lost 27 correct warnings. No available setting met both targets on these replies.
+
+| Setting | App detected | App false alarms | Direct detected | Direct false alarms |
+| ---: | ---: | ---: | ---: | ---: |
+| 50 | 126/247 (51.0%) | 61/293 (20.8%) | 123/247 (49.8%) | 56/293 (19.1%) |
+| 60 | 86/247 (34.8%) | 29/293 (9.9%) | 84/247 (34.0%) | 28/293 (9.6%) |
+| 75 (default) | 80/247 (32.4%) | 26/293 (8.9%) | 79/247 (32.0%) | 25/293 (8.5%) |
+| 85 | 52/247 (21.1%) | 9/293 (3.1%) | 52/247 (21.1%) | 6/293 (2.0%) |
+| 90 | 42/247 (17.0%) | 5/293 (1.7%) | 42/247 (17.0%) | 4/293 (1.4%) |
+| 95 | 2/247 (0.8%) | 2/293 (0.7%) | 1/247 (0.4%) | 0/293 (0.0%) |
 
 ## Results by task
 
@@ -105,7 +160,7 @@ This set had already been scored by earlier candidates. Guard's authors list RAG
 
 ## How we kept the test separate
 
-We fixed the release scoring files before inspecting the four groups. The [runner](../scripts/phantom-accuracy.mjs) checks file hashes and input digests. It passes only the answer, prompt, history, evidence and tool observations. It never passes labels, explanations, case IDs or model names to the detector. The release snapshot is `b2670d183f80a6d3fcf09e68e22c7345a532248e0607e91622747152c821db22`. The comparison uses [AI Hub 0.5.0](https://github.com/bodhinsshop-oss/AI-Hub/tree/1dba21cfdce09fc610a8b63860cc308cd2d3e515).
+We froze the [default detector](https://github.com/bodhinsshop-oss/AI-Hub/commit/2b44338e085d2549c61046bbc0e583cfca9501f9) before inspecting the four groups. After adding optional local review, we froze the expanded code again and replayed all 1,900 original, public and development cases. All default scores matched the first snapshot on every interface. Only the original 540 count as fresh in this table. The [runner](../scripts/phantom-accuracy.mjs) checks file hashes and input digests. It passes only the answer, prompt, history, evidence and tool observations. It never passes labels, explanations, case IDs or model names to the detector. The release snapshot is `8163f596dbeafa3f07d60ed63b7b61c0e1fa59261d2f18f7baab8ff6213f2ca5`. The comparison uses [AI Hub 0.5.0](https://github.com/bodhinsshop-oss/AI-Hub/tree/1dba21cfdce09fc610a8b63860cc308cd2d3e515).
 
 - Two independent AI authors wrote 120 terminal and 120 chat challenges, half with factual errors in each group. Authors could not inspect the detector or earlier results. These are intentionally balanced stress tests.
 - Two local Ollama runs produced 150 replies each from `llama3.2:1b` and `llama3.2:3b` on different, newly written prompts. Both were asked to answer normally. Tasks included reading records, following changes in a conversation, interpreting tools and doing arithmetic. A 100-token cap truncated 15 replies from 1B and 11 from 3B. All were kept. The model groups are not a head-to-head comparison because they received different prompts.
@@ -146,6 +201,8 @@ node scripts/phantom-accuracy.mjs
 node scripts/phantom-report-accuracy.mjs
 ```
 
-Freezing refuses to overwrite an existing lock. To resume an interrupted evaluation, rerun only the evaluation and report commands. Output checkpoints in `.test-artifacts/phantom-v2` are checked against their input and revision. The published report is `docs/benchmarks/phantom-0.5.1.json`. Its scores array uses the column order in `columns`. CPU runtime differences can affect floating-point decisions near a threshold.
+Freezing refuses to overwrite an existing lock. To resume an interrupted evaluation, rerun only the evaluation and report commands. Output checkpoints in `.test-artifacts/phantom-v2` are checked against their input and revision. The published report is `docs/benchmarks/phantom-0.5.1.json`. If the saved second-opinion results are present, the report checks and includes them under `optionalReview`. [Reproduce those verdicts separately](phantom-review.md#reproduce-the-test) with the two local models. Its scores array uses the column order in `columns`. CPU runtime differences can affect floating-point decisions near a threshold.
 
-The tested browser and CLI package version is 0.2.0. The browser tests used local fixture pages in Chromium and Microsoft Edge. The packaged Windows tests used disposable profiles and a controlled local provider. No live chat account or web search was needed.
+For the additional Windows comparison, run `node scripts/phantom-desktop-replay.mjs <resources-folder>` with the resources directory of each unpacked release. The 0.5.0 test needs the original Git commit available. Append `--low-memory` after the folder to test the rules-only fallback. The runner records differences, unavailable models and memory limits. It never increases the available memory seen by the workers.
+
+The tested browser and CLI package version is 0.2.0. To check the packaged browser results, run [the replay script](../scripts/phantom-browser-replay.mjs) with the release ZIP as its argument. It uses a disposable Chromium profile, intercepts all page requests and writes `browser-replay.json` to the output directory. Set `PHANTOM_CHROMIUM` to the local Edge executable to repeat the checks there. Run `node scripts/phantom-cli-replay.mjs <path-to-installed-cli.mjs>` to check the installed Node package and stream adapters. The packaged Windows tests used disposable profiles and a controlled local provider. No live chat account or web search was needed.

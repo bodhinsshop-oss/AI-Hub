@@ -16,7 +16,7 @@ Click the ghost and risk bar beside a streaming answer or below a finished one. 
 
 At 75 or higher, the default settings show one warning for that reply. Select **Show issues** to find the flagged passage. **Recheck** compares more information locally. **Verify** lets you edit and preview a web request before you approve it. Use **Settings → Phantom** to adjust alerts and highlights.
 
-In a test of 540 fresh replies, AI Hub caught 79 of 247 replies with errors and warned on 25 of 293 controls. Check important claims yourself, even when the score is low. The browser extension and command-line tools have fewer checks than the Windows app.
+On 540 fresh replies, the detector caught 79 of 247 errors and flagged 25 of 293 replies without errors. Replaying the same replies with AI Hub’s chat and tool formatting produced 80 detections and 26 false alarms. Low memory can limit coverage. Check important claims yourself, even when the score is low. The browser extension and command-line tools have fewer checks than the Windows app.
 
 ## Chat and history
 

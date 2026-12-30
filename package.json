@@ -55,6 +55,7 @@
       "dist/**/*",
       "desktop/**/*",
       "phantom/core.mjs",
+      "phantom/reviewer.mjs",
       "phantom/alignment.mjs",
       "phantom/arithmetic.mjs",
       "phantom/claims.mjs",

@@ -37,6 +37,18 @@ phantom check reply.json --input-json --json --fail-on-high
 
 This example should warn and exit with code 2. A plain text check lacks the test log. The CLI and extension run the portable checks. The larger offline models come with AI Hub for Windows. See [test results by interface](https://github.com/bodhinsshop-oss/AI-Hub/blob/main/docs/phantom-accuracy.md) before using the output to make decisions.
 
+## Ask an installed model for a second opinion
+
+You can request one extra review of a completed JSON record. Use an exact tag from your local Ollama installation, such as `qwen3:8b` if it is installed.
+
+```sh
+phantom review reply.json --model qwen3:8b --json
+```
+
+Only `review` requests a model. It checks the local inventory and metadata at `127.0.0.1:11434` first. It does not download models, use a cloud tag, run a tool, follow redirects or send a web search. The selected model receives excerpts of the question, answer, last three turns, up to four sources and five recent tool results. It may take time to load or use substantial memory. Choose a model and local server you trust.
+
+The output keeps the original checks. The separate `review.verdict` field is `conflict`, `consistent` or `unknown`. A conflict needs a quote that appears in the reply. The evidence explanation is model-generated and can be wrong. With `--fail-on-high`, the explicit review command exits with code 2 for a high meter result or a reviewer conflict. An unavailable model produces a command error. Use `check` for the standalone rules.
+
 ## Watch a stream
 
 ```sh
@@ -81,7 +93,7 @@ Invoke-RestMethod http://127.0.0.1:4317/v1/analyze -Method Post -Headers $header
 
 Session formats are `stdin`, `codex`, and `claude`. Use a string for stdin events or a parsed JSON object for structured events. To finalize a stdin session, send `{sessionId, format: "stdin", end: true}`. For structured sessions, send their own turn completion event. A stdin session can accept another turn after it is finalized.
 
-The optional API threshold accepts 50 through 95, with 75 as the default. A null score means insufficient evidence. The CLI and API use local text checks. The desktop app adds the two offline language models.
+The optional API threshold accepts 50 through 95, with 75 as the default. A null score means insufficient evidence. The CLI and API use local text checks. AI Hub for Windows adds three offline models. See the [default detection results](https://github.com/bodhinsshop-oss/AI-Hub/blob/v0.5.1/docs/phantom-accuracy.md) and the [separate test of optional local review](https://github.com/bodhinsshop-oss/AI-Hub/blob/v0.5.1/docs/phantom-review.md).
 
 History entries have `{text, prompt?, score?}`. Evidence entries have `{text, url?, title?}`. Tool entries have `{name, ok, command?, output?, exitCode?}`. Evidence URLs label supplied evidence. Phantom checks the supplied text locally.
 

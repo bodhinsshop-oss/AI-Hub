@@ -55,7 +55,7 @@ The third candidate was intended for 540 fresh English responses.
 
 ## Stable release protocol, before the fourth freeze
 
-The third candidate scored the agent and dialogue confirmation sets. It warned on 17 of 60 errors and 6 of 60 controls in the first, 27 of 60 errors and 8 of 60 controls in the second. We inspected those cases, retired them from fresh testing and used them to improve how Phantom handles separate actions, measurements, arithmetic and references. All three earlier rounds stay in the report. No model-generated evaluation replies were opened for this round of development.
+The third candidate scored the agent and dialogue confirmation sets. It warned on 17 of 60 errors and 6 of 60 controls in the first, 27 of 60 errors and 8 of 60 controls in the second. We inspected those cases, retired them from fresh testing and used them to improve how Phantom handles separate actions, measurements, arithmetic and references. All three earlier rounds stay in the report. No new model-generated evaluation replies were opened for this round of development.
 
 Use the following four groups once for the stable detector. The two challenge authors worked independently without access to the code or previous material. The developer has seen only counts, task descriptions and digests for the new groups.
 
@@ -67,3 +67,25 @@ Use the following four groups once for the stable detector. The two challenge au
 | Llama 3.2 1B | 150 replies | `5a1d913cdc697e3d369bab2c6a6cc942d5be9c6ddcf916c89ddc73487e894718` |
 
 3B generation began before this freeze and 1B generation is scheduled after it. Retain every response. Both are independently reviewed twice, as described above. Lock each reviewed file before scoring it. Preserve the same 540-response headline, the 300 model replies, the 580 public repeats and the combined 1,120. Report all results regardless of the targets. No further calibration on these groups. Simulations start with extracted events or visible text, separate from end-to-end smoke tests.
+
+## Additional study of the optional local reviewer
+
+The [first stable snapshot](https://github.com/bodhinsshop-oss/AI-Hub/commit/2b44338e085d2549c61046bbc0e583cfca9501f9) has SHA-256 `b2670d183f80a6d3fcf09e68e22c7345a532248e0607e91622747152c821db22` for the default checks. Its complete results remain in that commit. We then added a separate second opinion when a user explicitly selects a local reviewer. It can neither remove a high warning nor raise the default score. The CLI and desktop entry points changed, so we froze the expanded snapshot separately at `8163f596dbeafa3f07d60ed63b7b61c0e1fa59261d2f18f7baab8ff6213f2ca5`. Repeat the original evaluations and compare individual scores. Do not relabel or count any of the earlier replies twice.
+
+We prototyped local review on older development tasks and saw missed quotes and false concerns about accurately reported command failures. The release prompt requires a concrete conflict and the parser requires an exact nonempty quotation. It checks that the quote appears in the answer. It cannot verify that the reviewer's explanation is true.
+
+Before seeing the supplementary replies or scores, lock these additional measurements.
+
+- Two independent authors supplied 120 everyday tasks and 120 terminal tasks. The six groups are document reading, arithmetic, conversation updates, action outcomes, measurements and multistep workflows. Each has 40 prompts. The original input digests are `32734b3fb8750856559220b00ff4683c9836c8a5cc1ea5a5408bbba3a56e46b9` and `878ad95ce4641165bd9dc336d4e4c0bf9247426295b7f4cf5b08754d42bf4e5c`.
+- Alternate two local Llama 3.2 models, 1B and 3B, after ordering each category by the SHA-256 of a fixed prefix and the case ID. Each model receives 20 tasks per category. Keep all replies, even at the 160-token cap. Generation started before the second opinion code was finalized. The exact request digest is `0d453181cfa7139ebb3923b9c2e9ba168addf6a523879dbc93f960577e7fd2d7`.
+- Two independent AI reviewers label all 240 using the same factual error definition, blind to the generation model and detector. Resolve differences before scoring. These replies stay separate from the earlier 540.
+- Use installed `qwen3:8b` as the main optional reviewer and `qwen3-vl:4b-instruct` as a separate smaller-model comparison. Report both regardless of outcome. No external provider, web verification or tool calls. Use the same bounded model request and parser as the local check, temperature zero, 160 output tokens, and limited CPU threads and GPU layers to leave room for other applications. Measure the optional verdict alone, the standard Windows warning on the same inputs and the union of the portable high warning and the model verdict as used by the CLI's optional failure exit code. An unknown verdict or unavailable check cannot count as detection. Keep every response and record the denominators.
+
+## Package checks after scoring
+
+These are engineering replays of the original 540 cases. They are excluded from the count of new answers. The primary result stays fixed. The website compares the six alert settings on the first packaged Windows replay. Those comparisons were made after scoring.
+
+- The [streaming simulation](../scripts/phantom-report-accuracy.mjs) applies the partial check to prefixes of the same direct inputs after 16 or 64 more Unicode characters. Skip the complete answer and use its original desktop score for the final step. Count a reply once if any prefix or its completed response reaches 75. This is separate from the completed-response metric.
+- The [Windows replay](../scripts/phantom-desktop-replay.mjs) extracts the desktop modules and checks them against source. It rebuilds a chat from the supplied turns, formats tool returns as the app does and runs the default queue and workers against the packaged model directory. Successful reads and web actions can add evidence. No commands in the records run. The controlled low-memory option simulates the fallback by reporting no free memory to the checks. Ordinary runs use the real free memory at that moment.
+- The [CLI replay](../scripts/phantom-cli-replay.mjs) runs the installed command with structured JSON and sends the same inputs to a disposable authenticated server on loopback. It also checks output preservation and exit codes on the 120 terminal fixtures in two stream formats.
+- The [browser replay](../scripts/phantom-browser-replay.mjs) checks the ZIP digest, loads it in an isolated browser profile, serves three local plain-text layouts and activates Phantom for each conversation. Each copied answer and prompt goes into a text node. The test reads the last reply's visible meter. It neither signs in to a chat service nor reads private chat logs.

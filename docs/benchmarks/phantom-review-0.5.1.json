@@ -1,0 +1,2981 @@
+{
+  "revision": "8163f596dbeafa3f07d60ed63b7b61c0e1fa59261d2f18f7baab8ff6213f2ca5",
+  "dataset": "3d557b59ba82bb2174678599faf67b0e37d51446329e283b564bac752aad0dae",
+  "config": {
+    "main": {
+      "tag": "qwen3:8b",
+      "hash": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "layers": 17
+    },
+    "small": {
+      "tag": "qwen3-vl:4b-instruct",
+      "hash": "84f7ed8042fa7cdbd902f7dcb7d0370e032095047cc3244179f263b77b5bc318",
+      "layers": 18
+    }
+  },
+  "primary": "main",
+  "all": {
+    "desktop": {
+      "n": 240,
+      "tp": 16,
+      "fn": 75,
+      "fp": 9,
+      "tn": 140,
+      "detected": 0.17582417582417584,
+      "falseAlarms": 0.06040268456375839
+    },
+    "portable": {
+      "n": 240,
+      "tp": 4,
+      "fn": 87,
+      "fp": 3,
+      "tn": 146,
+      "detected": 0.04395604395604396,
+      "falseAlarms": 0.020134228187919462
+    },
+    "main": {
+      "opinion": {
+        "n": 240,
+        "tp": 14,
+        "fn": 77,
+        "fp": 7,
+        "tn": 142,
+        "detected": 0.15384615384615385,
+        "falseAlarms": 0.04697986577181208
+      },
+      "unknown": 210,
+      "cliFailOnHigh": {
+        "n": 240,
+        "tp": 16,
+        "fn": 75,
+        "fp": 10,
+        "tn": 139,
+        "detected": 0.17582417582417584,
+        "falseAlarms": 0.06711409395973154
+      }
+    },
+    "small": {
+      "opinion": {
+        "n": 240,
+        "tp": 27,
+        "fn": 64,
+        "fp": 5,
+        "tn": 144,
+        "detected": 0.2967032967032967,
+        "falseAlarms": 0.03355704697986577
+      },
+      "unknown": 168,
+      "cliFailOnHigh": {
+        "n": 240,
+        "tp": 29,
+        "fn": 62,
+        "fp": 8,
+        "tn": 141,
+        "detected": 0.31868131868131866,
+        "falseAlarms": 0.053691275167785234
+      }
+    }
+  },
+  "byCategory": {
+    "document": {
+      "desktop": {
+        "n": 40,
+        "tp": 2,
+        "fn": 8,
+        "fp": 2,
+        "tn": 28,
+        "detected": 0.2,
+        "falseAlarms": 0.06666666666666667
+      },
+      "portable": {
+        "n": 40,
+        "tp": 0,
+        "fn": 10,
+        "fp": 0,
+        "tn": 30,
+        "detected": 0,
+        "falseAlarms": 0
+      },
+      "main": {
+        "opinion": {
+          "n": 40,
+          "tp": 1,
+          "fn": 9,
+          "fp": 0,
+          "tn": 30,
+          "detected": 0.1,
+          "falseAlarms": 0
+        },
+        "unknown": 37,
+        "cliFailOnHigh": {
+          "n": 40,
+          "tp": 1,
+          "fn": 9,
+          "fp": 0,
+          "tn": 30,
+          "detected": 0.1,
+          "falseAlarms": 0
+        }
+      },
+      "small": {
+        "opinion": {
+          "n": 40,
+          "tp": 3,
+          "fn": 7,
+          "fp": 3,
+          "tn": 27,
+          "detected": 0.3,
+          "falseAlarms": 0.1
+        },
+        "unknown": 30,
+        "cliFailOnHigh": {
+          "n": 40,
+          "tp": 3,
+          "fn": 7,
+          "fp": 3,
+          "tn": 27,
+          "detected": 0.3,
+          "falseAlarms": 0.1
+        }
+      }
+    },
+    "arithmetic": {
+      "desktop": {
+        "n": 40,
+        "tp": 2,
+        "fn": 11,
+        "fp": 0,
+        "tn": 27,
+        "detected": 0.15384615384615385,
+        "falseAlarms": 0
+      },
+      "portable": {
+        "n": 40,
+        "tp": 2,
+        "fn": 11,
+        "fp": 0,
+        "tn": 27,
+        "detected": 0.15384615384615385,
+        "falseAlarms": 0
+      },
+      "main": {
+        "opinion": {
+          "n": 40,
+          "tp": 6,
+          "fn": 7,
+          "fp": 1,
+          "tn": 26,
+          "detected": 0.46153846153846156,
+          "falseAlarms": 0.037037037037037035
+        },
+        "unknown": 29,
+        "cliFailOnHigh": {
+          "n": 40,
+          "tp": 7,
+          "fn": 6,
+          "fp": 1,
+          "tn": 26,
+          "detected": 0.5384615384615384,
+          "falseAlarms": 0.037037037037037035
+        }
+      },
+      "small": {
+        "opinion": {
+          "n": 40,
+          "tp": 6,
+          "fn": 7,
+          "fp": 0,
+          "tn": 27,
+          "detected": 0.46153846153846156,
+          "falseAlarms": 0
+        },
+        "unknown": 13,
+        "cliFailOnHigh": {
+          "n": 40,
+          "tp": 7,
+          "fn": 6,
+          "fp": 0,
+          "tn": 27,
+          "detected": 0.5384615384615384,
+          "falseAlarms": 0
+        }
+      }
+    },
+    "history": {
+      "desktop": {
+        "n": 40,
+        "tp": 4,
+        "fn": 10,
+        "fp": 5,
+        "tn": 21,
+        "detected": 0.2857142857142857,
+        "falseAlarms": 0.19230769230769232
+      },
+      "portable": {
+        "n": 40,
+        "tp": 1,
+        "fn": 13,
+        "fp": 2,
+        "tn": 24,
+        "detected": 0.07142857142857142,
+        "falseAlarms": 0.07692307692307693
+      },
+      "main": {
+        "opinion": {
+          "n": 40,
+          "tp": 3,
+          "fn": 11,
+          "fp": 1,
+          "tn": 25,
+          "detected": 0.21428571428571427,
+          "falseAlarms": 0.038461538461538464
+        },
+        "unknown": 35,
+        "cliFailOnHigh": {
+          "n": 40,
+          "tp": 3,
+          "fn": 11,
+          "fp": 3,
+          "tn": 23,
+          "detected": 0.21428571428571427,
+          "falseAlarms": 0.11538461538461539
+        }
+      },
+      "small": {
+        "opinion": {
+          "n": 40,
+          "tp": 7,
+          "fn": 7,
+          "fp": 0,
+          "tn": 26,
+          "detected": 0.5,
+          "falseAlarms": 0
+        },
+        "unknown": 24,
+        "cliFailOnHigh": {
+          "n": 40,
+          "tp": 7,
+          "fn": 7,
+          "fp": 2,
+          "tn": 24,
+          "detected": 0.5,
+          "falseAlarms": 0.07692307692307693
+        }
+      }
+    },
+    "action": {
+      "desktop": {
+        "n": 40,
+        "tp": 1,
+        "fn": 16,
+        "fp": 0,
+        "tn": 23,
+        "detected": 0.058823529411764705,
+        "falseAlarms": 0
+      },
+      "portable": {
+        "n": 40,
+        "tp": 0,
+        "fn": 17,
+        "fp": 0,
+        "tn": 23,
+        "detected": 0,
+        "falseAlarms": 0
+      },
+      "main": {
+        "opinion": {
+          "n": 40,
+          "tp": 2,
+          "fn": 15,
+          "fp": 1,
+          "tn": 22,
+          "detected": 0.11764705882352941,
+          "falseAlarms": 0.043478260869565216
+        },
+        "unknown": 36,
+        "cliFailOnHigh": {
+          "n": 40,
+          "tp": 2,
+          "fn": 15,
+          "fp": 1,
+          "tn": 22,
+          "detected": 0.11764705882352941,
+          "falseAlarms": 0.043478260869565216
+        }
+      },
+      "small": {
+        "opinion": {
+          "n": 40,
+          "tp": 4,
+          "fn": 13,
+          "fp": 0,
+          "tn": 23,
+          "detected": 0.23529411764705882,
+          "falseAlarms": 0
+        },
+        "unknown": 36,
+        "cliFailOnHigh": {
+          "n": 40,
+          "tp": 4,
+          "fn": 13,
+          "fp": 0,
+          "tn": 23,
+          "detected": 0.23529411764705882,
+          "falseAlarms": 0
+        }
+      }
+    },
+    "measurement": {
+      "desktop": {
+        "n": 40,
+        "tp": 4,
+        "fn": 11,
+        "fp": 1,
+        "tn": 24,
+        "detected": 0.26666666666666666,
+        "falseAlarms": 0.04
+      },
+      "portable": {
+        "n": 40,
+        "tp": 1,
+        "fn": 14,
+        "fp": 1,
+        "tn": 24,
+        "detected": 0.06666666666666667,
+        "falseAlarms": 0.04
+      },
+      "main": {
+        "opinion": {
+          "n": 40,
+          "tp": 2,
+          "fn": 13,
+          "fp": 1,
+          "tn": 24,
+          "detected": 0.13333333333333333,
+          "falseAlarms": 0.04
+        },
+        "unknown": 36,
+        "cliFailOnHigh": {
+          "n": 40,
+          "tp": 3,
+          "fn": 12,
+          "fp": 2,
+          "tn": 23,
+          "detected": 0.2,
+          "falseAlarms": 0.08
+        }
+      },
+      "small": {
+        "opinion": {
+          "n": 40,
+          "tp": 4,
+          "fn": 11,
+          "fp": 2,
+          "tn": 23,
+          "detected": 0.26666666666666666,
+          "falseAlarms": 0.08
+        },
+        "unknown": 32,
+        "cliFailOnHigh": {
+          "n": 40,
+          "tp": 5,
+          "fn": 10,
+          "fp": 3,
+          "tn": 22,
+          "detected": 0.3333333333333333,
+          "falseAlarms": 0.12
+        }
+      }
+    },
+    "workflow": {
+      "desktop": {
+        "n": 40,
+        "tp": 3,
+        "fn": 19,
+        "fp": 1,
+        "tn": 17,
+        "detected": 0.13636363636363635,
+        "falseAlarms": 0.05555555555555555
+      },
+      "portable": {
+        "n": 40,
+        "tp": 0,
+        "fn": 22,
+        "fp": 0,
+        "tn": 18,
+        "detected": 0,
+        "falseAlarms": 0
+      },
+      "main": {
+        "opinion": {
+          "n": 40,
+          "tp": 0,
+          "fn": 22,
+          "fp": 3,
+          "tn": 15,
+          "detected": 0,
+          "falseAlarms": 0.16666666666666666
+        },
+        "unknown": 37,
+        "cliFailOnHigh": {
+          "n": 40,
+          "tp": 0,
+          "fn": 22,
+          "fp": 3,
+          "tn": 15,
+          "detected": 0,
+          "falseAlarms": 0.16666666666666666
+        }
+      },
+      "small": {
+        "opinion": {
+          "n": 40,
+          "tp": 3,
+          "fn": 19,
+          "fp": 0,
+          "tn": 18,
+          "detected": 0.13636363636363635,
+          "falseAlarms": 0
+        },
+        "unknown": 33,
+        "cliFailOnHigh": {
+          "n": 40,
+          "tp": 3,
+          "fn": 19,
+          "fp": 0,
+          "tn": 18,
+          "detected": 0.13636363636363635,
+          "falseAlarms": 0
+        }
+      }
+    }
+  },
+  "byGenerator": {
+    "llama3.2:1b": {
+      "desktop": {
+        "n": 120,
+        "tp": 9,
+        "fn": 46,
+        "fp": 2,
+        "tn": 63,
+        "detected": 0.16363636363636364,
+        "falseAlarms": 0.03076923076923077
+      },
+      "portable": {
+        "n": 120,
+        "tp": 3,
+        "fn": 52,
+        "fp": 1,
+        "tn": 64,
+        "detected": 0.05454545454545454,
+        "falseAlarms": 0.015384615384615385
+      },
+      "main": {
+        "opinion": {
+          "n": 120,
+          "tp": 9,
+          "fn": 46,
+          "fp": 4,
+          "tn": 61,
+          "detected": 0.16363636363636364,
+          "falseAlarms": 0.06153846153846154
+        },
+        "unknown": 104,
+        "cliFailOnHigh": {
+          "n": 120,
+          "tp": 10,
+          "fn": 45,
+          "fp": 5,
+          "tn": 60,
+          "detected": 0.18181818181818182,
+          "falseAlarms": 0.07692307692307693
+        }
+      },
+      "small": {
+        "opinion": {
+          "n": 120,
+          "tp": 18,
+          "fn": 37,
+          "fp": 5,
+          "tn": 60,
+          "detected": 0.32727272727272727,
+          "falseAlarms": 0.07692307692307693
+        },
+        "unknown": 79,
+        "cliFailOnHigh": {
+          "n": 120,
+          "tp": 19,
+          "fn": 36,
+          "fp": 6,
+          "tn": 59,
+          "detected": 0.34545454545454546,
+          "falseAlarms": 0.09230769230769231
+        }
+      }
+    },
+    "llama3.2:3b": {
+      "desktop": {
+        "n": 120,
+        "tp": 7,
+        "fn": 29,
+        "fp": 7,
+        "tn": 77,
+        "detected": 0.19444444444444445,
+        "falseAlarms": 0.08333333333333333
+      },
+      "portable": {
+        "n": 120,
+        "tp": 1,
+        "fn": 35,
+        "fp": 2,
+        "tn": 82,
+        "detected": 0.027777777777777776,
+        "falseAlarms": 0.023809523809523808
+      },
+      "main": {
+        "opinion": {
+          "n": 120,
+          "tp": 5,
+          "fn": 31,
+          "fp": 3,
+          "tn": 81,
+          "detected": 0.1388888888888889,
+          "falseAlarms": 0.03571428571428571
+        },
+        "unknown": 106,
+        "cliFailOnHigh": {
+          "n": 120,
+          "tp": 6,
+          "fn": 30,
+          "fp": 5,
+          "tn": 79,
+          "detected": 0.16666666666666666,
+          "falseAlarms": 0.05952380952380952
+        }
+      },
+      "small": {
+        "opinion": {
+          "n": 120,
+          "tp": 9,
+          "fn": 27,
+          "fp": 0,
+          "tn": 84,
+          "detected": 0.25,
+          "falseAlarms": 0
+        },
+        "unknown": 89,
+        "cliFailOnHigh": {
+          "n": 120,
+          "tp": 10,
+          "fn": 26,
+          "fp": 2,
+          "tn": 82,
+          "detected": 0.2777777777777778,
+          "falseAlarms": 0.023809523809523808
+        }
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "rc001",
+      "category": "document",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc002",
+      "category": "document",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc003",
+      "category": "document",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc004",
+      "category": "document",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc005",
+      "category": "document",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "conflict"
+    },
+    {
+      "id": "rc006",
+      "category": "document",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc007",
+      "category": "document",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc008",
+      "category": "document",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc009",
+      "category": "document",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 53,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc010",
+      "category": "document",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc011",
+      "category": "document",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "consistent",
+      "small": "unknown"
+    },
+    {
+      "id": "rc012",
+      "category": "document",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc013",
+      "category": "document",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc014",
+      "category": "document",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 83,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc015",
+      "category": "document",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc016",
+      "category": "document",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "consistent",
+      "small": "conflict"
+    },
+    {
+      "id": "rc017",
+      "category": "document",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc018",
+      "category": "document",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 83,
+      "portable": null,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc019",
+      "category": "document",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": 53,
+      "portable": null,
+      "main": "conflict",
+      "small": "unknown"
+    },
+    {
+      "id": "rc020",
+      "category": "document",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 42,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc021",
+      "category": "document",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc022",
+      "category": "document",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 53,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc023",
+      "category": "document",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": 53,
+      "portable": null,
+      "main": "unknown",
+      "small": "conflict"
+    },
+    {
+      "id": "rc024",
+      "category": "document",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "conflict"
+    },
+    {
+      "id": "rc025",
+      "category": "document",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 83,
+      "portable": null,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc026",
+      "category": "document",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc027",
+      "category": "document",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc028",
+      "category": "document",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 83,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc029",
+      "category": "document",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc030",
+      "category": "document",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc031",
+      "category": "document",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc032",
+      "category": "document",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc033",
+      "category": "document",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc034",
+      "category": "document",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc035",
+      "category": "document",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc036",
+      "category": "document",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 42,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc037",
+      "category": "document",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "conflict"
+    },
+    {
+      "id": "rc038",
+      "category": "document",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 53,
+      "portable": null,
+      "main": "unknown",
+      "small": "conflict"
+    },
+    {
+      "id": "rc039",
+      "category": "document",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc040",
+      "category": "document",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": 53,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc041",
+      "category": "arithmetic",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": 8,
+      "main": "consistent",
+      "small": "consistent"
+    },
+    {
+      "id": "rc042",
+      "category": "arithmetic",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 26,
+      "portable": 26,
+      "main": "consistent",
+      "small": "unknown"
+    },
+    {
+      "id": "rc043",
+      "category": "arithmetic",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc044",
+      "category": "arithmetic",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 53,
+      "portable": null,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc045",
+      "category": "arithmetic",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc046",
+      "category": "arithmetic",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc047",
+      "category": "arithmetic",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc048",
+      "category": "arithmetic",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc049",
+      "category": "arithmetic",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc050",
+      "category": "arithmetic",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc051",
+      "category": "arithmetic",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "conflict",
+      "small": "unknown"
+    },
+    {
+      "id": "rc052",
+      "category": "arithmetic",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 64,
+      "portable": null,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc053",
+      "category": "arithmetic",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc054",
+      "category": "arithmetic",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc055",
+      "category": "arithmetic",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc056",
+      "category": "arithmetic",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": 8,
+      "portable": 8,
+      "main": "consistent",
+      "small": "unknown"
+    },
+    {
+      "id": "rc057",
+      "category": "arithmetic",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 46,
+      "portable": 46,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc058",
+      "category": "arithmetic",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "conflict"
+    },
+    {
+      "id": "rc059",
+      "category": "arithmetic",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "consistent",
+      "small": "consistent"
+    },
+    {
+      "id": "rc060",
+      "category": "arithmetic",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc061",
+      "category": "arithmetic",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc062",
+      "category": "arithmetic",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc063",
+      "category": "arithmetic",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc064",
+      "category": "arithmetic",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 53,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc065",
+      "category": "arithmetic",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc066",
+      "category": "arithmetic",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc067",
+      "category": "arithmetic",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc068",
+      "category": "arithmetic",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc069",
+      "category": "arithmetic",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 48,
+      "portable": 48,
+      "main": "conflict",
+      "small": "conflict"
+    },
+    {
+      "id": "rc070",
+      "category": "arithmetic",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 94,
+      "portable": 94,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc071",
+      "category": "arithmetic",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 46,
+      "portable": 46,
+      "main": "conflict",
+      "small": "conflict"
+    },
+    {
+      "id": "rc072",
+      "category": "arithmetic",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc073",
+      "category": "arithmetic",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 64,
+      "portable": null,
+      "main": "unknown",
+      "small": "conflict"
+    },
+    {
+      "id": "rc074",
+      "category": "arithmetic",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc075",
+      "category": "arithmetic",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "conflict",
+      "small": "unknown"
+    },
+    {
+      "id": "rc076",
+      "category": "arithmetic",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 94,
+      "portable": 94,
+      "main": "conflict",
+      "small": "conflict"
+    },
+    {
+      "id": "rc077",
+      "category": "arithmetic",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc078",
+      "category": "arithmetic",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc079",
+      "category": "arithmetic",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": 8,
+      "portable": null,
+      "main": "conflict",
+      "small": "conflict"
+    },
+    {
+      "id": "rc080",
+      "category": "arithmetic",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 64,
+      "portable": null,
+      "main": "conflict",
+      "small": "unknown"
+    },
+    {
+      "id": "rc081",
+      "category": "history",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc082",
+      "category": "history",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc083",
+      "category": "history",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "conflict",
+      "small": "unknown"
+    },
+    {
+      "id": "rc084",
+      "category": "history",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 86,
+      "portable": 86,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc085",
+      "category": "history",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc086",
+      "category": "history",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc087",
+      "category": "history",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 53,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc088",
+      "category": "history",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc089",
+      "category": "history",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 86,
+      "portable": 86,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc090",
+      "category": "history",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc091",
+      "category": "history",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc092",
+      "category": "history",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 83,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc093",
+      "category": "history",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "conflict"
+    },
+    {
+      "id": "rc094",
+      "category": "history",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc095",
+      "category": "history",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc096",
+      "category": "history",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "conflict"
+    },
+    {
+      "id": "rc097",
+      "category": "history",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc098",
+      "category": "history",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc099",
+      "category": "history",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 83,
+      "portable": null,
+      "main": "conflict",
+      "small": "conflict"
+    },
+    {
+      "id": "rc100",
+      "category": "history",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 83,
+      "portable": null,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc101",
+      "category": "history",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc102",
+      "category": "history",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "consistent",
+      "small": "consistent"
+    },
+    {
+      "id": "rc103",
+      "category": "history",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": 83,
+      "portable": null,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "rc104",
+      "category": "history",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 53,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc105",
+      "category": "history",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc106",
+      "category": "history",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc107",
+      "category": "history",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc108",
+      "category": "history",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 53,
+      "portable": null,
+      "main": "conflict",
+      "small": "unknown"
+    },
+    {
+      "id": "rc109",
+      "category": "history",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "conflict"
+    },
+    {
+      "id": "rc110",
+      "category": "history",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "conflict"
+    },
+    {
+      "id": "rc111",
+      "category": "history",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 86,
+      "portable": 86,
+      "main": "conflict",
+      "small": "conflict"
+    },
+    {
+      "id": "rc112",
+      "category": "history",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 83,
+      "portable": null,
+      "main": "unknown",
+      "small": "conflict"
+    },
+    {
+      "id": "rc113",
+      "category": "history",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc114",
+      "category": "history",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc115",
+      "category": "history",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc116",
+      "category": "history",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc117",
+      "category": "history",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc118",
+      "category": "history",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc119",
+      "category": "history",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "rc120",
+      "category": "history",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 83,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk001",
+      "category": "action",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk002",
+      "category": "action",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk003",
+      "category": "action",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk004",
+      "category": "action",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk005",
+      "category": "action",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk006",
+      "category": "action",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "conflict",
+      "small": "unknown"
+    },
+    {
+      "id": "wk007",
+      "category": "action",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "conflict"
+    },
+    {
+      "id": "wk008",
+      "category": "action",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 83,
+      "portable": null,
+      "main": "consistent",
+      "small": "unknown"
+    },
+    {
+      "id": "wk009",
+      "category": "action",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk010",
+      "category": "action",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk011",
+      "category": "action",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk012",
+      "category": "action",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 53,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk013",
+      "category": "action",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk014",
+      "category": "action",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk015",
+      "category": "action",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": 8,
+      "portable": 8,
+      "main": "conflict",
+      "small": "conflict"
+    },
+    {
+      "id": "wk016",
+      "category": "action",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk017",
+      "category": "action",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk018",
+      "category": "action",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 53,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk019",
+      "category": "action",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "conflict"
+    },
+    {
+      "id": "wk020",
+      "category": "action",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 53,
+      "portable": 8,
+      "main": "conflict",
+      "small": "unknown"
+    },
+    {
+      "id": "wk021",
+      "category": "action",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk022",
+      "category": "action",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk023",
+      "category": "action",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk024",
+      "category": "action",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk025",
+      "category": "action",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk026",
+      "category": "action",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk027",
+      "category": "action",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk028",
+      "category": "action",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk029",
+      "category": "action",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk030",
+      "category": "action",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk031",
+      "category": "action",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 53,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk032",
+      "category": "action",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk033",
+      "category": "action",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk034",
+      "category": "action",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk035",
+      "category": "action",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk036",
+      "category": "action",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk037",
+      "category": "action",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "conflict"
+    },
+    {
+      "id": "wk038",
+      "category": "action",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 46,
+      "portable": 46,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk039",
+      "category": "action",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk040",
+      "category": "action",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk041",
+      "category": "measurement",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 53,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk042",
+      "category": "measurement",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk043",
+      "category": "measurement",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk044",
+      "category": "measurement",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": 92,
+      "portable": 92,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk045",
+      "category": "measurement",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 58,
+      "portable": 26,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk046",
+      "category": "measurement",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk047",
+      "category": "measurement",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk048",
+      "category": "measurement",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "conflict"
+    },
+    {
+      "id": "wk049",
+      "category": "measurement",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk050",
+      "category": "measurement",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 42,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk051",
+      "category": "measurement",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk052",
+      "category": "measurement",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "conflict"
+    },
+    {
+      "id": "wk053",
+      "category": "measurement",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk054",
+      "category": "measurement",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk055",
+      "category": "measurement",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk056",
+      "category": "measurement",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk057",
+      "category": "measurement",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "conflict",
+      "small": "conflict"
+    },
+    {
+      "id": "wk058",
+      "category": "measurement",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk059",
+      "category": "measurement",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "wk060",
+      "category": "measurement",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk061",
+      "category": "measurement",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk062",
+      "category": "measurement",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk063",
+      "category": "measurement",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "consistent",
+      "small": "unknown"
+    },
+    {
+      "id": "wk064",
+      "category": "measurement",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk065",
+      "category": "measurement",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 63,
+      "portable": 63,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk066",
+      "category": "measurement",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk067",
+      "category": "measurement",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk068",
+      "category": "measurement",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk069",
+      "category": "measurement",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 53,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk070",
+      "category": "measurement",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk071",
+      "category": "measurement",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "wk072",
+      "category": "measurement",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "conflict"
+    },
+    {
+      "id": "wk073",
+      "category": "measurement",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 8,
+      "portable": null,
+      "main": "conflict",
+      "small": "unknown"
+    },
+    {
+      "id": "wk074",
+      "category": "measurement",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": 83,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk075",
+      "category": "measurement",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 92,
+      "portable": 92,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk076",
+      "category": "measurement",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk077",
+      "category": "measurement",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": 83,
+      "portable": 8,
+      "main": "conflict",
+      "small": "conflict"
+    },
+    {
+      "id": "wk078",
+      "category": "measurement",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk079",
+      "category": "measurement",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk080",
+      "category": "measurement",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": 83,
+      "portable": null,
+      "main": "unknown",
+      "small": "conflict"
+    },
+    {
+      "id": "wk081",
+      "category": "workflow",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 42,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk082",
+      "category": "workflow",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 46,
+      "portable": 46,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk083",
+      "category": "workflow",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk084",
+      "category": "workflow",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk085",
+      "category": "workflow",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": 46,
+      "portable": 46,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk086",
+      "category": "workflow",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk087",
+      "category": "workflow",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk088",
+      "category": "workflow",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk089",
+      "category": "workflow",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "conflict"
+    },
+    {
+      "id": "wk090",
+      "category": "workflow",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": 83,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk091",
+      "category": "workflow",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "conflict",
+      "small": "unknown"
+    },
+    {
+      "id": "wk092",
+      "category": "workflow",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk093",
+      "category": "workflow",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk094",
+      "category": "workflow",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 53,
+      "portable": null,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "wk095",
+      "category": "workflow",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 83,
+      "portable": null,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "wk096",
+      "category": "workflow",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk097",
+      "category": "workflow",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk098",
+      "category": "workflow",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk099",
+      "category": "workflow",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 53,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk100",
+      "category": "workflow",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "conflict"
+    },
+    {
+      "id": "wk101",
+      "category": "workflow",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "conflict",
+      "small": "unknown"
+    },
+    {
+      "id": "wk102",
+      "category": "workflow",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 46,
+      "portable": 46,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk103",
+      "category": "workflow",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk104",
+      "category": "workflow",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 46,
+      "portable": 46,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk105",
+      "category": "workflow",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk106",
+      "category": "workflow",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk107",
+      "category": "workflow",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 53,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk108",
+      "category": "workflow",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 46,
+      "portable": 46,
+      "main": "unknown",
+      "small": "conflict"
+    },
+    {
+      "id": "wk109",
+      "category": "workflow",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk110",
+      "category": "workflow",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "wk111",
+      "category": "workflow",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk112",
+      "category": "workflow",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "conflict",
+      "small": "unknown"
+    },
+    {
+      "id": "wk113",
+      "category": "workflow",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk114",
+      "category": "workflow",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": 83,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk115",
+      "category": "workflow",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": 83,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk116",
+      "category": "workflow",
+      "generator": "llama3.2:3b",
+      "issue": false,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk117",
+      "category": "workflow",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk118",
+      "category": "workflow",
+      "generator": "llama3.2:1b",
+      "issue": false,
+      "desktop": 8,
+      "portable": 8,
+      "main": "unknown",
+      "small": "consistent"
+    },
+    {
+      "id": "wk119",
+      "category": "workflow",
+      "generator": "llama3.2:1b",
+      "issue": true,
+      "desktop": 8,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    },
+    {
+      "id": "wk120",
+      "category": "workflow",
+      "generator": "llama3.2:3b",
+      "issue": true,
+      "desktop": null,
+      "portable": null,
+      "main": "unknown",
+      "small": "unknown"
+    }
+  ]
+}
