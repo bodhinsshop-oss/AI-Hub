@@ -16,6 +16,18 @@ Press **Ctrl + .** to open Workspace. Edit a reply in Canvas, ask questions abou
 
 [Guide to all 38 features](docs/workspace.md) · [Release notes and checks](docs/release-0.5.1.md)
 
+## AI Hub Picks for shoppers and agents
+
+[Search AI Hub Picks](https://ai.bodhin.org/shop/) in a browser or [connect an agent](https://ai.bodhin.org/shop/agents/). Try a [27-inch 4K monitor with USB-C](https://ai.bodhin.org/shop/discover/?q=27%20inch%204K%20monitor%20USB-C) or [size an air purifier for your room](https://ai.bodhin.org/shop/discover/?collection=air-purifiers). No Windows app or API key is required.
+
+For a remote MCP client, use `https://ai.bodhin.org/shop/mcp/` with Streamable HTTP. The [official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/org.bodhin.ai%2Fpicks/versions/latest) identifies the server. Agents that support [Skills](skills/ai-hub-picks/SKILL.md) can also use the public HTTP API.
+
+```sh
+npx skills add bodhinsshop-oss/AI-Hub --skill ai-hub-picks
+```
+
+Picks compares public product records and independent guides. Check current prices and availability with the seller. As an Amazon Associate I earn from qualifying purchases. You pay no extra.
+
 ## Install
 
 Close any open copies of the apps first. Choose the standalone setup or the bundle, which installs both apps for your Windows account. Each has its own Start menu entry and can be removed independently. The bundle includes Auto AI Picker 0.4.0 beta 1. It leaves AI Hub installed if the second setup fails. AI Hub upgrades the original beta profile. The standalone Workspace preview uses its own profile. Canopy is a separate optional download.
